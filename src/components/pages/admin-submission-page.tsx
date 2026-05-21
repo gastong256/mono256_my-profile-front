@@ -5,6 +5,11 @@ import { FormEvent, useEffect, useState } from "react";
 
 import { AdminPageShell } from "@/components/admin/admin-page-shell";
 import {
+  adminMetaClassName,
+  adminPanelClassName,
+  adminPanelMutedClassName,
+} from "@/components/admin/admin-shell";
+import {
   DeliveryStatusBadge,
   ReviewStatusBadge,
 } from "@/components/admin/admin-status-badge";
@@ -147,38 +152,38 @@ export function AdminSubmissionPage({
           Back to inbox
         </Link>
         {submission ? (
-          <p className="text-xs font-mono text-foreground/60">
+          <p className="font-mono text-12 text-ink-muted">
             Submission ID: {submission.id}
           </p>
         ) : null}
       </div>
 
       {errorMessage ? (
-        <div className="rounded-xl border border-border/80 bg-surface/95 p-4 text-sm font-medium text-[#f0c674] shadow-card">
+        <div
+          className={`${adminPanelClassName} p-4 text-14 font-medium text-warn`}
+        >
           {errorMessage}
         </div>
       ) : null}
 
       {isLoading ? (
-        <div className="rounded-xl border border-border/80 bg-surface/95 p-6 text-sm text-foreground/70 shadow-card">
+        <div className={`${adminPanelClassName} p-6 text-14 text-ink-soft`}>
           Loading submission...
         </div>
       ) : null}
 
       {!isLoading && submission ? (
         <div className="grid gap-3 lg:grid-cols-[minmax(0,2fr)_360px]">
-          <section className="rounded-xl border border-border/80 bg-surface/95 p-5 shadow-card">
+          <section className={`${adminPanelClassName} p-5`}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/55">
-                  Incoming message
-                </p>
-                <h2 className="mt-2 text-xl font-semibold text-foreground">
+                <p className={adminMetaClassName}>Incoming message</p>
+                <h2 className="mt-2 text-22 font-medium text-ink">
                   {submission.subject}
                 </h2>
-                <p className="mt-2 text-sm text-foreground/75">
+                <p className="mt-2 text-14 text-ink-soft">
                   From {submission.name} ·{" "}
-                  <span className="font-medium text-foreground/90">
+                  <span className="font-medium text-ink">
                     {submission.email}
                   </span>
                 </p>
@@ -189,23 +194,21 @@ export function AdminSubmissionPage({
               </div>
             </div>
 
-            <div className="mt-5 rounded-xl border border-border/70 bg-background/20 p-4">
-              <p className="whitespace-pre-wrap text-sm leading-6 text-foreground/86">
+            <div className={`${adminPanelMutedClassName} mt-5 p-4`}>
+              <p className="whitespace-pre-wrap text-14 leading-relaxed text-ink-soft">
                 {submission.message}
               </p>
             </div>
           </section>
 
           <aside className="space-y-3">
-            <section className="rounded-xl border border-border/80 bg-surface/95 p-5 shadow-card">
-              <p className="text-sm font-semibold text-foreground">
-                Review status
-              </p>
+            <section className={`${adminPanelClassName} p-5`}>
+              <p className="text-14 font-semibold text-ink">Review status</p>
               <form className="mt-4 space-y-3" onSubmit={handleStatusSubmit}>
                 <div>
                   <label
                     htmlFor="reviewStatus"
-                    className="mb-2 block text-sm font-medium text-foreground/88"
+                    className="mb-2 block text-14 font-medium text-ink"
                   >
                     Update review state
                   </label>
@@ -243,44 +246,44 @@ export function AdminSubmissionPage({
               </form>
             </section>
 
-            <section className="rounded-xl border border-border/80 bg-surface/95 p-5 shadow-card">
-              <p className="text-sm font-semibold text-foreground">
+            <section className={`${adminPanelClassName} p-5`}>
+              <p className="text-14 font-semibold text-ink">
                 Delivery metadata
               </p>
-              <dl className="mt-4 space-y-3 text-sm">
+              <dl className="mt-4 space-y-3 text-14">
                 <div>
-                  <dt className="text-foreground/60">Attempts</dt>
-                  <dd className="mt-1 font-medium text-foreground">
+                  <dt className="text-ink-muted">Attempts</dt>
+                  <dd className="mt-1 font-medium text-ink">
                     {submission.deliveryAttempts}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-foreground/60">Created</dt>
-                  <dd className="mt-1 text-foreground">
+                  <dt className="text-ink-muted">Created</dt>
+                  <dd className="mt-1 text-ink-soft">
                     {formatDateTime(submission.createdAt)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-foreground/60">Updated</dt>
-                  <dd className="mt-1 text-foreground">
+                  <dt className="text-ink-muted">Updated</dt>
+                  <dd className="mt-1 text-ink-soft">
                     {formatDateTime(submission.updatedAt)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-foreground/60">Last delivery attempt</dt>
-                  <dd className="mt-1 text-foreground">
+                  <dt className="text-ink-muted">Last delivery attempt</dt>
+                  <dd className="mt-1 text-ink-soft">
                     {formatDateTime(submission.lastDeliveryAttemptAt)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-foreground/60">Delivered at</dt>
-                  <dd className="mt-1 text-foreground">
+                  <dt className="text-ink-muted">Delivered at</dt>
+                  <dd className="mt-1 text-ink-soft">
                     {formatDateTime(submission.deliveredAt)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-foreground/60">Last delivery error</dt>
-                  <dd className="mt-1 whitespace-pre-wrap text-foreground">
+                  <dt className="text-ink-muted">Last delivery error</dt>
+                  <dd className="mt-1 whitespace-pre-wrap text-ink-soft">
                     {submission.lastDeliveryError || "—"}
                   </dd>
                 </div>

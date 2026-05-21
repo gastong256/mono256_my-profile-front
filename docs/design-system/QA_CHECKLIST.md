@@ -52,6 +52,15 @@ Run this checklist before merging any implementation of the Mono256 design syste
 - [ ] Santander is not presented as current employment.
 - [ ] ASIENTA / SIC does not claim production deployment.
 
+## Contact And Admin Integrations
+
+- [ ] Contact direct links remain primary.
+- [ ] Contact form, if present, keeps visible labels, loading, error, success, and honeypot behavior.
+- [ ] Cloudflare Turnstile, if enabled, is rendered from the public site key and submits a `captchaToken`.
+- [ ] Turnstile secrets or captcha tokens are never hardcoded or logged.
+- [ ] Admin routes render inside an admin shell, not the public marketing shell.
+- [ ] Admin auth guard, token storage, logout, and 401 handling are preserved.
+
 ## Accessibility
 
 - [ ] One `h1` per page and no skipped heading levels.

@@ -2,28 +2,19 @@
 
 import { FormEvent, useRef, useState } from "react";
 
-import { ExternalLink } from "@/components/shared/primitives/external-link";
-import { siteContent } from "@/content/site";
-import {
-  EmailIcon,
-  GitHubIcon,
-  LinkedInIcon,
-} from "@/components/shared/icons/social-icons";
-import { WindowPageShell } from "@/components/shared/window/window-page-shell";
-import {
-  windowBodyResetClass,
-  windowScrollContainerClass,
-} from "@/components/shared/window/foundation";
+import { PageContainer } from "@/components/layout/mono256";
 import {
   TurnstileWidget,
   type TurnstileWidgetHandle,
 } from "@/components/shared/integrations/turnstile-widget";
+import { ExternalLink } from "@/components/shared/primitives/external-link";
 import { useSystemToast } from "@/components/shared/system/system-toast-provider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { submitContactRequest } from "@/lib/api/contact";
+import { contactContent } from "@/content/contact";
 import { ApiError } from "@/lib/api/client";
+import { submitContactRequest } from "@/lib/api/contact";
 import { getPublicTurnstileSiteKey, isTurnstileEnabled } from "@/lib/env";
 import type { SystemToastTone } from "@/components/shared/system/system-toast-provider";
 
@@ -46,6 +37,38 @@ const initialFormState: ContactFormState = {
   message: "",
   website: "",
 };
+
+type ContactRow = {
+  label: string;
+  value: string;
+  href?: string;
+};
+
+const contactRows: readonly ContactRow[] = [
+  {
+    label: "email",
+    value: contactContent.channels.email,
+    href: `mailto:${contactContent.channels.email}`,
+  },
+  {
+    label: "github",
+    value: "github.com/gastong256",
+    href: contactContent.channels.github,
+  },
+  {
+    label: "linkedin",
+    value: "linkedin.com/in/gastongonzalez256",
+    href: contactContent.channels.linkedin,
+  },
+  {
+    label: "location",
+    value: contactContent.details.location,
+  },
+  {
+    label: "availability",
+    value: contactContent.details.availability,
+  },
+] as const;
 
 function extractApiErrorMessage(error: ApiError): string | null {
   const { details } = error;
@@ -236,272 +259,242 @@ export function ContactPage() {
   }
 
   return (
-    <WindowPageShell
-      title="Contact.form"
-      windowBodyClassName={windowBodyResetClass}
-      status="interactive"
-      help={{
-        section: "Contact",
-        path: "~/Contact.form",
-        items: [
-          "Use the form fields to prepare your message.",
-          "Use direct email for immediate outreach.",
-        ],
-      }}
-    >
-      <section
-        className={`min-h-0 flex-1 bg-[linear-gradient(180deg,#2e4f7f_0%,#2e4f7f_15%,#5f80ab_15%,#5f80ab_100%)] p-4 md:p-6 lg:p-4 ${windowScrollContainerClass}`}
-      >
-        <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-3 md:gap-4 lg:gap-2.5">
-          <header className="overflow-hidden rounded-xl border border-border/90 bg-surface shadow-card">
-            <div className="h-1 w-full bg-brand/85" aria-hidden />
-            <div className="p-4 md:p-5 lg:p-4">
-              <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
-                Reach me directly
-              </h2>
-              <p className="mt-1.5 text-sm text-foreground/75">
-                Available for consulting in backend systems, architecture, and
-                product engineering.
-              </p>
+    <PageContainer width="wide" className="py-16 md:py-24">
+      <div className="grid gap-12 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-16">
+        <aside className="lg:sticky lg:top-8 lg:self-start">
+          <p className="font-mono text-12 uppercase tracking-eyebrow text-gold">
+            {contactContent.page.eyebrow}
+          </p>
+          <h1 className="mt-3 text-36 font-medium tracking-snug text-ink md:text-48">
+            {contactContent.page.title}
+          </h1>
+          <p className="mt-4 max-w-[36ch] text-16 leading-relaxed text-ink-soft">
+            {contactContent.page.lede}
+          </p>
+        </aside>
 
-              <ul className="mt-3 grid grid-cols-1 gap-y-2 text-sm text-foreground/80 sm:grid-cols-3 sm:gap-x-4 lg:mt-2.5">
-                <li className="inline-flex items-center justify-center gap-2">
-                  <EmailIcon className="h-4 w-4 shrink-0" />
-                  <ExternalLink
-                    href={`mailto:${siteContent.contactEmail}`}
-                    className="font-medium text-foreground/85 hover:text-foreground"
-                  >
-                    {siteContent.contactEmail}
-                  </ExternalLink>
+        <div className="min-w-0 space-y-10">
+          <section aria-labelledby="contact-direct-title">
+            <h2
+              id="contact-direct-title"
+              className="text-22 font-medium tracking-snug text-ink"
+            >
+              Direct channels
+            </h2>
+            <ul className="mt-5 max-w-[520px] border-t border-line-soft">
+              {contactRows.map((row) => (
+                <li
+                  key={row.label}
+                  className="grid grid-cols-[110px_minmax(0,1fr)] gap-4 border-b border-line-soft py-3"
+                >
+                  <span className="font-mono text-12 uppercase tracking-mono text-ink-muted">
+                    {row.label}
+                  </span>
+                  {row.href ? (
+                    <ExternalLink
+                      href={row.href}
+                      className="w-fit border-b border-line text-15 text-ink transition-colors duration-base ease-ease hover:border-gold-edge hover:text-ink"
+                    >
+                      {row.value}
+                    </ExternalLink>
+                  ) : (
+                    <span className="text-15 text-ink">{row.value}</span>
+                  )}
                 </li>
-                <li className="inline-flex items-center justify-center gap-2">
-                  <LinkedInIcon className="h-4 w-4 shrink-0" />
-                  <ExternalLink
-                    href={siteContent.linkedin}
-                    className="font-medium text-foreground/85 hover:text-foreground"
-                  >
-                    gastongonzalez256
-                  </ExternalLink>
-                </li>
-                <li className="inline-flex items-center justify-center gap-2">
-                  <GitHubIcon className="h-4 w-4 shrink-0" />
-                  <ExternalLink
-                    href={siteContent.github}
-                    className="font-medium text-foreground/85 hover:text-foreground"
-                  >
-                    gastong256
-                  </ExternalLink>
-                </li>
-              </ul>
-            </div>
-          </header>
+              ))}
+            </ul>
+          </section>
 
           <form
-            className="flex min-h-0 flex-1 flex-col rounded-xl border border-border/90 bg-surface p-4 shadow-card md:p-5 lg:p-4"
+            className="border border-line-soft bg-surface p-5 md:p-6"
             onSubmit={handleSubmit}
+            aria-describedby={feedback ? "contact-feedback" : undefined}
           >
-            <div className="mb-3">
-              <h3 className="text-lg font-semibold tracking-tight md:text-xl">
-                Contact form
-              </h3>
-              <p className="mt-1 text-sm text-foreground/72">
-                Project context, constraints, and timing help me respond faster.
+            <div>
+              <p className="font-mono text-12 uppercase tracking-eyebrow text-gold">
+                {contactContent.form.eyebrow}
+              </p>
+              <h2 className="mt-3 text-22 font-medium tracking-snug text-ink">
+                {contactContent.form.title}
+              </h2>
+              <p className="mt-2 max-w-prose text-15 leading-relaxed text-ink-soft">
+                {contactContent.form.lede}
               </p>
             </div>
 
-            <div className="flex-1 space-y-2.5 lg:space-y-2">
-              <div className="grid gap-3 md:grid-cols-2 lg:gap-2.5">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="mb-2 block text-sm font-medium text-foreground/88 lg:mb-1.5"
-                  >
-                    Name
-                  </label>
-                  <Input
-                    id="name"
-                    name="name"
-                    value={formState.name}
-                    onChange={(event) =>
-                      setFormState((current) => ({
-                        ...current,
-                        name: event.target.value,
-                      }))
-                    }
-                    placeholder="Your name"
-                    minLength={2}
-                    maxLength={120}
-                    required
-                    className="lg:h-10"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="mb-2 block text-sm font-medium text-foreground/88 lg:mb-1.5"
-                  >
-                    Email
-                  </label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formState.email}
-                    onChange={(event) =>
-                      setFormState((current) => ({
-                        ...current,
-                        email: event.target.value,
-                      }))
-                    }
-                    placeholder="you@example.com"
-                    maxLength={320}
-                    required
-                    className="lg:h-10"
-                  />
-                </div>
-              </div>
-
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
               <div>
                 <label
-                  htmlFor="subject"
-                  className="mb-2 block text-sm font-medium text-foreground/88 lg:mb-1.5"
+                  htmlFor="name"
+                  className="mb-2 block text-14 font-medium text-ink"
                 >
-                  Subject
+                  Name
                 </label>
                 <Input
-                  id="subject"
-                  name="subject"
-                  value={formState.subject}
+                  id="name"
+                  name="name"
+                  value={formState.name}
                   onChange={(event) =>
                     setFormState((current) => ({
                       ...current,
-                      subject: event.target.value,
+                      name: event.target.value,
                     }))
                   }
-                  placeholder="Backend architecture consulting"
+                  placeholder="Your name"
                   minLength={2}
-                  maxLength={140}
+                  maxLength={120}
                   required
-                  className="lg:h-10"
                 />
               </div>
 
               <div>
                 <label
-                  htmlFor="message"
-                  className="mb-2 block text-sm font-medium text-foreground/88 lg:mb-1.5"
+                  htmlFor="email"
+                  className="mb-2 block text-14 font-medium text-ink"
                 >
-                  Message
+                  Email
                 </label>
-                <Textarea
-                  id="message"
-                  name="message"
-                  value={formState.message}
-                  onChange={(event) =>
-                    setFormState((current) => ({
-                      ...current,
-                      message: event.target.value,
-                    }))
-                  }
-                  placeholder="Share your context, constraints, goals, and expected timeline."
-                  minLength={1}
-                  maxLength={2000}
-                  required
-                  className="lg:min-h-24"
-                />
-              </div>
-
-              <div className="hidden" aria-hidden="true">
-                <label htmlFor="website">Website</label>
                 <Input
-                  id="website"
-                  name="website"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={formState.website}
+                  id="email"
+                  name="email"
+                  type="email"
+                  value={formState.email}
                   onChange={(event) =>
                     setFormState((current) => ({
                       ...current,
-                      website: event.target.value,
+                      email: event.target.value,
                     }))
                   }
+                  placeholder="you@example.com"
+                  maxLength={320}
+                  required
                 />
               </div>
             </div>
 
-            <div className="mt-3 flex flex-col gap-3 lg:mt-2.5 lg:flex-row lg:items-end lg:justify-between">
-              <div aria-live="polite" className="min-h-6 flex-1">
-                {feedback ? (
-                  <p className="text-sm font-medium text-[#f0c674]">
-                    {feedback.message}
+            <div className="mt-4">
+              <label
+                htmlFor="subject"
+                className="mb-2 block text-14 font-medium text-ink"
+              >
+                Subject
+              </label>
+              <Input
+                id="subject"
+                name="subject"
+                value={formState.subject}
+                onChange={(event) =>
+                  setFormState((current) => ({
+                    ...current,
+                    subject: event.target.value,
+                  }))
+                }
+                placeholder="Backend architecture consulting"
+                minLength={2}
+                maxLength={140}
+                required
+              />
+            </div>
+
+            <div className="mt-4">
+              <label
+                htmlFor="message"
+                className="mb-2 block text-14 font-medium text-ink"
+              >
+                Message
+              </label>
+              <Textarea
+                id="message"
+                name="message"
+                value={formState.message}
+                onChange={(event) =>
+                  setFormState((current) => ({
+                    ...current,
+                    message: event.target.value,
+                  }))
+                }
+                placeholder="Share your context, constraints, goals, and expected timeline."
+                minLength={1}
+                maxLength={2000}
+                required
+              />
+            </div>
+
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="website">Website</label>
+              <Input
+                id="website"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={formState.website}
+                onChange={(event) =>
+                  setFormState((current) => ({
+                    ...current,
+                    website: event.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className="mt-5 border-t border-line-soft pt-5">
+              {turnstileEnabled && turnstileSiteKey ? (
+                <div className="mb-4 border border-line-faint bg-surface-low p-3">
+                  <TurnstileWidget
+                    ref={turnstileRef}
+                    siteKey={turnstileSiteKey}
+                    size="flexible"
+                    className="max-w-full"
+                    onVerify={(token) => {
+                      setCaptchaToken(token);
+                      setFeedback(null);
+                    }}
+                    onExpire={() => {
+                      setCaptchaToken(null);
+                      setFeedback({
+                        message:
+                          "The security check expired. Please complete it again before sending your message.",
+                      });
+                    }}
+                    onError={() => {
+                      setCaptchaToken(null);
+                      showToast({
+                        dedupeKey: "turnstile-unavailable",
+                        tone: "error",
+                        title: "Security check unavailable",
+                        message:
+                          "The security check could not be loaded. Refresh the page and try again.",
+                        persist: true,
+                      });
+                    }}
+                  />
+                  <p className="mt-2 text-12 text-ink-muted">
+                    {contactContent.form.securityNote}
                   </p>
-                ) : null}
-              </div>
+                </div>
+              ) : null}
 
-              <div className="flex flex-col gap-2 lg:items-end">
-                {turnstileEnabled && turnstileSiteKey ? (
-                  <div className="flex flex-col gap-2 self-start lg:self-auto">
-                    <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-                      <div className="flex flex-col gap-0.5 self-start lg:w-fit">
-                        <TurnstileWidget
-                          ref={turnstileRef}
-                          siteKey={turnstileSiteKey}
-                          size="flexible"
-                          className="w-full"
-                          onVerify={(token) => {
-                            setCaptchaToken(token);
-                            setFeedback(null);
-                          }}
-                          onExpire={() => {
-                            setCaptchaToken(null);
-                            setFeedback({
-                              message:
-                                "The security check expired. Please complete it again before sending your message.",
-                            });
-                          }}
-                          onError={() => {
-                            setCaptchaToken(null);
-                            showToast({
-                              dedupeKey: "turnstile-unavailable",
-                              tone: "error",
-                              title: "Security check unavailable",
-                              message:
-                                "The security check could not be loaded. Refresh the page and try again.",
-                              persist: true,
-                            });
-                          }}
-                        />
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div
+                  id="contact-feedback"
+                  aria-live="polite"
+                  className="min-h-5 text-14 font-medium text-warn"
+                >
+                  {feedback?.message}
+                </div>
 
-                        <p className="-mt-0.5 whitespace-nowrap text-xs text-foreground/60">
-                          Complete the security check and then send your
-                          message.
-                        </p>
-                      </div>
-
-                      <Button
-                        type="submit"
-                        className="w-full lg:w-auto"
-                        disabled={isSubmitting}
-                      >
-                        {isSubmitting ? "Sending..." : "Send message"}
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  <Button
-                    type="submit"
-                    className="w-full lg:w-auto"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? "Sending..." : "Send message"}
-                  </Button>
-                )}
+                <Button
+                  type="submit"
+                  className="w-full sm:w-auto"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Sending..." : "Send message"}
+                </Button>
               </div>
             </div>
           </form>
         </div>
-      </section>
-    </WindowPageShell>
+      </div>
+    </PageContainer>
   );
 }

@@ -4,8 +4,10 @@ import { FormEvent, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 import { useAdminAuth } from "@/components/admin/admin-auth-provider";
-import { windowBodyResetClass } from "@/components/shared/window/foundation";
-import { WindowPageShell } from "@/components/shared/window/window-page-shell";
+import {
+  AdminShell,
+  adminPanelClassName,
+} from "@/components/admin/admin-shell";
 import { ApiError } from "@/lib/api/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -66,37 +68,23 @@ export function AdminLoginPage() {
   }
 
   return (
-    <WindowPageShell
-      title="Admin.login"
-      subtitle="Restricted"
-      status="interactive"
-      windowBodyClassName={windowBodyResetClass}
-      help={{
-        section: "Admin Login",
-        path: "~/admin/login",
-        items: [
-          "Authenticate with backend credentials to open the private submissions dashboard.",
-        ],
-      }}
+    <AdminShell
+      eyebrow="~/admin/login"
+      title="Admin access"
+      description="Sign in with backend admin credentials. This route is intentionally hidden from public navigation."
+      className="max-w-default"
     >
-      <section className="flex min-h-[640px] items-center justify-center bg-[linear-gradient(180deg,#18243b_0%,#1c3456_30%,#2f4f73_100%)] p-6">
-        <div className="w-full max-w-md rounded-2xl border border-border/80 bg-surface/95 p-6 shadow-card">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/55">
+      <section className={`${adminPanelClassName} p-5 md:p-6`}>
+        <div className="w-full max-w-md">
+          <p className="font-mono text-12 uppercase tracking-eyebrow text-ink-muted">
             Private route
-          </p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-            Admin access
-          </h1>
-          <p className="mt-2 text-sm text-foreground/72">
-            Sign in with backend admin credentials. This route is intentionally
-            hidden from public navigation.
           </p>
 
           <form className="mt-5 space-y-4" onSubmit={handleSubmit}>
             <div>
               <label
                 htmlFor="email"
-                className="mb-2 block text-sm font-medium text-foreground/88"
+                className="mb-2 block text-14 font-medium text-ink"
               >
                 Email
               </label>
@@ -115,7 +103,7 @@ export function AdminLoginPage() {
             <div>
               <label
                 htmlFor="password"
-                className="mb-2 block text-sm font-medium text-foreground/88"
+                className="mb-2 block text-14 font-medium text-ink"
               >
                 Password
               </label>
@@ -132,7 +120,7 @@ export function AdminLoginPage() {
 
             <div
               aria-live="polite"
-              className="min-h-5 text-sm font-medium text-[#f0c674]"
+              className="min-h-5 text-14 font-medium text-warn"
             >
               {errorMessage}
             </div>
@@ -151,6 +139,6 @@ export function AdminLoginPage() {
           </form>
         </div>
       </section>
-    </WindowPageShell>
+    </AdminShell>
   );
 }

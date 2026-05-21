@@ -32,7 +32,7 @@ function reviewStatusClassName(value: ReviewStatus) {
 
   return cn(
     statusPillBaseClassName,
-    "border-foreground/20 bg-foreground/8 text-foreground/55"
+    "border-line-faint bg-surface-low text-ink-muted"
   );
 }
 
@@ -49,8 +49,5 @@ function deliveryStatusClassName(value: DeliveryStatus) {
     return statusPillClassName(statusPillBaseClassName, "neutral-soft");
   }
 
-  return cn(
-    statusPillBaseClassName,
-    "border-[#f0c674]/35 bg-[#f0c674]/10 text-[#f0c674]"
-  );
+  return cn(statusPillBaseClassName, "border-gold-edge bg-gold-wash text-gold");
 }

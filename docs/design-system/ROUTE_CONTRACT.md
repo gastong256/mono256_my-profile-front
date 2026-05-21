@@ -13,7 +13,7 @@ The accepted public site has exactly five routes:
 | `/experience`     | Experience     | Full corporate experience timeline.                              |
 | `/technical-work` | Technical Work | Selected systems list.                                           |
 | `/about`          | About          | Engineering mindset and operating style.                         |
-| `/contact`        | Contact        | Direct email, GitHub, LinkedIn, location, availability.          |
+| `/contact`        | Contact        | Direct links plus preserved operational contact form.            |
 
 Do not add `/projects`, `/product`, `/uses`, `/now`, `/blog`, `/dashboard`, or theme routes as part of this refactor.
 
@@ -57,8 +57,19 @@ Home includes JSON-LD `Person` schema with:
 
 - Product-flow experiments.
 - Admin routes.
-- Contact forms.
 - Blog or newsletter.
 - Analytics.
 - Theme switcher.
 - Dynamic dashboard surfaces.
+
+## Operational Exceptions
+
+The accepted handoff contact spec is direct-links-first. This repository also has an existing backend-connected contact form protected by Cloudflare Turnstile. Preserving that integration is allowed as an operational exception when:
+
+- direct email, GitHub, LinkedIn, location, and availability remain the primary contact information;
+- the form is visually subordinate to the direct contact panel;
+- server-side verification remains delegated to the backend contact API;
+- public Turnstile site keys stay in public env vars only;
+- no Turnstile secret, captcha token, or private backend value is logged or hardcoded.
+
+Admin routes are outside public IA, but they remain valid operational routes under `/admin`. They must use their own admin shell and must not render inside the public marketing shell.

@@ -3,8 +3,10 @@
 import { useEffect } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-import { WindowPageShell } from "@/components/shared/window/window-page-shell";
-import { windowBodyResetClass } from "@/components/shared/window/foundation";
+import {
+  AdminShell,
+  adminPanelClassName,
+} from "@/components/admin/admin-shell";
 import { useAdminAuth } from "@/components/admin/admin-auth-provider";
 
 export function AdminAuthGuard({ children }: { children: React.ReactNode }) {
@@ -28,30 +30,26 @@ export function AdminAuthGuard({ children }: { children: React.ReactNode }) {
 
   if (status !== "authenticated") {
     return (
-      <WindowPageShell
-        title="Admin.secure"
-        subtitle="Session"
-        status="interactive"
-        windowBodyClassName={windowBodyResetClass}
+      <AdminShell
+        eyebrow="~/admin/session"
+        title={status === "loading" ? "Verifying session" : "Redirecting"}
+        description={
+          status === "loading"
+            ? "Please wait while backend admin access is confirmed."
+            : "The stored admin session is unavailable. Returning to login."
+        }
       >
-        <section className="flex min-h-[420px] items-center justify-center bg-[linear-gradient(180deg,#18243b_0%,#1c3456_30%,#2f4f73_100%)] p-6">
-          <div className="max-w-md rounded-xl border border-border/80 bg-surface/95 p-6 text-center shadow-card">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/55">
-              Admin session
-            </p>
-            <h1 className="mt-2 text-xl font-semibold text-foreground">
-              {status === "loading"
-                ? "Verifying your session"
-                : "Redirecting to login"}
-            </h1>
-            <p className="mt-2 text-sm text-foreground/72">
-              {status === "loading"
-                ? "Please wait while we confirm your admin access."
-                : "Your admin session is no longer available."}
-            </p>
-          </div>
+        <section className={`${adminPanelClassName} p-5`}>
+          <p className="font-mono text-12 uppercase tracking-eyebrow text-ink-muted">
+            Admin session
+          </p>
+          <p className="mt-2 text-15 text-ink-soft">
+            {status === "loading"
+              ? "Checking stored credentials against the backend."
+              : "Redirecting to the private login route."}
+          </p>
         </section>
-      </WindowPageShell>
+      </AdminShell>
     );
   }
 

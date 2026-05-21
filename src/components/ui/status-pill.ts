@@ -1,7 +1,7 @@
 type StatusPillTone = "neutral" | "neutral-soft" | "success" | "brand";
 
 export const statusPillBaseClassName =
-  "inline-flex rounded-full border px-2 py-0.5 text-[10px] font-mono uppercase tracking-wide";
+  "inline-flex rounded-1 border px-2 py-0.5 text-[10px] font-mono uppercase tracking-wide";
 
 const toneClassByType: Record<StatusPillTone, string> = {
   neutral: "border-foreground/20 bg-foreground/10 text-foreground/70",

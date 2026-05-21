@@ -1,24 +1,23 @@
-import { windowBodyResetClass } from "@/components/shared/window/foundation";
-import { WindowPageShell } from "@/components/shared/window/window-page-shell";
+import {
+  AdminShell,
+  adminPanelClassName,
+} from "@/components/admin/admin-shell";
 
 export function AdminRouteFallback({ title }: { title: string }) {
   return (
-    <WindowPageShell
+    <AdminShell
+      eyebrow="~/admin/loading"
       title={title}
-      subtitle="Loading"
-      status="interactive"
-      windowBodyClassName={windowBodyResetClass}
+      description="Preparing the private admin interface."
     >
-      <section className="flex min-h-[520px] items-center justify-center bg-[linear-gradient(180deg,#18243b_0%,#1c3456_30%,#2f4f73_100%)] p-6">
-        <div className="rounded-xl border border-border/80 bg-surface/95 px-6 py-5 text-center shadow-card">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/55">
-            Admin
-          </p>
-          <p className="mt-2 text-sm text-foreground/72">
-            Preparing the admin interface...
-          </p>
-        </div>
+      <section className={`${adminPanelClassName} p-5`}>
+        <p className="font-mono text-12 uppercase tracking-eyebrow text-ink-muted">
+          Admin
+        </p>
+        <p className="mt-2 text-15 text-ink-soft">
+          Preparing the admin interface...
+        </p>
       </section>
-    </WindowPageShell>
+    </AdminShell>
   );
 }

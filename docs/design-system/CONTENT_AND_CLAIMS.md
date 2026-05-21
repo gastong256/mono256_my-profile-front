@@ -62,6 +62,14 @@ Unsafe or excluded positioning:
 - `mono256_my-profile` is `stable`, not `in production`.
 - Do not publish engagement metrics.
 
+## Contact Form Rules
+
+- Direct contact links remain primary.
+- A protected contact form may be preserved as an operational integration.
+- Do not add new professional claims inside form helper copy.
+- Do not hardcode Turnstile keys, captcha tokens, backend secrets, or private environment values.
+- Do not remove backend captcha verification requirements from the submitted payload.
+
 ## Claims Audit Rules
 
 - Publish only claims marked `VALIDATED` or `VALIDATED_WITH_CAUTION`.

@@ -6,6 +6,11 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { AdminPageShell } from "@/components/admin/admin-page-shell";
 import {
+  adminMetaClassName,
+  adminPanelClassName,
+  adminPanelMutedClassName,
+} from "@/components/admin/admin-shell";
+import {
   DeliveryStatusBadge,
   ReviewStatusBadge,
 } from "@/components/admin/admin-status-badge";
@@ -170,12 +175,12 @@ export function AdminPage() {
       subtitle="Dashboard"
       description="Review incoming contact requests, inspect delivery state, and update the review lifecycle."
     >
-      <section className="rounded-xl border border-border/80 bg-surface/95 p-4 shadow-card">
+      <section className={`${adminPanelClassName} p-4`}>
         <div className="grid gap-3 md:grid-cols-4">
           <div>
             <label
               htmlFor="reviewStatus"
-              className="mb-2 block text-sm font-medium text-foreground/88"
+              className="mb-2 block text-14 font-medium text-ink"
             >
               Review status
             </label>
@@ -203,7 +208,7 @@ export function AdminPage() {
           <div>
             <label
               htmlFor="deliveryStatus"
-              className="mb-2 block text-sm font-medium text-foreground/88"
+              className="mb-2 block text-14 font-medium text-ink"
             >
               Delivery status
             </label>
@@ -233,7 +238,7 @@ export function AdminPage() {
           <div>
             <label
               htmlFor="pageSize"
-              className="mb-2 block text-sm font-medium text-foreground/88"
+              className="mb-2 block text-14 font-medium text-ink"
             >
               Page size
             </label>
@@ -275,49 +280,49 @@ export function AdminPage() {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line-soft pt-4">
           <div>
-            <p className="text-sm font-medium text-foreground">
+            <p className="text-14 font-medium text-ink">
               {pagination
                 ? `${pagination.total} total submissions`
                 : isLoading
                   ? "Loading submissions..."
                   : "No data"}
             </p>
-            <p className="text-xs text-foreground/65">
+            <p className="text-12 text-ink-muted">
               Page {query.page} with backend-driven filtering and pagination.
             </p>
           </div>
           {pagination ? (
-            <p className="text-xs font-mono uppercase tracking-wide text-foreground/55">
+            <p className={adminMetaClassName}>
               {pagination.totalPages} pages · {pagination.pageSize} per page
             </p>
           ) : null}
         </div>
       </section>
 
-      <section className="rounded-xl border border-border/80 bg-surface/95 shadow-card">
-        <div className="border-b border-border/70 px-4 py-3">
-          <p className="text-sm font-semibold text-foreground">Inbox</p>
-          <p className="text-xs text-foreground/65">
+      <section className={adminPanelClassName}>
+        <div className="border-b border-line-soft px-4 py-3">
+          <p className="text-14 font-semibold text-ink">Inbox</p>
+          <p className="text-12 text-ink-muted">
             Open a submission to view the full message and update review status.
           </p>
         </div>
 
         {errorMessage ? (
-          <div className="px-4 py-6 text-sm font-medium text-[#f0c674]">
+          <div className="px-4 py-6 text-14 font-medium text-warn">
             {errorMessage}
           </div>
         ) : null}
 
         {!errorMessage && isLoading ? (
-          <div className="px-4 py-10 text-sm text-foreground/70">
+          <div className="px-4 py-10 text-14 text-ink-soft">
             Loading submissions...
           </div>
         ) : null}
 
         {!errorMessage && !isLoading && data && data.items.length === 0 ? (
-          <div className="px-4 py-10 text-sm text-foreground/70">
+          <div className="px-4 py-10 text-14 text-ink-soft">
             No submissions match the current filters.
           </div>
         ) : null}
@@ -325,8 +330,8 @@ export function AdminPage() {
         {!errorMessage && data && data.items.length > 0 ? (
           <>
             <div className="hidden overflow-x-auto md:block">
-              <table className="min-w-full text-left text-sm">
-                <thead className="bg-background/30 text-xs uppercase tracking-wide text-foreground/60">
+              <table className="min-w-full text-left text-14">
+                <thead className="bg-surface-low font-mono text-12 uppercase tracking-eyebrow text-ink-muted">
                   <tr>
                     <th className="px-4 py-3 font-medium">Contact</th>
                     <th className="px-4 py-3 font-medium">Preview</th>
@@ -340,20 +345,16 @@ export function AdminPage() {
                   {data.items.map((item) => (
                     <tr
                       key={item.id}
-                      className="border-t border-border/70 align-top"
+                      className="border-t border-line-soft align-top"
                     >
                       <td className="px-4 py-3">
-                        <p className="font-medium text-foreground">
-                          {item.name}
-                        </p>
-                        <p className="text-xs text-foreground/65">
-                          {item.email}
-                        </p>
-                        <p className="mt-1 text-xs text-foreground/75">
+                        <p className="font-medium text-ink">{item.name}</p>
+                        <p className="text-12 text-ink-muted">{item.email}</p>
+                        <p className="mt-1 text-12 text-ink-soft">
                           {item.subject}
                         </p>
                       </td>
-                      <td className="px-4 py-3 text-foreground/75">
+                      <td className="px-4 py-3 text-ink-soft">
                         {item.messagePreview}
                       </td>
                       <td className="px-4 py-3">
@@ -362,13 +363,13 @@ export function AdminPage() {
                           <DeliveryStatusBadge value={item.deliveryStatus} />
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-foreground/75">
+                      <td className="px-4 py-3 text-ink-soft">
                         <p>{item.deliveryAttempts}</p>
-                        <p className="mt-1 text-xs text-foreground/60">
+                        <p className="mt-1 text-12 text-ink-muted">
                           Updated {formatDateTime(item.updatedAt)}
                         </p>
                       </td>
-                      <td className="px-4 py-3 text-xs text-foreground/70">
+                      <td className="px-4 py-3 text-12 text-ink-soft">
                         <p>{formatDateTime(item.createdAt)}</p>
                         <p className="mt-1">
                           Last attempt{" "}
@@ -396,14 +397,12 @@ export function AdminPage() {
               {data.items.map((item) => (
                 <article
                   key={item.id}
-                  className="rounded-xl border border-border/70 bg-background/20 p-4"
+                  className={`${adminPanelMutedClassName} p-4`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="font-semibold text-foreground">
-                        {item.name}
-                      </p>
-                      <p className="text-xs text-foreground/65">{item.email}</p>
+                      <p className="font-semibold text-ink">{item.name}</p>
+                      <p className="text-12 text-ink-muted">{item.email}</p>
                     </div>
                     <Link
                       href={`/admin/submissions/${item.id}`}
@@ -415,17 +414,15 @@ export function AdminPage() {
                       Open
                     </Link>
                   </div>
-                  <p className="mt-2 text-sm text-foreground/85">
-                    {item.subject}
-                  </p>
-                  <p className="mt-2 text-sm text-foreground/70">
+                  <p className="mt-2 text-14 text-ink">{item.subject}</p>
+                  <p className="mt-2 text-14 text-ink-soft">
                     {item.messagePreview}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <ReviewStatusBadge value={item.reviewStatus} />
                     <DeliveryStatusBadge value={item.deliveryStatus} />
                   </div>
-                  <div className="mt-3 text-xs text-foreground/60">
+                  <div className="mt-3 text-12 text-ink-muted">
                     <p>Attempts: {item.deliveryAttempts}</p>
                     <p>Created: {formatDateTime(item.createdAt)}</p>
                   </div>
@@ -435,8 +432,8 @@ export function AdminPage() {
           </>
         ) : null}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 px-4 py-3">
-          <p className="text-xs text-foreground/65">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line-soft px-4 py-3">
+          <p className="text-12 text-ink-muted">
             {pagination
               ? `Page ${pagination.page} of ${pagination.totalPages}`
               : "Pagination unavailable until results load."}

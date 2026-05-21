@@ -138,3 +138,11 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+.ai-local/
+
+# Local AI / Codex workflow artifacts
+AGENTS.md
+.codex/
+.agents/
+agents/

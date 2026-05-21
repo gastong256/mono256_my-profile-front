@@ -8,6 +8,10 @@ The current frontend also includes:
 - A private admin area at `/admin` for reviewing contact submissions.
 - A typed API layer for public and authenticated backend communication.
 
+## Design-System Refactor Contract
+
+The accepted Mono256 visual and content contract lives in `docs/design-system/`. For any design-system refactor work, those docs supersede older visual descriptions in this README.
+
 ## 1. Project Overview
 
 `mono256_my-profile-front` is a Next.js 14 frontend designed to:

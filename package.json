@@ -13,6 +13,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
+    "verify:mono256-contract": "node scripts/verify-mono256-contract.mjs",
     "commitlint": "commitlint --edit",
     "release:dry-run": "semantic-release --dry-run",
     "version:patch": "npm version patch --no-git-tag-version",

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 
 import { ContactPage } from "@/components/pages/contact-page";
+import { contactContent } from "@/content/contact";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Contact",
-  description:
-    "Direct contact for Gastón Gonzalez: email, GitHub, LinkedIn, and a protected message form.",
+  title: contactContent.meta.title,
+  description: contactContent.meta.description,
   path: "/contact",
 });
 

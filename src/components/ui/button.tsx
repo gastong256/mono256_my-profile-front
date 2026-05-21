@@ -29,7 +29,7 @@ export function buttonVariants({
 
   const variantClass: Record<ButtonVariant, string> = {
     primary:
-      "border-primary bg-cta text-cta-foreground hover:bg-primary-hover active:bg-primary-active",
+      "border-gold-edge bg-transparent text-gold hover:bg-gold-wash hover:text-gold active:bg-gold-wash",
     secondary:
       "border-interactive-border bg-interactive-subtle text-foreground hover:bg-nav-hover active:bg-nav-active",
     ghost:

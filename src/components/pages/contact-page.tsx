@@ -3,11 +3,12 @@
 import { FormEvent, useRef, useState } from "react";
 
 import { PageContainer } from "@/components/layout/mono256";
+import { ContactPanel } from "@/components/sections/contact-panel";
+import { SectionHeader } from "@/components/sections/section-header";
 import {
   TurnstileWidget,
   type TurnstileWidgetHandle,
 } from "@/components/shared/integrations/turnstile-widget";
-import { ExternalLink } from "@/components/shared/primitives/external-link";
 import { useSystemToast } from "@/components/shared/system/system-toast-provider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,38 +38,6 @@ const initialFormState: ContactFormState = {
   message: "",
   website: "",
 };
-
-type ContactRow = {
-  label: string;
-  value: string;
-  href?: string;
-};
-
-const contactRows: readonly ContactRow[] = [
-  {
-    label: "email",
-    value: contactContent.channels.email,
-    href: `mailto:${contactContent.channels.email}`,
-  },
-  {
-    label: "github",
-    value: "github.com/gastong256",
-    href: contactContent.channels.github,
-  },
-  {
-    label: "linkedin",
-    value: "linkedin.com/in/gastongonzalez256",
-    href: contactContent.channels.linkedin,
-  },
-  {
-    label: "location",
-    value: contactContent.details.location,
-  },
-  {
-    label: "availability",
-    value: contactContent.details.availability,
-  },
-] as const;
 
 function extractApiErrorMessage(error: ApiError): string | null {
   const { details } = error;
@@ -259,52 +228,29 @@ export function ContactPage() {
   }
 
   return (
-    <PageContainer width="wide" className="py-16 md:py-24">
-      <div className="grid gap-12 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-16">
-        <aside className="lg:sticky lg:top-8 lg:self-start">
-          <p className="font-mono text-12 uppercase tracking-eyebrow text-gold">
-            {contactContent.page.eyebrow}
-          </p>
-          <h1 className="mt-3 text-36 font-medium tracking-snug text-ink md:text-48">
-            {contactContent.page.title}
-          </h1>
-          <p className="mt-4 max-w-[36ch] text-16 leading-relaxed text-ink-soft">
-            {contactContent.page.lede}
-          </p>
-        </aside>
+    <PageContainer width="wide" className="py-12 md:py-16">
+      <SectionHeader
+        as="h1"
+        eyebrow={contactContent.page.eyebrow}
+        title={contactContent.page.title}
+        lede={contactContent.page.lede}
+      />
 
-        <div className="min-w-0 space-y-10">
-          <section aria-labelledby="contact-direct-title">
-            <h2
-              id="contact-direct-title"
-              className="text-22 font-medium tracking-snug text-ink"
-            >
-              Direct channels
-            </h2>
-            <ul className="mt-5 max-w-[520px] border-t border-line-soft">
-              {contactRows.map((row) => (
-                <li
-                  key={row.label}
-                  className="grid grid-cols-[110px_minmax(0,1fr)] gap-4 border-b border-line-soft py-3"
-                >
-                  <span className="font-mono text-12 uppercase tracking-mono text-ink-muted">
-                    {row.label}
-                  </span>
-                  {row.href ? (
-                    <ExternalLink
-                      href={row.href}
-                      className="w-fit border-b border-line text-15 text-ink transition-colors duration-base ease-ease hover:border-gold-edge hover:text-ink"
-                    >
-                      {row.value}
-                    </ExternalLink>
-                  ) : (
-                    <span className="text-15 text-ink">{row.value}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
+      <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:gap-16">
+        <div className="min-w-0">
+          <ContactPanel
+            email={contactContent.channels.email}
+            github={contactContent.channels.github}
+            linkedin={contactContent.channels.linkedin}
+            location={contactContent.details.location}
+            availability={contactContent.details.availability}
+          />
+          <p className="mt-10 max-w-[60ch] text-15 leading-relaxed text-ink-soft">
+            {contactContent.closingNote}
+          </p>
+        </div>
 
+        <div className="min-w-0">
           <form
             className="border border-line-soft bg-surface p-5 md:p-6"
             onSubmit={handleSubmit}

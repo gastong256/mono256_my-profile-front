@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SystemToastProvider } from "@/components/shared/system/system-toast-provider";
 import { defaultMetadata } from "@/lib/metadata";
 
+import { fraunces } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = defaultMetadata;
@@ -16,12 +17,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full">
-      <body className="flex min-h-screen flex-col overflow-x-hidden font-sans antialiased md:h-full md:overflow-hidden">
+    <html lang="en" className={`h-full ${fraunces.variable}`}>
+      <body className="flex min-h-screen flex-col overflow-x-hidden bg-bg font-sans text-ink antialiased md:h-full md:overflow-hidden">
         <HeaderUiProvider>
           <SystemToastProvider>
             <SiteHeader />
-            <main className="flex-1 md:min-h-0 md:overflow-hidden">
+            <main id="main" className="flex-1 md:min-h-0 md:overflow-hidden">
               {children}
             </main>
             <SiteFooter />

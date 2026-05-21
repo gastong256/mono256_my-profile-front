@@ -1,43 +1,221 @@
+/* ============================================================
+   Mono256 Design System — Tokens (v1.1.1)
+   Deep prussian atmosphere, restrained gold accent, bone ink.
+   This file is the runtime source of truth. Do not redefine
+   these tokens locally in components.
+   ============================================================ */
+
 :root {
-  --font-sans: "Avenir Next", "Segoe UI", "Trebuchet MS", "Verdana", sans-serif;
-  --font-mono: "IBM Plex Mono", "Menlo", "Monaco", "Consolas", monospace;
+  color-scheme: dark;
 
-  --color-bg: 221 28% 10%;
-  --color-fg: 215 23% 92%;
-  --color-surface: 222 23% 15%;
-  --color-surface-elevated: 221 24% 18%;
-  --color-surface-selected: 213 46% 28%;
-  --color-border: 218 22% 28%;
-  --color-muted: 217 12% 66%;
-  --color-text-primary: 215 23% 92%;
-  --color-text-secondary: 217 12% 72%;
+  /* ---------- PRIMITIVES · Color ---------- */
+  --mono-prussian-900: #0c1a33;
+  --mono-prussian-850: #0e1d38;
+  --mono-prussian-800: #0f1f3c;
+  --mono-prussian-700: #10223d;
+  --mono-prussian-600: #142949;
+  --mono-prussian-500: #1e3257;
+  --mono-prussian-400: #182a4a;
+  --mono-prussian-300: #142543;
 
-  --color-primary: 211 90% 56%;
-  --color-primary-hover: 212 88% 50%;
-  --color-primary-active: 213 84% 44%;
-  --color-primary-foreground: 210 40% 98%;
+  --mono-bone-100: #f2eedf;
+  --mono-bone-300: #c8c4b5;
+  --mono-bone-500: #7e8aa0;
+  --mono-bone-700: #4a5a75;
 
-  --color-accent: 198 78% 68%;
-  --color-accent-subtle: 209 60% 22%;
-  --color-accent-hover: 198 72% 62%;
-  --color-focus-ring: 211 92% 62%;
-  --color-selected: 213 46% 28%;
+  --mono-gold-500: #e8c97a;
+  --mono-gold-line: rgba(232, 201, 122, 0.36);
+  --mono-gold-dim: rgba(232, 201, 122, 0.14);
 
-  --color-interactive-border: 217 27% 34%;
-  --color-interactive-subtle: 215 26% 19%;
-  --color-nav-hover-bg: 214 31% 20%;
-  --color-nav-active-bg: 213 46% 28%;
+  --mono-ok-500: #94b97a;
+  --mono-warn-500: #e8c97a;
+  --mono-err-500: #d08a7c;
 
-  --color-cta-bg: 211 90% 56%;
-  --color-cta-foreground: 210 40% 98%;
+  /* ---------- SEMANTIC · Surfaces ---------- */
+  --mono-bg: var(--mono-prussian-900);
+  --mono-bg-soft: var(--mono-prussian-800);
+  --mono-surface: var(--mono-prussian-700);
+  --mono-surface-raised: var(--mono-prussian-600);
+  --mono-surface-low: var(--mono-prussian-850);
 
-  --color-success: 146 42% 55%;
-  --color-success-subtle: 146 40% 22%;
+  /* ---------- SEMANTIC · Lines ---------- */
+  --mono-line: var(--mono-prussian-500);
+  --mono-line-soft: var(--mono-prussian-400);
+  --mono-line-faint: var(--mono-prussian-300);
 
-  --color-brand: 211 90% 56%;
-  --color-brand-foreground: 210 40% 98%;
+  /* ---------- SEMANTIC · Text (bone ink) ---------- */
+  --mono-text: var(--mono-bone-100);
+  --mono-text-soft: var(--mono-bone-300);
+  --mono-text-muted: var(--mono-bone-500);
+  --mono-text-low: var(--mono-bone-700);
 
-  --radius-lg: 0.875rem;
-  --radius-md: 0.625rem;
-  --radius-sm: 0.5rem;
+  /* ---------- SEMANTIC · Accent (restrained gold) ---------- */
+  --mono-gold: var(--mono-gold-500);
+  --mono-gold-edge: var(--mono-gold-line);
+  --mono-gold-wash: var(--mono-gold-dim);
+
+  /* ---------- SEMANTIC · State ---------- */
+  --mono-ok: var(--mono-ok-500);
+  --mono-warn: var(--mono-warn-500);
+  --mono-err: var(--mono-err-500);
+  --mono-focus: var(--mono-gold-500);
+
+  /* ---------- TYPOGRAPHY · Families ---------- */
+  --mono-font-sans:
+    var(--font-geist, "Geist"), -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", system-ui, sans-serif;
+  --mono-font-mono:
+    var(--font-geist-mono, "Geist Mono"), ui-monospace, "SF Mono", Menlo,
+    Consolas, "Liberation Mono", monospace;
+  --mono-font-serif:
+    var(--font-fraunces, "Fraunces"), "Times New Roman", Georgia, serif;
+
+  /* ---------- TYPOGRAPHY · Scale ---------- */
+  --mono-fs-11: 11px;
+  --mono-fs-12: 12px;
+  --mono-fs-13: 13px;
+  --mono-fs-14: 14px;
+  --mono-fs-15: 15px;
+  --mono-fs-16: 16px;
+  --mono-fs-18: 18px;
+  --mono-fs-22: 22px;
+  --mono-fs-28: 28px;
+  --mono-fs-36: 36px;
+  --mono-fs-48: 48px;
+  --mono-fs-64: 64px;
+
+  /* ---------- TYPOGRAPHY · Line height ---------- */
+  --mono-lh-tight: 1.05;
+  --mono-lh-display: 1.1;
+  --mono-lh-snug: 1.3;
+  --mono-lh-normal: 1.55;
+  --mono-lh-relaxed: 1.65;
+  --mono-lh-loose: 1.7;
+
+  /* ---------- TYPOGRAPHY · Tracking ---------- */
+  --mono-tr-tight: -0.025em;
+  --mono-tr-snug: -0.015em;
+  --mono-tr-normal: 0;
+  --mono-tr-mono: 0.02em;
+  --mono-tr-eyebrow: 0.06em;
+  --mono-tr-cap: 0.12em;
+
+  /* ---------- SPACING (4px base) ---------- */
+  --mono-s-1: 4px;
+  --mono-s-2: 8px;
+  --mono-s-3: 12px;
+  --mono-s-4: 16px;
+  --mono-s-5: 24px;
+  --mono-s-6: 32px;
+  --mono-s-7: 48px;
+  --mono-s-8: 64px;
+  --mono-s-9: 96px;
+  --mono-s-10: 128px;
+
+  /* ---------- LAYOUT widths ---------- */
+  --mono-w-prose: 640px;
+  --mono-w-default: 720px;
+  --mono-w-wide: 960px;
+  --mono-w-max: 1120px;
+  --mono-w-sidebar: 320px;
+
+  /* ---------- RADIUS (almost square) ---------- */
+  --mono-r-1: 2px;
+  --mono-r-2: 4px;
+  --mono-r-none: 0;
+
+  /* ---------- BORDER widths ---------- */
+  --mono-bw-hair: 1px;
+  --mono-bw-edge: 2px;
+
+  /* ---------- ELEVATION ---------- */
+  --mono-shadow-none: none;
+  --mono-shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.32);
+  --mono-shadow-panel:
+    0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 16px 56px rgba(0, 0, 0, 0.4);
+
+  /* ---------- MOTION ---------- */
+  --mono-d-fast: 120ms;
+  --mono-d-base: 180ms;
+  --mono-d-slow: 240ms;
+  --mono-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- Z-INDEX ---------- */
+  --mono-z-base: 0;
+  --mono-z-raised: 10;
+  --mono-z-nav: 50;
+  --mono-z-overlay: 100;
+  --mono-z-modal: 200;
+  --mono-z-toast: 300;
+
+  /* ============================================================
+     Legacy `--color-*` and `--font-*` aliases.
+     Existing components (and Tailwind utilities like
+     `bg-background`, `text-foreground`, `border-border`, etc.)
+     are wired to these names. Aliases below map them onto
+     the Mono256 deep-prussian / bone / gold semantics so the
+     repo stays coherent until pages migrate to the new
+     numeric/semantic Mono256 utilities.
+
+     Stored as `H S% L%` triplets so Tailwind's
+     `hsl(var(--color-*) / <alpha-value>)` mapping continues
+     to compose with opacity utilities.
+     ============================================================ */
+
+  /* Prussian / bone / gold expressed as HSL triplets. */
+  --color-bg: 217 62% 12%; /* prussian-900  #0C1A33 */
+  --color-fg: 47 47% 91%; /* bone-100      #F2EEDF */
+  --color-surface: 215 59% 16%; /* prussian-700  #10223D */
+  --color-surface-elevated: 217 56% 18%; /* prussian-600  #142949 */
+  --color-surface-selected: 220 50% 23%; /* prussian-500  #1E3257 */
+  --color-border: 220 50% 23%; /* line          #1E3257 */
+  --color-muted: 222 12% 56%; /* bone-500      #7E8AA0 */
+  --color-text-primary: 47 47% 91%; /* bone-100 */
+  --color-text-secondary: 47 18% 75%; /* bone-300      #C8C4B5 */
+
+  /* Gold (restrained accent) — used for focus, status, link edge. */
+  --color-primary: 41 71% 70%; /* gold-500      #E8C97A */
+  --color-primary-hover: 41 60% 64%;
+  --color-primary-active: 41 50% 56%;
+  --color-primary-foreground: 217 62% 12%;
+
+  --color-accent: 41 71% 70%;
+  --color-accent-subtle: 220 50% 23%;
+  --color-accent-hover: 41 60% 64%;
+  --color-focus-ring: 41 71% 70%;
+  --color-selected: 220 50% 23%;
+
+  /* Brand mark color reuses gold for the framed `G`. */
+  --color-brand: 41 71% 70%;
+  --color-brand-foreground: 217 62% 12%;
+
+  --color-interactive-border: 222 47% 28%; /* prussian-400 #182A4A */
+  --color-interactive-subtle: 215 59% 16%;
+  --color-nav-hover-bg: 222 47% 28%;
+  --color-nav-active-bg: 220 50% 23%;
+
+  --color-cta-bg: 41 71% 70%;
+  --color-cta-foreground: 217 62% 12%;
+
+  --color-success: 90 32% 60%; /* ok-500 */
+  --color-success-subtle: 90 24% 28%;
+
+  /* Legacy font variables now follow Mono256 stacks. */
+  --font-sans: var(--mono-font-sans);
+  --font-mono: var(--mono-font-mono);
+  --font-serif: var(--mono-font-serif);
+
+  /* Legacy radii (use 4px hard limit from Mono256). */
+  --radius-lg: var(--mono-r-2);
+  --radius-md: var(--mono-r-2);
+  --radius-sm: var(--mono-r-1);
+}
+
+/* Reduced motion — collapse system transitions. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mono-d-fast: 0.01ms;
+    --mono-d-base: 0.01ms;
+    --mono-d-slow: 0.01ms;
+  }
 }

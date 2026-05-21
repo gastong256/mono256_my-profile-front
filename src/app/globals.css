@@ -9,105 +9,78 @@
     @apply border-border;
   }
 
+  html {
+    color-scheme: dark;
+    font-family: var(--mono-font-sans);
+  }
+
   html,
   body {
     @apply min-h-full bg-background text-foreground;
   }
 
   body {
-    position: relative;
-    background-image:
-      radial-gradient(
-        circle at 50% 12%,
-        rgba(173, 209, 255, 0.08),
-        transparent 24%
-      ),
-      radial-gradient(
-        circle at 52% 64%,
-        rgba(68, 148, 255, 0.11),
-        transparent 31%
-      ),
-      linear-gradient(180deg, #0b1424 0%, #070d18 100%);
-    background-size: auto, auto, auto;
-    background-attachment: fixed;
-  }
-
-  @media (max-width: 768px) {
-    body {
-      background-attachment: scroll;
-    }
-  }
-
-  body::before,
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  body::before {
-    background:
-      linear-gradient(
-        135deg,
-        transparent 0 8%,
-        rgba(255, 255, 255, 0.018) 8.2% 8.45%,
-        transparent 8.7% 100%
-      ),
-      linear-gradient(
-        315deg,
-        transparent 0 11%,
-        rgba(74, 146, 255, 0.14) 11.15% 11.35%,
-        transparent 11.55% 100%
-      ),
-      linear-gradient(
-        225deg,
-        transparent 0 87%,
-        rgba(255, 255, 255, 0.018) 87.15% 87.35%,
-        transparent 87.55% 100%
-      );
-    opacity: 0.42;
-  }
-
-  body::after {
-    background-image: radial-gradient(
-      rgba(255, 255, 255, 0.045) 0.6px,
-      transparent 0.6px
-    );
-    background-size: 3px 3px;
-    opacity: 0.16;
-    mix-blend-mode: screen;
-  }
-
-  @media (max-width: 768px) {
-    body::after {
-      opacity: 0.08;
-      mix-blend-mode: normal;
-    }
+    background-color: var(--mono-bg);
+    color: var(--mono-text);
+    font-family: var(--mono-font-sans);
+    font-size: var(--mono-fs-16);
+    line-height: var(--mono-lh-relaxed);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   a {
-    @apply text-brand transition-colors;
+    @apply text-foreground transition-colors;
+    text-decoration: none;
   }
 
   a:hover {
-    @apply text-brand-hover;
+    color: var(--mono-text);
+  }
+
+  strong {
+    color: var(--mono-text);
+    font-weight: inherit;
   }
 
   ::selection {
-    background: hsl(var(--color-selected) / 0.85);
-    color: hsl(var(--color-fg) / 1);
+    background: rgba(232, 201, 122, 0.28);
+    color: var(--mono-text);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    body::before {
-      opacity: 0.24;
-    }
+  :focus-visible {
+    outline: 2px solid var(--mono-focus);
+    outline-offset: 3px;
+  }
+}
 
-    body::after {
-      opacity: 0;
-      mix-blend-mode: normal;
-    }
+@layer components {
+  /*
+    Accessibility — skip link.
+    Visually hidden until focused; lands top-left on the prussian
+    surface with a gold border.
+  */
+  .skip-link {
+    position: absolute;
+    top: -64px;
+    left: 8px;
+    z-index: var(--mono-z-overlay);
+    padding: 8px 12px;
+    background: var(--mono-surface);
+    color: var(--mono-text);
+    border: 1px solid var(--mono-gold);
+    border-radius: var(--mono-r-1);
+    font-family: var(--mono-font-mono);
+    font-size: var(--mono-fs-13);
+    letter-spacing: var(--mono-tr-mono);
+    transition: top var(--mono-d-base) var(--mono-ease);
+  }
+
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    top: 8px;
+    outline: none;
   }
 }
 
@@ -128,7 +101,7 @@
   }
 
   .ui-nav-item {
-    @apply rounded-lg px-1.5 py-1 transition-colors hover:bg-nav-hover/70;
+    @apply rounded-1 px-1.5 py-1 transition-colors hover:bg-nav-hover/70;
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/70;
   }
 
@@ -141,11 +114,11 @@
   }
 
   .ui-panel {
-    @apply rounded-lg border border-border/80 bg-surface;
+    @apply rounded-1 border border-border/80 bg-surface;
   }
 
   .ui-panel-elevated {
-    @apply rounded-lg border border-border-interactive/80 bg-surface-elevated shadow-card;
+    @apply rounded-1 border border-border-interactive/80 bg-surface-elevated shadow-soft;
   }
 
   .cursor-blink {

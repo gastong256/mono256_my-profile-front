@@ -29,6 +29,7 @@ export function MobileNavigation({ activeHref }: MobileNavigationProps) {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
+  const hasOpenedRef = useRef(false);
   const drawerId = useId();
 
   const close = useCallback(() => {
@@ -89,8 +90,9 @@ export function MobileNavigation({ activeHref }: MobileNavigationProps) {
   // Focus management — move to close button on open, restore on close.
   useEffect(() => {
     if (open) {
+      hasOpenedRef.current = true;
       closeRef.current?.focus();
-    } else {
+    } else if (hasOpenedRef.current) {
       triggerRef.current?.focus({ preventScroll: true });
     }
   }, [open]);
@@ -132,7 +134,7 @@ export function MobileNavigation({ activeHref }: MobileNavigationProps) {
         data-state={open ? "open" : "closed"}
         onClick={close}
         className={cn(
-          "fixed inset-0 z-overlay bg-black/50",
+          "fixed inset-0 z-overlay bg-[rgba(12,26,51,0.72)]",
           "transition-opacity duration-slow ease-ease",
           open
             ? "pointer-events-auto opacity-100"
@@ -146,12 +148,15 @@ export function MobileNavigation({ activeHref }: MobileNavigationProps) {
         ref={drawerRef}
         role="dialog"
         aria-modal="true"
+        aria-hidden={!open}
         aria-label="Navigation"
         data-state={open ? "open" : "closed"}
         className={cn(
           "fixed inset-y-0 right-0 z-modal flex h-full w-[min(80vw,320px)] flex-col bg-bg-soft p-6",
           "transition-transform duration-slow ease-ease",
-          open ? "translate-x-0" : "translate-x-full"
+          open
+            ? "pointer-events-auto translate-x-0"
+            : "pointer-events-none translate-x-full"
         )}
       >
         <div className="flex items-center justify-end">
@@ -160,6 +165,7 @@ export function MobileNavigation({ activeHref }: MobileNavigationProps) {
             type="button"
             aria-label="Close menu"
             onClick={close}
+            tabIndex={open ? 0 : -1}
             className={cn(
               "inline-flex h-11 w-11 items-center justify-center text-ink-soft",
               "font-mono text-22 leading-none transition-colors duration-base ease-ease hover:text-ink",
@@ -180,6 +186,7 @@ export function MobileNavigation({ activeHref }: MobileNavigationProps) {
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     onClick={close}
+                    tabIndex={open ? 0 : -1}
                     className={cn(
                       "block py-3 text-18 transition-colors duration-base ease-ease",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/70",

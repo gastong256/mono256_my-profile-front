@@ -1,15 +1,31 @@
 import type { MetadataRoute } from "next";
 
-import { getPublicSiteUrl } from "@/lib/env";
+import { siteContent } from "@/content/site";
 
 export default function robots(): MetadataRoute.Robots {
-  const siteUrl = getPublicSiteUrl();
+  const siteUrl = siteContent.url;
 
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: [
+          "/admin",
+          "/admin/",
+          "/api",
+          "/api/",
+          "/create",
+          "/create/",
+          "/product",
+          "/product/",
+          "/projects",
+          "/projects/",
+          "/result",
+          "/result/",
+        ],
+      },
+    ],
     sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

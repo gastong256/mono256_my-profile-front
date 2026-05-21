@@ -1,21 +1,23 @@
 import type { MetadataRoute } from "next";
 
-import { projectsContent } from "@/content/projects";
-import { getPublicSiteUrl } from "@/lib/env";
+import { siteContent } from "@/content/site";
 
-const routes = ["", "/about", "/projects", "/contact", "/product", "/create"];
+const publicRoutes = [
+  { path: "/", priority: 1 },
+  { path: "/experience", priority: 0.9 },
+  { path: "/technical-work", priority: 0.8 },
+  { path: "/about", priority: 0.7 },
+  { path: "/contact", priority: 0.7 },
+] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const siteUrl = getPublicSiteUrl();
-  const projectRoutes = projectsContent.map(
-    (project) => `/projects/${project.slug}`
-  );
+  const siteUrl = siteContent.url;
 
-  return [...routes, ...projectRoutes].map((route) => ({
-    url: `${siteUrl}${route}`,
+  return publicRoutes.map((route) => ({
+    url: `${siteUrl}${route.path === "/" ? "" : route.path}`,
     lastModified: now,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route.startsWith("/projects/") ? 0.65 : 0.7,
+    changeFrequency: route.path === "/" ? "weekly" : "monthly",
+    priority: route.priority,
   }));
 }

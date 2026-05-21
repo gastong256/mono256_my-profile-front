@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 
 import { siteContent } from "@/content/site";
-import { getPublicSiteUrl } from "@/lib/env";
 
-const baseUrl = getPublicSiteUrl();
+const baseUrl = siteContent.url;
 const metadataBase = new URL(baseUrl);
+const ogImage = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Mono256 Workspace System — Gastón Gonzalez, Senior Software Engineer",
+};
 
 type CreatePageMetadataInput = {
   title: string;
@@ -19,15 +24,46 @@ export const defaultMetadata: Metadata = {
     template: `%s | ${siteContent.name}`,
   },
   description: siteContent.description,
+  applicationName: "Mono256",
+  authors: [{ name: siteContent.name, url: baseUrl }],
+  creator: siteContent.name,
+  publisher: siteContent.name,
+  category: "technology",
+  keywords: [
+    "Gastón Gonzalez",
+    "Senior Software Engineer",
+    "backend systems",
+    "automation",
+    "DevOps",
+    "production systems",
+  ],
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/manifest.webmanifest",
   openGraph: {
     title: siteContent.title,
     description: siteContent.description,
     url: baseUrl,
     siteName: siteContent.name,
-    type: "website",
+    locale: "en_US",
+    type: "profile",
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteContent.title,
+    description: siteContent.description,
+    images: [ogImage.url],
   },
 };
 
@@ -39,7 +75,9 @@ export function createPageMetadata({
   const url = new URL(path, baseUrl).toString();
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
     description,
     alternates: {
       canonical: path,
@@ -50,6 +88,13 @@ export function createPageMetadata({
       url,
       siteName: siteContent.name,
       type: "website",
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage.url],
     },
   };
 }

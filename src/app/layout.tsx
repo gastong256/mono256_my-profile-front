@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 import { HeaderUiProvider } from "@/components/layout/header-ui-provider";
 import { SystemToastProvider } from "@/components/shared/system/system-toast-provider";
@@ -8,6 +8,11 @@ import { fraunces } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = defaultMetadata;
+
+export const viewport: Viewport = {
+  colorScheme: "dark",
+  themeColor: "#0C1A33",
+};
 
 export default function RootLayout({
   children,

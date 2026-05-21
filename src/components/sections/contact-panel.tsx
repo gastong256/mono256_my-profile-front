@@ -49,7 +49,7 @@ export function ContactPanel({
         {rows.map((row) => (
           <li
             key={row.label}
-            className="grid grid-cols-[110px_minmax(0,1fr)] gap-4 border-b border-line-soft py-3"
+            className="grid grid-cols-[88px_minmax(0,1fr)] gap-4 border-b border-line-soft py-3 sm:grid-cols-[110px_minmax(0,1fr)]"
           >
             <span className="font-mono text-12 uppercase tracking-mono text-ink-muted">
               {row.label}
@@ -58,12 +58,12 @@ export function ContactPanel({
               <CommandLink
                 href={row.href}
                 external={"external" in row ? row.external : false}
-                className="text-15 font-sans tracking-normal"
+                className="min-w-0 break-all text-15 font-sans tracking-normal"
               >
                 {row.value}
               </CommandLink>
             ) : (
-              <span className="text-15 text-ink">{row.value}</span>
+              <span className="min-w-0 text-15 text-ink">{row.value}</span>
             )}
           </li>
         ))}

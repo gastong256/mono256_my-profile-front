@@ -22,7 +22,7 @@ const widthClass: Record<NonNullable<PageContainerProps["width"]>, string> = {
 /**
  * Mono256 page container.
  *
- * Centers content with the canonical 1120px hard limit and 32px
+ * Centers content with the canonical 1120px hard limit and responsive
  * horizontal padding. Pages compose this with `SectionShell` and
  * page-specific section components.
  */
@@ -34,7 +34,7 @@ export function PageContainer({
   return (
     <div
       className={cn(
-        "mx-auto w-full px-6 md:px-8",
+        "mx-auto w-full px-4 sm:px-6 md:px-8",
         widthClass[width],
         className
       )}

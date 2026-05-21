@@ -40,6 +40,8 @@ const requiredText = [
   "https://www.linkedin.com/in/gastongonzalez256",
   "Do not present Santander as current employment",
   "Do not copy preview HTML",
+  "v1.1.1 navigation model is accepted",
+  "Navigation Model Patch v1.2 is future backlog only",
 ];
 
 const errors = [];

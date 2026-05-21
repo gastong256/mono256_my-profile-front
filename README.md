@@ -1,10 +1,11 @@
 # mono256_my-profile-front
 
-Frontend application for **mono256_my-profile**. This repository delivers a production-ready personal professional website built with a static-first architecture, and it establishes the foundation for a future developer-facing generator product.
+Frontend application for **mono256_my-profile**. This repository delivers the Mono256 personal professional website and is being refactored around the committed design-system contract in `docs/design-system/`.
 
-The current frontend also includes:
+The current frontend also includes legacy product, contact, and admin surfaces that must be handled carefully during the public-site refactor:
 
-- A real backend-connected public contact form.
+- Existing public marketing/profile routes.
+- Existing product-flow route experiments.
 - A private admin area at `/admin` for reviewing contact submissions.
 - A typed API layer for public and authenticated backend communication.
 
@@ -17,17 +18,10 @@ The accepted Mono256 visual and content contract lives in `docs/design-system/`.
 `mono256_my-profile-front` is a Next.js 14 frontend designed to:
 
 - Present a professional personal website.
-- Communicate the future product direction.
-- Provide a stable base for evolving into a generator platform.
+- Preserve operationally useful admin/API boundaries while the public IA is refactored.
+- Keep implementation quality high through linting, type-checking, build validation, and contract checks.
 
-Core product promise:
-
-> Meet me and generate your personal website in two clicks.
-
-Two clicks means:
-
-1. Connect GitHub.
-2. Connect Vercel.
+The accepted public-site target is the five-route IA documented in `docs/design-system/`: `/`, `/experience`, `/technical-work`, `/about`, and `/contact`.
 
 ## 2. Purpose Of This Repository
 
@@ -35,8 +29,8 @@ This repository is the frontend entrypoint of the broader `mono256_my-profile` p
 
 It currently serves:
 
-- Marketing and professional profile pages (Home, About, Projects, Contact, Product).
-- A product boundary for future generated flows (`/create`, `/result/[id]`).
+- Marketing and professional profile pages from the previous implementation.
+- Product-flow experiments that are not part of the accepted public IA.
 - A hidden admin route for internal contact-submission operations (`/admin`).
 - Baseline operational readiness through linting, type-checking, and CI.
 
@@ -62,7 +56,7 @@ Window-shell layout primitives are centralized in `src/components/shared/window/
 ### Route Segmentation
 
 - `(marketing)` group: public profile and product-marketing pages.
-- `(product)` group: future generator flow routes.
+- `(product)` group: legacy product-flow experiments.
 - `admin` group: private login and contact-submission review flows.
 - `api/health`: backend health placeholder endpoint.
 
@@ -351,13 +345,9 @@ Notes:
 
 ## 11. Future Roadmap Summary
 
-Planned evolution from profile website to productized generator:
+The current priority is the accepted public-site refactor described in `docs/design-system/`.
 
-1. Implement authentication and OAuth connections (GitHub, Vercel).
-2. Build repository/profile ingestion pipeline.
-3. Generate site configurations and themed templates.
-4. Automate preview + production deployments.
-5. Add dashboard-level management for generated websites.
+Later product-flow experiments should remain secondary until the public personal website is implemented, stabilized, audited, and no longer shares stale public IA with the previous implementation.
 
 ## 12. Main Project Concept Link
 
@@ -366,5 +356,5 @@ Main concept repository: [mono256_my-profile](https://github.com/mono256/mono256
 Project direction statement:
 
 - Personal website first.
-- Product generator second.
-- Fast website creation for developers with two-click onboarding.
+- Product-flow experiments second.
+- Public-site correctness, claim safety, and design-system fidelity before new product positioning.

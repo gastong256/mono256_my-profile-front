@@ -14,11 +14,29 @@ When files disagree, use this order:
 3. `src/content/*` is the implementation source of truth for published content after UI work begins.
 4. Component code is subordinate to the contract, tokens, and content files.
 
+## Governance Decision
+
+Version 1.1.1 is accepted as the governing design-system contract for the initial refactor. The v1.1.1 navigation model is accepted for the initial implementation and must be implemented faithfully.
+
+Navigation Model Patch v1.2 is future backlog only. It is not defined yet, must not block the v1.1.1 refactor, and must not be used to redesign the initial navigation.
+
 ## Accepted Direction
 
 Deep prussian, restrained gold, technical typography. Terminal as language and rhythm, not decoration. Editorial weight without theatre.
 
 This is not a redesign brief. Do not introduce a new palette, a new aesthetic, a fake OS, a terminal portfolio, a SaaS dashboard, a hacker UI, a gamer UI, or a generic portfolio template.
+
+## Public IA
+
+The accepted public routes for the initial refactor are:
+
+- `/`
+- `/experience`
+- `/technical-work`
+- `/about`
+- `/contact`
+
+Legacy public routes from previous implementations are cleanup concerns for later stages. They must not expand the target IA.
 
 ## Doc Map
 

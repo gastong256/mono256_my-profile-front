@@ -72,6 +72,22 @@ Run this checklist before merging any implementation of the Mono256 design syste
 - [ ] Checked with `prefers-reduced-motion`.
 - [ ] Checked at 200% zoom.
 
+## Validation Commands
+
+Actual repo commands:
+
+- [ ] `pnpm format:check`
+- [ ] `pnpm lint`
+- [ ] `pnpm typecheck`
+- [ ] `pnpm verify:mono256-contract`
+- [ ] `pnpm build`
+
+Recommended, not currently found:
+
+- Automated unit or integration tests.
+- Automated accessibility checks.
+- Automated visual regression checks.
+
 ## Final Pass
 
 - [ ] No preview HTML has been copied into production source.

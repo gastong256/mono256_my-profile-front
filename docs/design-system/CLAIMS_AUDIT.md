@@ -27,7 +27,7 @@ Implementation must not publish a claim tagged `NEEDS_VALIDATION`, `INTERVIEW_ON
 | Email: hello@gastong256.dev                 | `VALIDATED_WITH_CAUTION` | Confirm mailbox routing before launch. |
 | GitHub: github.com/gastong256               | `VALIDATED`              |                                        |
 | LinkedIn: linkedin.com/in/gastongonzalez256 | `VALIDATED`              | Do not use `/in/gastong256`.           |
-| Location: Argentina · Remote worldwide      | `VALIDATED`              |                                        |
+| Location: Argentina · Remote                | `VALIDATED`              |                                        |
 | English-language site                       | `VALIDATED`              | Do not mention English level.          |
 
 ## Positioning

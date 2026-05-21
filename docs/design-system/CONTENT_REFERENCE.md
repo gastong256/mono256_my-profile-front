@@ -21,11 +21,10 @@ export const contactContent = {
     linkedin: "https://www.linkedin.com/in/gastongonzalez256",
   },
   details: {
-    location: "Argentina · Remote worldwide",
+    location: "Argentina · Remote",
     availability: "Open to senior & consulting roles",
   },
-  closingNote:
-    "Open to senior & consulting roles. Argentina · remote worldwide.",
+  closingNote: "Open to senior & consulting roles. Argentina · remote.",
   meta: {
     title: "Contact — Gastón Gonzalez",
     description:

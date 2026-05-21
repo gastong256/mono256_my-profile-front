@@ -17,6 +17,8 @@ The target implementation is a five-route static personal site:
 
 No additional public routes are part of the accepted refactor.
 
+Version 1.1.1 governs the initial implementation, including the accepted AppShell, Header, and navigation model. Navigation Model Patch v1.2 is future backlog only and must not delay or reshape the v1.1.1 refactor.
+
 ## Recommended Sequence
 
 1. Wire design foundations: `src/styles/tokens.css`, global styles, fonts, and Tailwind theme mapping.
@@ -33,8 +35,20 @@ No additional public routes are part of the accepted refactor.
 
 - Prefer Tailwind v4 CSS-first theming with `@theme inline`.
 - Keep CSS custom properties as runtime truth.
-- Tailwind v3 config mapping is acceptable only if v4 is not available.
+- The current repo uses Tailwind v3; adapt the v1.1.1 token semantics through `tailwind.config.ts` for the initial implementation unless a later explicit migration changes the stack.
 - Do not solve token gaps by inventing local one-off colors or scales inside components.
+
+## Validation Commands
+
+Actual repo commands available for this stage:
+
+- `pnpm format:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm verify:mono256-contract`
+- `pnpm build`
+
+No package test script is currently defined. Accessibility, responsive, and visual QA remain manual checks until tooling is added.
 
 ## Agent Warnings
 

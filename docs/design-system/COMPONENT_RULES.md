@@ -42,6 +42,8 @@ Never remove focus outlines. Do not use scale, lift, glow, or shadow changes for
 ## Structural Components
 
 - Header is a horizontal strip, not a floating pill or capsule.
+- The v1.1.1 Header and navigation model are accepted for the initial implementation. Keep nav items, labels, and active-state logic centralized.
+- Navigation Model Patch v1.2 is future backlog only; do not redesign navigation during the v1.1.1 refactor.
 - Mobile navigation may use a drawer, but it must close on Escape and backdrop click.
 - Footer is minimal: copyright and version or location/status line. No sitemap, badges, or social icon rail.
 - PageContainer owns page width and padding. Do not duplicate page chrome inside sections.

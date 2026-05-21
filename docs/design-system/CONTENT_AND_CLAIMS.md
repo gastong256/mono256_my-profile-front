@@ -21,7 +21,7 @@ Use these values exactly unless the content source changes:
 - Email link: `mailto:hello@gastong256.dev`
 - GitHub: `https://github.com/gastong256`
 - LinkedIn: `https://www.linkedin.com/in/gastongonzalez256`
-- Location: `Argentina · Remote worldwide`
+- Location: `Argentina · Remote`
 
 Do not use `linkedin.com/in/gastong256`.
 

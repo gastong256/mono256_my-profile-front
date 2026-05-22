@@ -20,7 +20,7 @@ export function ExperienceRecord({
             <p className="mt-3 inline-flex items-center gap-2 text-ok">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-ok"
+                className="h-1.5 w-1.5 rounded-1 bg-ok"
               />
               most recent
             </p>

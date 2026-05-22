@@ -11,8 +11,6 @@ import {
 } from "react";
 
 import { focusVisibleRingClass } from "@/components/ui/foundation";
-import { useHeaderUi } from "@/components/layout/header-ui-provider";
-import { statusPillClassName } from "@/components/ui/status-pill";
 import { cn } from "@/lib/utils/cn";
 
 export type SystemToastTone = "success" | "error" | "warning" | "info";
@@ -66,69 +64,57 @@ const defaultTitleByTone: Record<SystemToastTone, string> = {
 
 function statusToneClassName(tone: SystemToastTone) {
   const base =
-    "inline-flex rounded-full border px-2 py-0.5 text-[10px] font-mono uppercase tracking-[0.18em]";
+    "inline-flex rounded-1 border px-2 py-0.5 text-[10px] font-mono uppercase tracking-[0.18em]";
 
   if (tone === "success") {
-    return statusPillClassName(base, "success");
+    return `${base} border-ok/45 bg-surface-low text-ok`;
   }
 
   if (tone === "info") {
-    return statusPillClassName(base, "brand");
+    return `${base} border-gold/40 bg-surface-low text-gold`;
   }
 
   if (tone === "warning") {
-    return `${base} border-[#f0c674]/35 bg-[#f0c674]/14 text-[#f0c674]`;
+    return `${base} border-warn/45 bg-surface-low text-warn`;
   }
 
-  return `${base} border-[#f38ba8]/35 bg-[#f38ba8]/14 text-[#f5a3b7]`;
+  return `${base} border-err/45 bg-surface-low text-err`;
 }
 
 function accentClassName(tone: SystemToastTone) {
   if (tone === "success") {
-    return "bg-success";
+    return "bg-ok";
   }
 
   if (tone === "info") {
-    return "bg-brand";
+    return "bg-gold";
   }
 
   if (tone === "warning") {
-    return "bg-[#f0c674]";
+    return "bg-warn";
   }
 
-  return "bg-[#f38ba8]";
+  return "bg-err";
 }
 
 function toastSurfaceClassName(tone: SystemToastTone) {
   if (tone === "success") {
-    return "border-[#2b8a5a]/70 bg-[linear-gradient(180deg,rgba(22,76,52,0.97)_0%,rgba(15,58,40,0.98)_100%)] text-[#def7e8]";
+    return "border-ok/55 bg-bg-soft text-ink";
   }
 
   if (tone === "info") {
-    return "border-brand/60 bg-[linear-gradient(180deg,rgba(24,62,112,0.97)_0%,rgba(16,44,85,0.98)_100%)] text-[#e2efff]";
+    return "border-gold-edge bg-bg-soft text-ink";
   }
 
   if (tone === "warning") {
-    return "border-[#a06a17]/70 bg-[linear-gradient(180deg,rgba(97,63,14,0.97)_0%,rgba(74,47,10,0.98)_100%)] text-[#fff0c8]";
+    return "border-warn/55 bg-bg-soft text-ink";
   }
 
-  return "border-[#a04c61]/70 bg-[linear-gradient(180deg,rgba(102,34,50,0.97)_0%,rgba(78,24,38,0.98)_100%)] text-[#ffe1e8]";
+  return "border-err/55 bg-bg-soft text-ink";
 }
 
-function toastSecondaryTextClassName(tone: SystemToastTone) {
-  if (tone === "success") {
-    return "text-[#def7e8]/78";
-  }
-
-  if (tone === "info") {
-    return "text-[#e2efff]/76";
-  }
-
-  if (tone === "warning") {
-    return "text-[#fff0c8]/78";
-  }
-
-  return "text-[#ffe1e8]/78";
+function toastSecondaryTextClassName() {
+  return "text-ink-soft";
 }
 
 function labelByTone(tone: SystemToastTone) {
@@ -162,7 +148,6 @@ export function SystemToastProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const { isMobileMenuOpen } = useHeaderUi();
   const [isDesktopToastViewport, setIsDesktopToastViewport] = useState(false);
   const [toasts, setToasts] = useState<SystemToast[]>([]);
   const timeoutIdsRef = useRef<Map<number, ReturnType<typeof setTimeout>>>(
@@ -330,20 +315,14 @@ export function SystemToastProvider({
   return (
     <SystemToastContext.Provider value={value}>
       {children}
-      <div
-        className={cn(
-          "pointer-events-none fixed right-3 top-[4.75rem] z-50 flex w-[min(20.5rem,calc(100vw-1rem))] flex-col gap-2.5 transition-opacity duration-150 md:right-4 md:top-[5.25rem] md:w-[21rem] lg:bottom-12 lg:right-5 lg:top-auto lg:w-[21.5rem] lg:gap-3",
-          isMobileMenuOpen ? "invisible opacity-0" : "visible opacity-100"
-        )}
-        aria-hidden={isMobileMenuOpen}
-      >
+      <div className="pointer-events-none fixed right-3 top-[4.75rem] z-50 flex w-[min(20.5rem,calc(100vw-1rem))] flex-col gap-2.5 transition-opacity duration-150 md:right-4 md:top-[5.25rem] md:w-[21rem] lg:bottom-12 lg:right-5 lg:top-auto lg:w-[21.5rem] lg:gap-3">
         {toasts.map((toast) => (
           <section
             key={toast.id}
             role={toast.tone === "error" ? "alert" : "status"}
             aria-live={toast.tone === "error" ? "assertive" : "polite"}
             className={cn(
-              "pointer-events-auto overflow-hidden rounded-[6px] border shadow-[0_18px_38px_rgba(0,0,0,0.34)] backdrop-blur-xl",
+              "pointer-events-auto overflow-hidden rounded-1 border",
               toastSurfaceClassName(toast.tone)
             )}
             aria-label={`${toast.title}. ${toast.message}`}
@@ -360,7 +339,7 @@ export function SystemToastProvider({
               <span
                 aria-hidden
                 className={cn(
-                  "inline-flex h-8 w-1.5 shrink-0 rounded-full",
+                  "inline-flex h-8 w-1.5 shrink-0 rounded-1",
                   accentClassName(toast.tone)
                 )}
               />
@@ -370,7 +349,7 @@ export function SystemToastProvider({
                   <span
                     className={cn(
                       statusToneClassName(toast.tone),
-                      "border-white/18 bg-white/10 text-current"
+                      "text-current"
                     )}
                   >
                     {labelByTone(toast.tone)}
@@ -387,7 +366,7 @@ export function SystemToastProvider({
                 <span
                   aria-hidden
                   className={cn(
-                    "mt-1.5 inline-flex h-2.5 w-2.5 shrink-0 rounded-full shadow-[0_0_12px_currentColor]",
+                    "mt-1.5 inline-flex h-2.5 w-2.5 shrink-0 rounded-1",
                     accentClassName(toast.tone)
                   )}
                 />
@@ -400,7 +379,7 @@ export function SystemToastProvider({
                     <p
                       className={cn(
                         "truncate text-[11px] font-mono uppercase tracking-[0.14em]",
-                        toastSecondaryTextClassName(toast.tone)
+                        toastSecondaryTextClassName()
                       )}
                     >
                       system notification
@@ -413,7 +392,7 @@ export function SystemToastProvider({
                   <p
                     className={cn(
                       "mt-1 text-sm leading-5",
-                      toastSecondaryTextClassName(toast.tone)
+                      toastSecondaryTextClassName()
                     )}
                   >
                     {toast.message}
@@ -425,7 +404,7 @@ export function SystemToastProvider({
                 type="button"
                 onClick={() => dismissToast(toast.id)}
                 className={cn(
-                  "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-foreground/62 transition-colors hover:bg-white/10 hover:text-foreground",
+                  "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-1 border border-line-faint bg-surface-low text-ink-muted transition-colors hover:text-ink",
                   focusVisibleRingClass
                 )}
                 aria-label="Dismiss notification"

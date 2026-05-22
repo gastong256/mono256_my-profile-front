@@ -50,6 +50,7 @@ Legacy public routes from previous implementations are cleanup concerns for late
 - [CONTENT_REFERENCE.md](./CONTENT_REFERENCE.md) provides canonical page content and route metadata.
 - [CLAIMS_AUDIT.md](./CLAIMS_AUDIT.md) provides the committed claim-safety register.
 - [ROUTE_CONTRACT.md](./ROUTE_CONTRACT.md) defines public route scope and IA.
+- [FUTURE_BACKLOG.md](./FUTURE_BACKLOG.md) captures post-v1.1.1 improvements that must not block the initial refactor.
 
 ## Hard Boundaries
 

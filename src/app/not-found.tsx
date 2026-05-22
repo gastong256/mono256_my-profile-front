@@ -1,38 +1,28 @@
 import Link from "next/link";
 
-import { WindowPageShell } from "@/components/shared/window/window-page-shell";
+import { PageContainer, SectionShell } from "@/components/layout/mono256";
 import { buttonVariants } from "@/components/ui/button";
 
 export default function NotFoundPage() {
   return (
-    <WindowPageShell
-      title="Not Found"
-      subtitle="/404"
-      status="read-only"
-      help={{
-        section: "Not Found",
-        path: "~/404",
-        items: [
-          "The requested path is not available.",
-          "Return to home workspace and continue navigation.",
-        ],
-        cta: {
-          label: "Return Home",
-          href: "/",
-        },
-      }}
-      windowBodyClassName="p-10 text-center"
-    >
-      <h1 className="text-3xl font-semibold tracking-tight">Page not found</h1>
-      <p className="mt-3 text-sm text-foreground/75">
-        The page you requested does not exist or has moved.
-      </p>
-      <Link
-        href="/"
-        className={`${buttonVariants({ variant: "primary", size: "md" })} mt-6`}
-      >
-        Return home
-      </Link>
-    </WindowPageShell>
+    <PageContainer width="default" className="py-16 md:py-24">
+      <SectionShell spacing="none">
+        <p className="font-mono text-12 font-medium uppercase tracking-eyebrow text-gold">
+          ~/404
+        </p>
+        <h1 className="mt-6 font-serif text-48 font-light tracking-tight text-ink md:text-64">
+          Page not found
+        </h1>
+        <p className="mt-5 max-w-prose text-16 leading-relaxed text-ink-soft">
+          The requested path is not part of the current Mono256 public site.
+        </p>
+        <Link
+          href="/"
+          className={`${buttonVariants({ variant: "primary", size: "md" })} mt-8`}
+        >
+          Return home
+        </Link>
+      </SectionShell>
+    </PageContainer>
   );
 }

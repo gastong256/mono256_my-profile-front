@@ -35,13 +35,17 @@ Navigation Model Patch v1.2 is future backlog only. Do not introduce scroll/edit
 
 ## Legacy Route Handling
 
-Legacy route handling is not Stage 1 implementation work. Later cleanup must decide whether to redirect, retire, or preserve existing routes that are outside the accepted public IA.
+Legacy public URLs from earlier implementations must not expand the accepted public IA. Keep them out of navigation, sitemap, metadata strategy, and public positioning.
 
-Known cleanup candidates:
+Initial retirement policy:
 
-- `/projects` should not remain the primary public label; Technical Work is the accepted route and language.
-- `/product`, `/create`, and any generated-flow routes are outside the accepted public IA.
-- `/admin` and API routes are operational boundaries and must not be broken by public-site cleanup.
+- `/projects` redirects to `/technical-work`.
+- `/projects/[slug]` redirects to `/technical-work`.
+- `/product` redirects to `/`.
+- `/create` redirects to `/`.
+- `/result/[id]` redirects to `/`.
+
+Do not redirect `/admin` or API routes. They are operational boundaries and must not be broken by public-site cleanup.
 
 ## Metadata
 

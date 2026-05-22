@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 
-import { HeaderUiProvider } from "@/components/layout/header-ui-provider";
 import { SystemToastProvider } from "@/components/shared/system/system-toast-provider";
 import { defaultMetadata } from "@/lib/metadata";
 
@@ -22,9 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`h-full ${fraunces.variable}`}>
       <body className="min-h-screen overflow-x-hidden bg-bg font-sans text-ink antialiased">
-        <HeaderUiProvider>
-          <SystemToastProvider>{children}</SystemToastProvider>
-        </HeaderUiProvider>
+        <SystemToastProvider>{children}</SystemToastProvider>
       </body>
     </html>
   );

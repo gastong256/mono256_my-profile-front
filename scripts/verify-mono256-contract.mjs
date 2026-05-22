@@ -15,6 +15,7 @@ const requiredFiles = [
   "docs/design-system/ROUTE_CONTRACT.md",
   "docs/design-system/IMPLEMENTATION_BRIEF.md",
   "docs/design-system/QA_CHECKLIST.md",
+  "docs/design-system/FUTURE_BACKLOG.md",
 ];
 
 const scanRoots = ["README.md", "docs/design-system"];

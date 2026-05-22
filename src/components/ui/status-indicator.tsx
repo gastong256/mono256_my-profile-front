@@ -13,10 +13,7 @@ export function StatusIndicator({ children, className }: StatusIndicatorProps) {
         className
       )}
     >
-      <span
-        aria-hidden="true"
-        className="h-1.5 w-1.5 rounded-full bg-ok shadow-[0_0_0_3px_rgba(148,185,122,0.12)]"
-      />
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-1 bg-ok" />
       {children}
     </span>
   );

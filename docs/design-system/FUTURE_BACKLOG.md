@@ -31,9 +31,9 @@ Constraints:
 
 ## Typography Completion
 
-- Add Geist and Geist Mono through an approved dependency or framework upgrade.
+- Keep Geist Sans, Geist Mono, and Fraunces wired through the approved Next-compatible font pipeline.
 - Keep Fraunces display-only.
-- Verify type rendering at 1440, 1280, 768, and mobile widths after the font change.
+- Verify type rendering at 1440, 1280, 768, and mobile widths after future font, framework, or rendering changes.
 
 ## Automated QA
 

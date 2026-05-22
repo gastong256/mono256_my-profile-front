@@ -128,23 +128,9 @@ const config: Config = {
       },
 
       fontFamily: {
-        sans: [
-          "var(--font-geist)",
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "Helvetica Neue",
-          "system-ui",
-          "sans-serif",
-        ],
-        mono: [
-          "var(--font-geist-mono)",
-          "ui-monospace",
-          "SFMono-Regular",
-          "Menlo",
-          "Consolas",
-          "monospace",
-        ],
-        serif: ["var(--font-fraunces)", "Times New Roman", "Georgia", "serif"],
+        sans: ["var(--mono-font-sans)"],
+        mono: ["var(--mono-font-mono)"],
+        serif: ["var(--mono-font-serif)"],
       },
 
       fontSize: {

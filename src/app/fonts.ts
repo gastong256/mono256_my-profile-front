@@ -1,3 +1,5 @@
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import { Fraunces } from "next/font/google";
 
 /**
@@ -5,21 +7,19 @@ import { Fraunces } from "next/font/google";
  *
  * Three families, three roles per the v1.1.1 contract:
  *
- * - Geist        — prose and UI (`--font-geist`).
+ * - Geist        — prose and UI (`--font-geist-sans`).
  * - Geist Mono   — system labels, metadata (`--font-geist-mono`).
  * - Fraunces     — display only (`--font-fraunces`).
  *
- * Next.js 14.2 does not yet expose `Geist` / `Geist_Mono` from
- * `next/font/google`. Adding the `geist` npm package (Vercel's
- * canonical source) is the planned Stage 3 follow-up — tracked in
- * `.ai-local/gaps/mono256-refactor-gaps.md`. Until then the tokens
- * fall through to the system sans/mono stacks declared in
- * `src/styles/tokens.css`, which keeps the visual direction coherent
- * without a hosted-font dependency.
- *
- * Fraunces is loaded today so the rare editorial display gesture
- * (hero name, masthead) lands correctly the moment it is consumed.
+ * Next.js 14.2 does not expose Geist through `next/font/google`, so
+ * the open-source Vercel `geist` package provides self-hosted Geist
+ * Sans and Geist Mono via Next's local font pipeline. Fraunces remains
+ * loaded through `next/font/google` for the rare display gesture.
  */
+export const geistSans = GeistSans;
+
+export const geistMono = GeistMono;
+
 export const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",

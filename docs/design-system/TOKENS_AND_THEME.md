@@ -59,7 +59,8 @@ Tailwind v3 is only a fallback. If v3 is used, map the committed token reference
 - Mono labels are small and purposeful; do not use mono for paragraphs.
 - Fraunces appears only at display scale and only where specified.
 - Do not add a fourth typeface.
-- Use `next/font/google` for Geist, Geist Mono, and Fraunces during implementation.
+- Use the current Next-compatible font pipeline: Geist Sans and Geist Mono from the open-source `geist` package, and Fraunces through `next/font/google`.
+- If a later Next.js version exposes Geist through `next/font/google`, that is an acceptable implementation detail as long as the same `--mono-font-*` semantics and family roles remain intact.
 
 ## Motion Tokens
 

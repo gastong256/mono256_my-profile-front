@@ -90,11 +90,13 @@ Actual repo commands:
 - [ ] `pnpm typecheck`
 - [ ] `pnpm verify:mono256-contract`
 - [ ] `pnpm build`
+- [ ] `pnpm test:smoke` after starting the production server locally.
+- [ ] `pnpm test:a11y` after starting the production server locally.
 
 Recommended, not currently found:
 
 - Automated unit or integration tests.
-- Automated accessibility checks.
+- Browser-level axe or Lighthouse accessibility checks.
 - Automated visual regression checks.
 
 ## Final Pass

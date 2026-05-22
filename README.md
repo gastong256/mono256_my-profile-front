@@ -74,8 +74,20 @@ pnpm verify:mono256-contract
 pnpm build
 ```
 
-No package test, automated accessibility, or visual regression script is
-currently defined.
+Runtime validation scripts expect a running local server:
+
+```bash
+pnpm build
+pnpm start
+pnpm test:smoke
+pnpm test:a11y
+```
+
+Use `BASE_URL=http://localhost:<port>` when validating a non-default local
+port. These scripts do not submit the contact form and do not require solving
+Cloudflare Turnstile.
+
+No visual regression script is currently defined.
 
 ## Environment Variables
 

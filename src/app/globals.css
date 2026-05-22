@@ -80,7 +80,6 @@
   .skip-link:focus,
   .skip-link:focus-visible {
     top: 8px;
-    outline: none;
   }
 }
 

@@ -12,6 +12,8 @@
     "lint:staged": "lint-staged",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test:smoke": "node scripts/smoke-routes.mjs",
+    "test:a11y": "node scripts/audit-a11y.mjs",
     "typecheck": "tsc --noEmit",
     "verify:mono256-contract": "node scripts/verify-mono256-contract.mjs",
     "commitlint": "commitlint --edit",

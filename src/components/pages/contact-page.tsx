@@ -11,6 +11,7 @@ import {
 } from "@/components/shared/integrations/turnstile-widget";
 import { useSystemToast } from "@/components/shared/system/system-toast-provider";
 import { Button } from "@/components/ui/button";
+import { CommandLink } from "@/components/ui/command-link";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { contactContent } from "@/content/contact";
@@ -441,6 +442,10 @@ export function ContactPage() {
           </form>
         </div>
       </div>
+
+      <CommandLink href="/#contact" className="mt-12">
+        back to home · contact
+      </CommandLink>
     </PageContainer>
   );
 }

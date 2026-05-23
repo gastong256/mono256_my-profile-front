@@ -1,75 +1,131 @@
 /**
- * Mono256 v1.1.1 — public navigation model.
+ * Mono256 v1.2.2 — navigation contract.
  *
- * Single source of truth for the accepted public information
- * architecture. Centralizing here keeps Header and MobileNavigation
- * in sync and lets Navigation Model Patch v1.2 evolve later without
- * leaking nav behavior into page components.
+ * Single source of truth for the public navigation surfaces. v1.2.2
+ * replaces the v1.1.1 five-route header nav with an anchored model:
  *
- * Public routes (governed by docs/design-system/ROUTE_CONTRACT.md):
- *   /                — Home
- *   /experience      — Experience
- *   /technical-work  — Technical Work
- *   /about           — About
- *   /contact         — Contact
+ *  - Header carries identity + a single `contact` mini-link.
+ *  - `ScrollSpyIndex` (desktop ≥ 960px, Home only) and `MobileTopNav`
+ *    (< 960px, Home only) consume the same anchor list.
+ *  - Sub-pages render only the topbar with a `← back to home` link.
  *
- * v1.2 is future backlog and must not be implemented here.
+ * Canonical public routes remain unchanged
+ * (`/`, `/experience`, `/technical-work`, `/about`, `/contact`); the
+ * five Home anchors mirror those routes so deep-linking works in
+ * both directions.
+ *
+ * v1.1.1 — and its committed `docs/design-system/ROUTE_CONTRACT.md` —
+ * still owns the canonical route set; this file only adds the anchor
+ * layer required by Navigation Model Patch v1.2.2.
  */
 
-export type PublicNavHref =
+export type PublicRouteHref =
   | "/"
   | "/experience"
   | "/technical-work"
   | "/about"
   | "/contact";
 
-export type PublicNavItem = {
-  /** Display label as rendered in the header and drawer. */
+export type HomeSectionId =
+  | "whoami"
+  | "experience"
+  | "selected-systems"
+  | "about"
+  | "contact";
+
+export type HomeSection = {
+  /** Order in the editorial index, e.g. `01`. */
+  num: string;
+  /** Desktop label as rendered in `ScrollSpyIndex`. */
   label: string;
-  /** Public route path. */
-  href: PublicNavHref;
-  /** Stable key used for prefix matching in `getActiveNavItem`. */
-  match: PublicNavHref;
+  /** Mobile label as rendered in `MobileTopNav`. */
+  mobileLabel: string;
+  /** DOM id used by `<section id>` and scroll-spy. */
+  id: HomeSectionId;
+  /** Canonical route that mirrors the section, used for back-to-home links. */
+  route: PublicRouteHref;
 };
 
-export const publicNavigation: readonly PublicNavItem[] = [
-  { label: "home", href: "/", match: "/" },
-  { label: "experience", href: "/experience", match: "/experience" },
+/**
+ * The five canonical Home sections, in scroll order.
+ *
+ * `selected-systems` is the kebab-case id; the desktop label is
+ * `selected systems` and the mobile label abbreviates to `systems`
+ * for horizontal density at 320px viewports — the only desktop/mobile
+ * copy divergence in the navigation contract.
+ */
+export const homeSections: readonly HomeSection[] = [
   {
-    label: "technical work",
-    href: "/technical-work",
-    match: "/technical-work",
+    num: "01",
+    label: "whoami",
+    mobileLabel: "whoami",
+    id: "whoami",
+    route: "/about",
   },
-  { label: "about", href: "/about", match: "/about" },
-  { label: "contact", href: "/contact", match: "/contact" },
+  {
+    num: "02",
+    label: "experience",
+    mobileLabel: "experience",
+    id: "experience",
+    route: "/experience",
+  },
+  {
+    num: "03",
+    label: "selected systems",
+    mobileLabel: "systems",
+    id: "selected-systems",
+    route: "/technical-work",
+  },
+  {
+    num: "04",
+    label: "about",
+    mobileLabel: "about",
+    id: "about",
+    route: "/about",
+  },
+  {
+    num: "05",
+    label: "contact",
+    mobileLabel: "contact",
+    id: "contact",
+    route: "/contact",
+  },
 ] as const;
 
 /**
- * Returns the active nav item for a given pathname using prefix
- * matching, except for `/` which must match exactly. Returns `null`
- * for routes outside the public IA (admin, api, legacy).
+ * Ordered list of section ids — convenient for the `useScrollSpy`
+ * hook which only needs the id strings.
  */
-export function getActiveNavItem(pathname: string): PublicNavItem | null {
-  if (pathname === "/") {
-    return publicNavigation[0] ?? null;
-  }
-
-  for (const item of publicNavigation) {
-    if (item.match === "/") continue;
-    if (pathname === item.match || pathname.startsWith(`${item.match}/`)) {
-      return item;
-    }
-  }
-
-  return null;
-}
+export const homeSectionIds: readonly HomeSectionId[] = homeSections.map(
+  (section) => section.id
+) as readonly HomeSectionId[];
 
 /**
- * Static identity strings used by Header and MobileNavigation.
- * Kept here so they do not leak into shell primitives as hardcoded
- * professional copy. Public content lives in `src/content/*`.
+ * Map from canonical route to the Home section anchor that mirrors
+ * it. Used by sub-pages to render a "← back to home" CommandLink
+ * targeting the relevant home anchor.
  */
+export const subpageBackHashByRoute: Record<
+  Exclude<PublicRouteHref, "/">,
+  `#${HomeSectionId}`
+> = {
+  "/experience": "#experience",
+  "/technical-work": "#selected-systems",
+  "/about": "#about",
+  "/contact": "#contact",
+};
+
+/** Static identity strings rendered by the Header. */
 export const siteIdentity = {
   handle: "gastong256.dev",
-  location: "Argentina · Remote",
+  homeAriaLabel: "gastong256.dev — home",
 } as const;
+
+/**
+ * Returns the Home `mode` for a given pathname. The Header resolves
+ * its mode from `usePathname()` so each route file does not need to
+ * pass it explicitly.
+ */
+export function getHeaderMode(pathname: string): "home" | "subpage" {
+  return pathname === "/" ? "home" : "subpage";
+}

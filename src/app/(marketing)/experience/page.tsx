@@ -29,6 +29,9 @@ export default function ExperiencePage() {
         <CommandLink href="/contact" className="mt-12">
           get in touch about senior roles
         </CommandLink>
+        <CommandLink href="/#experience" className="mt-6">
+          back to home · experience
+        </CommandLink>
       </SectionShell>
     </PageContainer>
   );

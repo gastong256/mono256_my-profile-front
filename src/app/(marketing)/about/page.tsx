@@ -55,6 +55,9 @@ export default function AboutRoutePage() {
         <CommandLink href="/contact" className="mt-12">
           get in touch
         </CommandLink>
+        <CommandLink href="/#about" className="mt-6">
+          back to home · about
+        </CommandLink>
       </SectionShell>
     </PageContainer>
   );

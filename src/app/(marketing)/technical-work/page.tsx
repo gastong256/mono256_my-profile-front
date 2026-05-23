@@ -32,6 +32,9 @@ export default function TechnicalWorkPage() {
             .
           </p>
           <CommandLink href="/contact">get in touch</CommandLink>
+          <CommandLink href="/#selected-systems">
+            back to home · selected systems
+          </CommandLink>
         </div>
       </SectionShell>
     </PageContainer>

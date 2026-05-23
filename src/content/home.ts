@@ -1,5 +1,5 @@
 export const homeContent = {
-  __contentVersion: "1.1.1",
+  __contentVersion: "1.2.2",
 
   hero: {
     eyebrow: "~/whoami",
@@ -17,15 +17,9 @@ export const homeContent = {
       "Direction now leans toward **Platform & AI-Platform** engineering as a natural extension of backend and DevOps work, not a pivot away from it.",
     ],
     ctas: [
-      { label: "read experience", href: "/experience" },
-      { label: "selected systems", href: "/technical-work" },
-      { label: "get in touch", href: "/contact" },
-    ],
-    navItems: [
-      { num: "01", label: "about", href: "#about", active: true },
-      { num: "02", label: "experience", href: "/experience" },
-      { num: "03", label: "technical work", href: "/technical-work" },
-      { num: "04", label: "contact", href: "/contact" },
+      { label: "read experience", href: "#experience" },
+      { label: "selected systems", href: "#selected-systems" },
+      { label: "get in touch", href: "#contact" },
     ],
   },
 
@@ -49,6 +43,14 @@ export const homeContent = {
     lede: "A small set of systems chosen to show direction, not volume.",
     moreHref: "/technical-work",
     moreLabel: "view all technical work",
+  },
+
+  aboutPreview: {
+    eyebrow: "~/about",
+    title: "About",
+    lede: "Engineering judgement, production mindset, and where the work is heading.",
+    moreHref: "/about",
+    moreLabel: "read full about",
   },
 
   contactCta: {

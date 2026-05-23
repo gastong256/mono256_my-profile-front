@@ -2,18 +2,20 @@ import type { ReactNode } from "react";
 
 import { Mono256Footer } from "./footer";
 import { Mono256Header } from "./header";
+import { ScrollIndicator } from "./scroll-indicator";
 
 type AppShellProps = {
   children: ReactNode;
 };
 
 /**
- * Mono256 v1.1.1 AppShell.
+ * Mono256 v1.2.2 AppShell.
  *
- * Stateless page frame: Header → `<main>` → Footer. Presentation only,
- * no theming context (the system is dark-only). Designed to be the
- * public-site layout, wired by `src/app/(marketing)/layout.tsx` once
- * marketing routes are migrated off the legacy shell.
+ * Stateless page frame: skip-link → sticky Header → `<main>` → Footer.
+ * Mounts the global `ScrollIndicator` at the end so it sits above
+ * content but below modals (z 60 vs 200). The native browser
+ * scrollbar is hidden via `html.has-custom-scroll` on desktop only;
+ * mobile/tablet keep platform-native scrolling.
  *
  * Admin and API routes must not render inside this shell.
  */
@@ -28,6 +30,7 @@ export function Mono256AppShell({ children }: AppShellProps) {
         {children}
       </main>
       <Mono256Footer />
+      <ScrollIndicator />
     </>
   );
 }

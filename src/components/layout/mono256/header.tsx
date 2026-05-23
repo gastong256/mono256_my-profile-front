@@ -3,96 +3,104 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import {
-  getActiveNavItem,
-  publicNavigation,
-  siteIdentity,
-  type PublicNavHref,
-} from "@/config/navigation";
+import { getHeaderMode, siteIdentity } from "@/config/navigation";
+import { MobileTopNav } from "@/components/sections/mobile-top-nav";
 import { cn } from "@/lib/utils/cn";
 
 import { LogoMark } from "./logo-mark";
-import { MobileNavigation } from "./mobile-navigation";
 import { PageContainer } from "./page-container";
 
-type HeaderProps = {
-  /**
-   * Optional override for the active route. When omitted the header
-   * reads `usePathname()` and resolves the active item via the
-   * centralized v1.1.1 navigation config.
-   */
-  activePath?: PublicNavHref;
-};
-
 /**
- * Mono256 v1.1.1 Header.
+ * Mono256 v1.2.2 — Header.
  *
- * Persistent identity + main navigation strip. Flush with the top of
- * the page, anchored by a 1px `--mono-line-soft` bottom border. No
- * hide-on-scroll. No floating capsule. Below `md` (768px) the nav
- * items collapse into the MobileNavigation drawer.
+ * Sticky topbar shared across Home and sub-pages. Identity only on
+ * the left (framed-G mark + handle), single `contact` mini-link on
+ * the right. The center route nav, location strip, and status pip
+ * from v1.1.1 are removed by design.
+ *
+ * Mode is inferred from `usePathname()`:
+ *  - `'/'`              → `mode="home"`. Renders `MobileTopNav` below
+ *                         the identity row (hidden by CSS ≥ 960px).
+ *                         The contact mini-link targets `#contact`.
+ *  - any other route    → `mode="subpage"`. Adds an inline
+ *                         `← back to home` link next to the handle.
+ *                         The contact mini-link targets `/contact`.
+ *  - `/contact`         → contact mini-link is hidden (no self-link).
+ *
+ * Sticky wrapper carries the bottom border. `MobileTopNav` and the
+ * identity row share a single sticky `.hdr-wrap` so both pin
+ * together — required for `scroll-margin-top: 120px` on mobile to
+ * clear the combined sticky chrome.
  */
-export function Mono256Header({ activePath }: HeaderProps) {
+export function Mono256Header() {
   const pathname = usePathname() ?? "/";
-  const activeHref = activePath ?? getActiveNavItem(pathname)?.href ?? null;
+  const mode = getHeaderMode(pathname);
+  const isHome = mode === "home";
+  const isContactPage = pathname === "/contact";
+
+  const contactHref = isHome ? "#contact" : "/contact";
 
   return (
-    <header className="border-b border-line-soft bg-bg" aria-label="Site">
-      <PageContainer className="py-4">
-        <div className="flex items-center justify-between gap-4">
-          {/* Left — brand mark + handle */}
-          <Link
-            href="/"
-            className={cn(
-              "flex items-center gap-3 transition-colors duration-base ease-ease",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/70"
-            )}
-            aria-label={`${siteIdentity.handle} — home`}
-          >
-            <LogoMark />
-            <span className="font-mono text-13 font-medium tracking-mono text-ink">
-              {siteIdentity.handle}
-            </span>
-          </Link>
-
-          {/* Center — desktop nav */}
-          <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex items-center gap-5">
-              {publicNavigation.map((item) => {
-                const isActive = activeHref === item.href;
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      aria-current={isActive ? "page" : undefined}
-                      className={cn(
-                        "font-mono text-13 tracking-mono transition-colors duration-base ease-ease",
-                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/70",
-                        isActive ? "text-gold" : "text-ink-muted hover:text-ink"
-                      )}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-
-          {/* Right — location strip (desktop) + mobile menu trigger */}
-          <div className="flex items-center gap-3">
-            <p
-              className="hidden whitespace-nowrap font-mono text-12 tracking-mono text-ink-muted md:block"
-              aria-label="Location"
+    <div className="hdr-wrap sticky top-0 z-nav border-b border-line-soft bg-bg">
+      <PageContainer>
+        <header
+          className="flex items-center justify-between gap-4 py-4"
+          aria-label="Site"
+        >
+          {/* Left — framed-G mark + handle (+ optional back-to-home) */}
+          <div className="flex min-w-0 items-center gap-3">
+            <Link
+              href="/"
+              aria-label={siteIdentity.homeAriaLabel}
+              className={cn(
+                "inline-flex items-center gap-3",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/70 focus-visible:ring-offset-[3px] focus-visible:ring-offset-bg"
+              )}
             >
-              {siteIdentity.location}
-            </p>
-            <div className="md:hidden">
-              <MobileNavigation activeHref={activeHref ?? undefined} />
-            </div>
+              <LogoMark />
+              <span className="truncate font-mono text-13 font-medium tracking-mono text-ink">
+                {siteIdentity.handle}
+              </span>
+            </Link>
+
+            {!isHome ? (
+              <Link
+                href="/"
+                aria-label="Back to home"
+                className={cn(
+                  "ml-1 inline-flex items-baseline gap-1.5",
+                  "font-mono text-13 tracking-mono text-ink-muted",
+                  "border-b border-line-faint transition-colors duration-base ease-ease",
+                  "hover:border-gold-edge hover:text-ink",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/70 focus-visible:ring-offset-[3px] focus-visible:ring-offset-bg"
+                )}
+              >
+                <span aria-hidden="true" className="text-gold">
+                  ←
+                </span>
+                <span>back to home</span>
+              </Link>
+            ) : null}
           </div>
-        </div>
+
+          {/* Right — single contact mini-link (hidden on /contact) */}
+          {!isContactPage ? (
+            <Link
+              href={contactHref}
+              className={cn(
+                "font-mono text-13 font-medium tracking-mono text-ink-soft",
+                "border-b border-line pb-px transition-colors duration-base ease-ease",
+                "hover:border-gold-edge hover:text-ink",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/70 focus-visible:ring-offset-[3px] focus-visible:ring-offset-bg"
+              )}
+            >
+              contact
+            </Link>
+          ) : null}
+        </header>
+
+        {isHome ? <MobileTopNav /> : null}
       </PageContainer>
-    </header>
+    </div>
   );
 }

@@ -120,3 +120,140 @@
     }
   }
 }
+
+/* ============================================================
+   Navigation v1.2.2 — sticky-grid recipe, scroll-margin,
+   ScrollSpyIndex per-row rule animation, and custom right-edge
+   ScrollIndicator. Mobile keeps the native scrollbar.
+
+   The `--scroll-progress` CSS variable is written by the
+   `useScrollProgress` hook on every scroll. `has-custom-scroll`
+   is added on mount and removed on unmount, so SSR and no-JS
+   users keep the native browser scrollbar.
+   ============================================================ */
+
+section[id] {
+  scroll-margin-top: var(--mono-section-scroll-mt-mobile);
+}
+
+@media (min-width: 960px) {
+  section[id] {
+    scroll-margin-top: var(--mono-section-scroll-mt-desktop);
+  }
+}
+
+/* Home grid — sticky-fix recipe per SIDEBAR_INDEX_PATCH.md.
+   The grid must NOT set `align-items: start` (collapses the aside
+   to content-height and breaks sticky). Use `align-self: start`
+   on the sticky child instead. */
+.home-grid > .idx-wrap {
+  position: sticky;
+  top: 88px;
+  align-self: start;
+}
+
+.idx-wrap {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .idx-wrap {
+    display: block;
+  }
+}
+
+/* Per-row hairline rule — 24px default, 50% hover, 100% active.
+   Width and color transition together with the system ease. */
+.idx-row .idx-row__rule {
+  width: 24px;
+}
+
+.idx-row:hover .idx-row__rule {
+  width: 50%;
+}
+
+.idx-row[data-active="true"] .idx-row__rule {
+  width: 100%;
+}
+
+/* MobileTopNav visibility — hidden at desktop, shown below 960. */
+.topnav-mobile {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .topnav-mobile {
+    display: flex;
+  }
+}
+
+/* Custom scrollbar — desktop only, JS opt-in. */
+html.has-custom-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html.has-custom-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.scroll-indicator {
+  position: fixed;
+  top: 96px;
+  right: 24px;
+  bottom: 32px;
+  width: 1px;
+  z-index: var(--mono-z-scroll-indicator);
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .scroll-indicator {
+    display: block;
+  }
+}
+
+.scroll-indicator__track {
+  position: absolute;
+  inset: 0;
+  background: var(--mono-line-soft);
+}
+
+.scroll-indicator__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: calc(var(--scroll-progress, 0) * 100%);
+  background: var(--mono-gold);
+}
+
+.scroll-indicator__dot {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--scroll-progress, 0) * 100%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mono-gold);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 3px rgba(232, 201, 122, 0.16);
+}
+
+/* Mobile / tablet — restore the native scrollbar so platform
+   conventions (iOS bounce, Android overscroll glow) stay intact. */
+@media (max-width: 959px) {
+  html.has-custom-scroll {
+    scrollbar-width: auto;
+    -ms-overflow-style: auto;
+  }
+
+  html.has-custom-scroll::-webkit-scrollbar {
+    width: auto;
+    height: auto;
+    display: block;
+  }
+}

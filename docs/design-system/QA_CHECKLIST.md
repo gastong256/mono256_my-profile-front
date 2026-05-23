@@ -99,6 +99,84 @@ Recommended, not currently found:
 - Browser-level axe or Lighthouse accessibility checks.
 - Automated visual regression checks.
 
+## Navigation 1.2.2
+
+Run after navigation work, at 1440 / 1280 / 768 / 390 plus keyboard-only, reduced-motion, and no-JavaScript passes.
+
+### Sticky header
+
+- [ ] `.hdr-wrap` is sticky `top: 0`, `z-index: 50`, 1px `--mono-line-soft` bottom border.
+- [ ] On Home, the header shows `[G] gastong256.dev` (left) plus `contact` (right). No center route nav, no location strip, no status pip.
+- [ ] On sub-pages, the header shows `[G] gastong256.dev   ← back to home` (left) plus `contact` (right).
+- [ ] On `/contact`, the right-slot `contact` link is hidden.
+- [ ] Clicking the framed-G mark navigates to `/`.
+- [ ] Header does not hide on scroll.
+
+### ScrollSpyIndex — desktop ≥ 960px, Home only
+
+- [ ] Renders only on Home at viewport ≥ 960.
+- [ ] Stays sticky all the way down the page; does not collapse after the hero.
+- [ ] Exactly one active item once scroll begins; first paint with no hash may show none.
+- [ ] Active: gold number, gold label, full-width gold-edge rule. Hover lifts the rule to 50% and label colour to `--mono-text`.
+- [ ] Active row carries `aria-current="location"`.
+- [ ] No vertical rail behind the items (the rejected v1.2.1 approach).
+
+### MobileTopNav — `< 960px`, Home only
+
+- [ ] Renders only on Home at viewport `< 960`.
+- [ ] Lives inside the sticky `.hdr-wrap` below the identity row, separated by a 1px `--mono-line-faint` rule.
+- [ ] Five labels: `whoami · experience · systems · about · contact`.
+- [ ] Active item: gold colour plus 2px gold underline.
+- [ ] Auto-scrolls the active item horizontally into view.
+- [ ] Items meet the 44px tap-height floor.
+
+### ScrollIndicator — global desktop ≥ 960px
+
+- [ ] Mounted globally and visible on every public route at desktop viewports.
+- [ ] Hidden below 960; native scrollbar restored on mobile and tablet.
+- [ ] Position: fixed · top 96 · right 24 · bottom 32 · width 1px.
+- [ ] Track `--mono-line-soft`, fill `--mono-gold`, dot 7px gold with a 3px gold-wash halo.
+- [ ] `pointer-events: none` and `aria-hidden="true"`.
+- [ ] No transition on fill or dot — scroll itself is the source.
+- [ ] If JavaScript is disabled, `has-custom-scroll` is not added and the native scrollbar remains.
+
+### Sub-pages
+
+- [ ] `/experience`, `/technical-work`, `/about`, `/contact` are reachable directly and do not render the section index or mobile section nav.
+- [ ] Header carries `← back to home` and the right-slot `contact` mini-link (hidden on `/contact`).
+- [ ] Each long-form sub-page ends with a `← back to home · <section>` CommandLink targeting `/#<section>`.
+
+### Routing and hash behaviour
+
+- [ ] All five canonical routes return 200.
+- [ ] Sharing `/#experience`, `/#selected-systems`, `/#about`, `/#contact`, `/#whoami` from a cold tab lands on the matching Home section.
+- [ ] Scroll-spy updates the hash through `history.replaceState`; the back button is not polluted.
+- [ ] No anchor URL appears in canonical metadata.
+- [ ] Legacy routes still 308 to their canonical destinations.
+
+### Active-state integrity
+
+- [ ] No nav surface contains a `home` item.
+- [ ] At no point are two surfaces showing conflicting active states.
+- [ ] The framed-G mark never carries an active affordance.
+
+### Accessibility
+
+- [ ] Exactly one `<header>`, `<main>`, and `<footer>` per page.
+- [ ] On Home, exactly one `<nav aria-label="Sections">` is visible per viewport (index on desktop, top nav on mobile).
+- [ ] Tab order: logo → (back link on sub-pages) → contact → nav items → main content.
+- [ ] Focus rings on nav items: 2px gold outline at 3px offset.
+- [ ] No arrow-key handlers on nav surfaces (would conflict with browser scroll).
+- [ ] Reduced-motion collapses smooth-scroll to instant; ScrollIndicator is already instant.
+
+### Regressions to watch
+
+- [ ] No `MobileNavigation` drawer code remains.
+- [ ] No `align-items: start` on `.home-grid` (kills sticky index).
+- [ ] No vertical rail on the index (rejected v1.2.1 approach).
+- [ ] No `activePath` prop on Header.
+- [ ] No center route nav, location strip, or status pip in the header.
+
 ## Final Pass
 
 - [ ] No preview HTML has been copied into production source.

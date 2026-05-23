@@ -144,9 +144,16 @@
   --mono-z-base: 0;
   --mono-z-raised: 10;
   --mono-z-nav: 50;
+  --mono-z-scroll-indicator: 60;
   --mono-z-overlay: 100;
   --mono-z-modal: 200;
   --mono-z-toast: 300;
+
+  /* ---------- NAVIGATION v1.2.2 ---------- */
+  --scroll-progress: 0;
+  --mono-nav-desktop-min: 960px; /* ScrollSpyIndex / ScrollIndicator gate */
+  --mono-section-scroll-mt-desktop: 96px;
+  --mono-section-scroll-mt-mobile: 120px;
 
   /* ============================================================
      Legacy `--color-*` and `--font-*` aliases.

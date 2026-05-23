@@ -29,9 +29,25 @@ Header navigation contains only:
 
 Technical Work replaces generic Projects language in the public IA. Corporate Experience appears before Technical Work in navigation order and page composition.
 
-The v1.1.1 navigation model is accepted for the initial implementation. Implement the current Header, desktop navigation, and mobile navigation behavior faithfully.
+The v1.1.1 navigation model is accepted for the initial implementation. It defines the canonical five-route IA above and remains the baseline that Navigation Model Patch 1.2.2 then patches.
 
-Navigation Model Patch v1.2 is future backlog only. Do not introduce scroll/editorial navigation, redesign the header, or block implementation on a future navigation model. Keep navigation items, labels, and active-state logic centralized so the model can evolve later without leaking navigation behavior into page components.
+Navigation Model Patch 1.2.2 is now the **active navigation contract** for runtime navigation surfaces. It introduces four surfaces — Header (mode `home | subpage`), `ScrollSpyIndex` (desktop, Home only), `MobileTopNav` (`< 960px`, Home only, inside the sticky header), and a global desktop `ScrollIndicator` — plus the five Home anchors documented under `## Home Anchors`. The canonical five public routes above are unchanged.
+
+Historical statement for the iteration record (preserved verbatim): _"Navigation Model Patch v1.2 is future backlog only."_ That statement reflected the pre-1.2.2 governance; the active contract is now 1.2.2. The rejected v1.2.1 vertical-rail-plus-dot index approach must not ship.
+
+## Home Anchors
+
+Home is a single-page editorial document with five anchored sections, in scroll order. Each anchor mirrors the canonical sub-route shown in the table below, and the sub-routes still own the full content. Sharing `gastong256.dev/#experience` opens Home and scrolls to that section on load.
+
+| #   | Anchor              | Mirrors route        | Desktop label    | Mobile label |
+| --- | ------------------- | -------------------- | ---------------- | ------------ |
+| 01  | `#whoami`           | `/about` (extended)  | whoami           | whoami       |
+| 02  | `#experience`       | `/experience`        | experience       | experience   |
+| 03  | `#selected-systems` | `/technical-work`    | selected systems | systems      |
+| 04  | `#about`            | `/about` (canonical) | about            | about        |
+| 05  | `#contact`          | `/contact`           | contact          | contact      |
+
+Scroll-spy updates the URL hash through `history.replaceState` only; the back button is never polluted by section scroll. The framed-G mark is the only "home" affordance — there is no `home` item in any nav surface. The contact mini-link in the header targets `#contact` on Home, `/contact` on sub-pages, and is hidden on `/contact` itself.
 
 ## Legacy Route Handling
 

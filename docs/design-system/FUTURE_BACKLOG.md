@@ -9,25 +9,24 @@ Do not use this backlog to redesign the accepted v1.1.1 implementation during th
 
 ## Navigation Model Patch v1.2
 
-Navigation Model Patch v1.2 is future exploration only. It is not implemented in v1.1.1.
+Navigation Model Patch v1.2 is future exploration only — this entry is preserved verbatim for the iteration record. Navigation Model Patch 1.2.2 has now landed as the active navigation contract; see `ROUTE_CONTRACT.md`, `COMPONENT_RULES.md`, `IMPLEMENTATION_BRIEF.md`, and `TOKEN_REFERENCE.md` for the implemented surfaces.
 
-Explore:
+1.2.2 covers Header (mode `home | subpage`), the desktop sticky `ScrollSpyIndex`, the mobile `MobileTopNav` inside the sticky header, and the global desktop `ScrollIndicator`, plus the five Home anchors (`#whoami`, `#experience`, `#selected-systems`, `#about`, `#contact`) and the silent `history.replaceState` scroll-spy contract. The v1.2.1 vertical-rail-plus-dot index approach was rejected and must not ship.
 
-- Whether the accepted top navigation plus lateral/in-page index creates duplicated navigation.
-- Whether an editorial scroll-based navigation model would improve reading flow.
-- Whether a sidebar section index should exist on long pages.
-- Mobile index behavior and whether it should remain a drawer, become a section list, or stay route-only.
-- Active-state strategy for route paths versus in-page anchors.
-- Route and anchor strategy for recruiter usability.
-- Accessibility impact of any scroll/navigation behavior.
-- SEO impact of route changes versus anchor navigation.
-- Implementation complexity and migration cost.
+Future exploration past 1.2.2 (post-merge):
 
-Constraints:
+- Whether the accepted sticky index plus right-edge scroll indicator still need refinement after live human QA.
+- Whether `/about` should consolidate `#whoami` and `#about` content variants, or whether the duplication remains useful.
+- Whether a future patch should add deep-link affordances from anchors (copy-anchor button, share buttons).
+- Whether a future patch should add a "back to top" affordance when the scroll indicator is not enough.
+- Accessibility refinements past the 1.2.2 baseline (live-region announcements opt-in, etc.).
+- SEO impact of long-term anchor sharing patterns.
+
+Constraints (still active):
 
 - Preserve the five-route public IA unless a later approved contract changes it.
 - Do not make the site a fake OS, terminal portfolio, dashboard, or generic portfolio.
-- Keep navigation labels and active-state logic centralized.
+- Keep navigation labels and active-state logic centralized in `src/config/navigation.ts`.
 
 ## Typography Completion
 

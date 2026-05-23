@@ -41,10 +41,14 @@ Never remove focus outlines. Do not use scale, lift, glow, or shadow changes for
 
 ## Structural Components
 
-- Header is a horizontal strip, not a floating pill or capsule.
-- The v1.1.1 Header and navigation model are accepted for the initial implementation. Keep nav items, labels, and active-state logic centralized.
-- Navigation Model Patch v1.2 is future backlog only; do not redesign navigation during the v1.1.1 refactor.
-- Mobile navigation may use a drawer, but it must close on Escape and backdrop click.
+- Header is a horizontal strip, not a floating pill or capsule. Sticky at `top: 0`, anchored by a 1px `--mono-line-soft` bottom border. Identity-only: framed-G mark + handle on the left; a single `contact` mini-link on the right.
+- Header mode is inferred from the route. Home renders `mode="home"` (right slot anchors to `#contact`). Sub-pages render `mode="subpage"` (inline `← back to home` link next to the handle; right slot routes to `/contact`). On `/contact` the right slot is hidden — no self-link.
+- The v1.1.1 Header and navigation model are accepted for the initial implementation as the baseline; Navigation Model Patch 1.2.2 is now the **active navigation contract** and replaces the v1.1.1 center route nav, location strip, status pip, and mobile drawer.
+- Navigation Model Patch v1.2 is future backlog only — this statement is preserved verbatim for the iteration record; the live contract is 1.2.2 as documented here. The v1.2.1 vertical-rail-plus-dot index approach is rejected and must not ship.
+- `ScrollSpyIndex` is the sticky left editorial index on Home, mounted only at desktop viewports (`>= 960px`). Five rows: `01 whoami / 02 experience / 03 selected systems / 04 about / 05 contact`. Per-row 1px hairline rule (24px default → 50% hover → 100% active); active row also shifts number and label to gold. Active row carries `aria-current="location"`.
+- `MobileTopNav` is a horizontal section nav rendered inside the same sticky header on Home below the `md` breakpoint (`< 960px`). Labels: `whoami · experience · systems · about · contact`. Active item: gold colour + 2px gold underline. 44px minimum tap target. Auto-scrolls the active item into view.
+- `ScrollIndicator` is a global decorative right-edge progress indicator: 1px gold fill plus a 7px gold dot, fixed `top 96 / right 24 / bottom 32`, `z-index 60`, `pointer-events: none`, `aria-hidden`. Mounted in `AppShell`. Desktop only (≥ 960px); mobile/tablet keep the native scrollbar. JS adds `html.has-custom-scroll` to hide the native bar on desktop only — without JS the native bar remains.
+- No nav surface contains a `home` item; the framed-G mark is the only home affordance. Scroll-spy writes hashes via `history.replaceState` only.
 - Footer is minimal: copyright and version or location/status line. No sitemap, badges, or social icon rail.
 - PageContainer owns page width and padding. Do not duplicate page chrome inside sections.
 

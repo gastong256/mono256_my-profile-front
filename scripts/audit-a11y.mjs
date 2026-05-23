@@ -3,8 +3,14 @@ import { readFile } from "node:fs/promises";
 const DEFAULT_BASE_URL = "http://localhost:3000";
 const baseUrl = new URL(process.env.BASE_URL ?? DEFAULT_BASE_URL);
 
+// Navigation v1.2.2 contract:
+// - Home is the only route that exposes a `<nav aria-label="Sections">`
+//   landmark (the desktop ScrollSpyIndex / the mobile MobileTopNav).
+// - Sub-pages have only the sticky topbar (logo + back-to-home + contact),
+//   which is rendered inside `<header>` without a child `<nav>`.
+//   The audit accommodates that by gating the nav-landmark check.
 const pages = [
-  { path: "/", expectedHeading: "Gastón Gonzalez" },
+  { path: "/", expectedHeading: "Gastón Gonzalez", requiresNavLandmark: true },
   { path: "/experience", expectedHeading: "Experience" },
   { path: "/technical-work", expectedHeading: "Selected systems" },
   { path: "/about", expectedHeading: "About" },
@@ -41,7 +47,7 @@ function hasLabelFor(html, fieldId) {
   return new RegExp(`<label\\b[^>]*for=["']${fieldId}["']`, "i").test(html);
 }
 
-function auditPage({ path, expectedHeading }, html) {
+function auditPage({ path, expectedHeading, requiresNavLandmark }, html) {
   const failures = [];
   const mainCount = countMatches(html, /<main\b/gi);
   const h1Count = countMatches(html, /<h1\b/gi);
@@ -65,8 +71,16 @@ function auditPage({ path, expectedHeading }, html) {
     failures.push("missing header landmark");
   }
 
-  if (!/<nav\b/i.test(html)) {
+  const hasNav = /<nav\b/i.test(html);
+  if (requiresNavLandmark && !hasNav) {
     failures.push("missing nav landmark");
+  }
+
+  if (
+    requiresNavLandmark &&
+    !/<nav\b[^>]*aria-label=["']Sections["']/i.test(html)
+  ) {
+    failures.push('missing <nav aria-label="Sections"> on Home');
   }
 
   if (!/<footer\b/i.test(html)) {

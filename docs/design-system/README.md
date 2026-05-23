@@ -1,9 +1,11 @@
 # Mono256 Design System Docs
 
-**Version:** 1.1.1  
+**Version:** 1.1.1 (parent design system) · Navigation 1.2.2 (active navigation contract)  
 **Status:** Official repo contract for the Mono256 refactor
 
 These docs are the self-contained implementation contract for the accepted Mono256 design-system refactor. They are the public, committed source that must be sufficient for a contributor or reviewer to implement and verify the work.
+
+Navigation Model 1.2.2 is the active navigation contract on top of the v1.1.1 parent design system. v1.2.2 governs only the four navigation surfaces (Header, ScrollSpyIndex, MobileTopNav, ScrollIndicator), the five Home anchors, scroll-spy behavior, the custom right-edge scrollbar, and the sticky-grid recipe. Tokens, palette, typography, motion, layout system, content model, claims, contact form policy, admin/API isolation, sitemap, robots, canonical metadata, and the five canonical public routes remain governed by v1.1.1.
 
 ## Source Hierarchy
 
@@ -16,9 +18,11 @@ When files disagree, use this order:
 
 ## Governance Decision
 
-Version 1.1.1 is accepted as the governing design-system contract for the initial refactor. The v1.1.1 navigation model is accepted for the initial implementation and must be implemented faithfully.
+Version 1.1.1 is accepted as the governing design-system contract for the initial refactor. The v1.1.1 navigation model is accepted for the initial implementation and must be implemented faithfully as the baseline that v1.2.2 then patches.
 
-Navigation Model Patch v1.2 is future backlog only. It is not defined yet, must not block the v1.1.1 refactor, and must not be used to redesign the initial navigation.
+Navigation Model Patch 1.2.2 is the **active navigation contract** and supersedes the v1.1.1 navigation surfaces. It governs only the navigation surfaces (Header, ScrollSpyIndex, MobileTopNav, ScrollIndicator), the five Home anchors (`#whoami`, `#experience`, `#selected-systems`, `#about`, `#contact`), the silent `history.replaceState` scroll-spy contract, the right-edge custom scrollbar, and the sticky-grid recipe. Everything outside that scope remains v1.1.1.
+
+Historical statement for the iteration record (preserved verbatim so external links and audit trails remain valid): _"Navigation Model Patch v1.2 is future backlog only."_ That statement reflected the pre-1.2.2 governance; it has been superseded by the active 1.2.2 contract documented above. The rejected 1.2.1 vertical-rail-plus-dot index approach must not ship.
 
 ## Accepted Direction
 

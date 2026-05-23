@@ -222,3 +222,23 @@ Use CSS-first `@theme inline` when Tailwind v4 is available.
   --ease-mono: var(--mono-ease);
 }
 ```
+
+## Navigation 1.2.2 Tokens
+
+These tokens layer on top of the v1.1.1 surface for the active navigation contract. They live in `src/styles/tokens.css`; the supporting rules live in `src/app/globals.css`.
+
+| Token / Class                      | Value / Behavior                                                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `--scroll-progress`                | `0..1` ratio of `window.scrollY / (scrollHeight − innerHeight)`, written by the `useScrollProgress` hook on every scroll.      |
+| `--mono-nav-desktop-min`           | `960px`. Breakpoint above which `ScrollSpyIndex` and `ScrollIndicator` are shown and `MobileTopNav` is hidden.                 |
+| `--mono-section-scroll-mt-desktop` | `96px`. `scroll-margin-top` for `section[id]` at desktop viewports — clears the sticky header.                                 |
+| `--mono-section-scroll-mt-mobile`  | `120px`. `scroll-margin-top` for `section[id]` below 960 — clears the sticky header plus the mobile top nav.                   |
+| `--mono-z-scroll-indicator`        | `60`. Z-index for the global desktop `ScrollIndicator`. Above content, below modals (`200`).                                   |
+| `html.has-custom-scroll`           | JS opt-in class added by `useScrollProgress` on mount, removed on unmount. Hides the native scrollbar on desktop only.         |
+| `.scroll-indicator`                | Fixed right-edge container: `top 96 / right 24 / bottom 32 / width 1px`, `pointer-events: none`, `aria-hidden="true"`.         |
+| `.scroll-indicator__track`         | 1px track painted with `--mono-line-soft`.                                                                                     |
+| `.scroll-indicator__fill`          | 1px gold fill, height `calc(var(--scroll-progress) * 100%)`. No transition — scroll itself drives the animation.               |
+| `.scroll-indicator__dot`           | 7px gold disc with a 3px `rgba(232, 201, 122, 0.16)` halo; `top: calc(var(--scroll-progress) * 100%)`.                         |
+| `.idx-wrap`                        | Sticky at `top: 88px` with `align-self: start`. Required recipe; do **not** put `align-items: start` on `.home-grid`.          |
+| `.idx-row .idx-row__rule`          | 1px hairline. Width: `24px` default, `50%` hover, `100%` active. Color: `--mono-line-soft` default, `--mono-gold-edge` active. |
+| `.topnav-mobile`                   | Hidden ≥ 960px; horizontal flex with 20px gap below 960. Active item: gold colour + 2px gold underline. 44px tap target.       |

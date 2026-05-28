@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils/cn";
  * below the identity row. Hidden at desktop (≥ 960px) via CSS — the
  * `ScrollSpyIndex` replaces it on the left column.
  *
- * Labels: `whoami · experience · systems · about · contact`. The
+ * Labels: `whoami · experience · systems · contact`. The
  * "systems" abbreviation is the only desktop/mobile copy divergence,
  * dictated by horizontal density at 320px viewports.
  *

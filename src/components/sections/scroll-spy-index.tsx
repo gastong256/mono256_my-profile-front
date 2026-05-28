@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils/cn";
 /**
  * Mono256 v1.2.2 — `ScrollSpyIndex`.
  *
- * Sticky left editorial index for Home, desktop only. Five rows
- * (`01 whoami / 02 experience / 03 selected systems / 04 about / 05 contact`).
+ * Sticky left editorial index for Home, desktop only. Four rows
+ * (`01 whoami / 02 experience / 03 selected systems / 04 contact`).
  * Per-row 1px hairline rule (24px default → 50% hover → 100% active);
  * active row also shifts number and label to `--mono-gold`.
  *

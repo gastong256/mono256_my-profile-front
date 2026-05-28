@@ -10,10 +10,12 @@
  *  - Sub-pages render only the topbar with a `← back to home` link.
  *
  * Canonical public routes are
- * (`/`, `/experience`, `/projects`, `/about`, `/contact`); the
- * five Home anchors mirror those routes so deep-linking works in
- * both directions. `/technical-work` is kept as a permanent redirect
- * to `/projects` for backward compatibility.
+ * (`/`, `/experience`, `/projects`, `/about`, `/contact`); the Home
+ * anchors mirror those routes so deep-linking works in both
+ * directions. `/about` is mirrored by the `#whoami` block (the Home
+ * identity preview); there is no separate `#about` Home section.
+ * `/technical-work` is kept as a permanent redirect to `/projects`
+ * for backward compatibility.
  *
  * v1.1.1 — and its committed `docs/design-system/ROUTE_CONTRACT.md` —
  * still owns the canonical route set; this file only adds the anchor
@@ -31,7 +33,6 @@ export type HomeSectionId =
   | "whoami"
   | "experience"
   | "selected-systems"
-  | "about"
   | "contact";
 
 export type HomeSection = {
@@ -48,7 +49,9 @@ export type HomeSection = {
 };
 
 /**
- * The five canonical Home sections, in scroll order.
+ * The four canonical Home sections, in scroll order. The `#whoami`
+ * block doubles as the `/about` preview, so there is no separate
+ * `about` section here.
  *
  * `selected-systems` is the kebab-case id; the desktop label is
  * `selected systems` and the mobile label abbreviates to `systems`
@@ -79,13 +82,6 @@ export const homeSections: readonly HomeSection[] = [
   },
   {
     num: "04",
-    label: "about",
-    mobileLabel: "about",
-    id: "about",
-    route: "/about",
-  },
-  {
-    num: "05",
     label: "contact",
     mobileLabel: "contact",
     id: "contact",
@@ -112,7 +108,7 @@ export const subpageBackHashByRoute: Record<
 > = {
   "/experience": "#experience",
   "/projects": "#selected-systems",
-  "/about": "#about",
+  "/about": "#whoami",
   "/contact": "#contact",
 };
 

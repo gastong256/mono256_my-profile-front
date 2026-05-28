@@ -26,8 +26,8 @@ export const aboutContent = {
       body: "**Production is the user.** Whatever ships either operates, recovers and informs its operators clearly — or it shouldn't ship. I'm comfortable in regulated and compliance-aware environments where this attitude is the baseline, not the differentiator.",
     },
     {
-      title: "Current direction: Platform / AI Platform",
-      body: "I'm moving toward Platform and AI-Platform engineering as a natural extension of backend and DevOps. The patterns transfer: golden paths, reproducible environments, observable deployment, cost-aware infrastructure. AI workloads add new constraints but inherit the same operational rigor.",
+      title: "Current direction: Platform / AI Platform / MLOps",
+      body: "The next step is Platform, AI-Platform and **MLOps** work, grown out of the same backend and DevOps foundations rather than replacing them. The operational patterns carry over: golden paths, reproducible environments, observable deployment, cost-aware infrastructure. Model and data workloads add their own constraints — lifecycle, evaluation, drift, reproducibility — but reward the same production rigor.",
     },
     {
       title: "What I value",

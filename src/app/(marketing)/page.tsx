@@ -8,8 +8,6 @@ import { ScrollSpyIndex } from "@/components/sections/scroll-spy-index";
 import { SectionHeader } from "@/components/sections/section-header";
 import { TechnicalWorkList } from "@/components/sections/technical-work-list";
 import { CommandLink } from "@/components/ui/command-link";
-import { RichText } from "@/components/ui/prose-block";
-import { aboutContent } from "@/content/about";
 import { contactContent } from "@/content/contact";
 import { experienceContent } from "@/content/experience";
 import { homeContent } from "@/content/home";
@@ -27,10 +25,6 @@ export default function HomePage() {
   const featuredTechnicalWork = technicalWorkContent.entries.filter(
     (entry) => entry.featured
   );
-  // Per HOME_IA_PATCH.md, the Home `#about` section is a curated long
-  // form preview of the canonical `/about` route — first three
-  // sub-sections plus a "→ read full about" CommandLink.
-  const aboutPreviewSections = aboutContent.sections.slice(0, 3);
 
   const personSchema = {
     "@context": "https://schema.org",
@@ -104,32 +98,6 @@ export default function HomePage() {
               className="mt-8"
             >
               {homeContent.technicalWorkPreview.moreLabel}
-            </CommandLink>
-          </section>
-
-          <section id="about" className="scroll-mt-28 md:scroll-mt-24">
-            <SectionHeader
-              eyebrow={homeContent.aboutPreview.eyebrow}
-              title={homeContent.aboutPreview.title}
-              lede={homeContent.aboutPreview.lede}
-            />
-            <div className="mt-10 flex max-w-[60ch] flex-col gap-8">
-              {aboutPreviewSections.map((section) => (
-                <div key={section.title}>
-                  <h3 className="font-sans text-22 font-medium leading-snug text-ink">
-                    {section.title}
-                  </h3>
-                  <p className="mt-3 text-16 leading-loose text-ink-soft">
-                    <RichText text={section.body} />
-                  </p>
-                </div>
-              ))}
-            </div>
-            <CommandLink
-              href={homeContent.aboutPreview.moreHref}
-              className="mt-8"
-            >
-              {homeContent.aboutPreview.moreLabel}
             </CommandLink>
           </section>
 

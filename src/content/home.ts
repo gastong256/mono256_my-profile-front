@@ -19,6 +19,7 @@ export const homeContent = {
     ctas: [
       { label: "read experience", href: "#experience" },
       { label: "selected systems", href: "#selected-systems" },
+      { label: "read full about", href: "/about" },
       { label: "get in touch", href: "#contact" },
     ],
   },
@@ -43,14 +44,6 @@ export const homeContent = {
     lede: "A small set of systems chosen to show direction, not volume.",
     moreHref: "/projects",
     moreLabel: "view all technical work",
-  },
-
-  aboutPreview: {
-    eyebrow: "~/about",
-    title: "About",
-    lede: "Engineering judgement, production mindset, and where the work is heading.",
-    moreHref: "/about",
-    moreLabel: "read full about",
   },
 
   contactCta: {

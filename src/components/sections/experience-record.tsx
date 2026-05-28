@@ -1,6 +1,8 @@
 import type { ExperienceRecordContent } from "@/content/experience";
 
-type ExperienceRecordProps = ExperienceRecordContent;
+type ExperienceRecordProps = ExperienceRecordContent & {
+  compact?: boolean;
+};
 
 export function ExperienceRecord({
   period,
@@ -10,7 +12,31 @@ export function ExperienceRecord({
   context,
   body,
   stack,
+  compact = false,
 }: ExperienceRecordProps) {
+  if (compact) {
+    return (
+      <li className="border-b border-line-soft py-5">
+        <article className="grid gap-1 md:grid-cols-[160px_minmax(0,1fr)] md:gap-12">
+          <p className="font-mono text-12 tracking-mono text-ink-muted">
+            {period}
+          </p>
+          <div className="min-w-0">
+            <h3 className="text-16 font-medium leading-snug text-ink">
+              {company}
+            </h3>
+            <p className="mt-1 text-14 text-ink-soft">
+              {role}
+              {context ? (
+                <span className="text-ink-muted"> · {context}</span>
+              ) : null}
+            </p>
+          </div>
+        </article>
+      </li>
+    );
+  }
+
   return (
     <li className="border-b border-line-soft py-8">
       <article className="grid gap-4 md:grid-cols-[160px_minmax(0,1fr)] md:gap-12">

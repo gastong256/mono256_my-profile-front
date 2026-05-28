@@ -5,17 +5,22 @@
 
 ## Public Routes
 
-The accepted public site has exactly five routes:
+The accepted public site has five canonical routes plus the project detail route:
 
-| Route             | Purpose        | Primary content                                                  |
-| ----------------- | -------------- | ---------------------------------------------------------------- |
-| `/`               | Home           | Hero, selected experience, selected technical work, contact CTA. |
-| `/experience`     | Experience     | Full corporate experience timeline.                              |
-| `/technical-work` | Technical Work | Selected systems list.                                           |
-| `/about`          | About          | Engineering mindset and operating style.                         |
-| `/contact`        | Contact        | Direct links plus preserved operational contact form.            |
+| Route              | Purpose        | Primary content                                                  |
+| ------------------ | -------------- | ---------------------------------------------------------------- |
+| `/`                | Home           | Hero, selected experience, selected technical work, contact CTA. |
+| `/experience`      | Experience     | Full corporate experience timeline.                              |
+| `/projects`        | Technical Work | Selected systems list (technical evidence, not employment).      |
+| `/projects/[slug]` | Project detail | Per-project problem/solution/stack/senior-signal/claim-limits.   |
+| `/about`           | About          | Engineering mindset and operating style.                         |
+| `/contact`         | Contact        | Direct links plus preserved operational contact form.            |
 
-Do not add `/projects`, `/product`, `/uses`, `/now`, `/blog`, `/dashboard`, or theme routes as part of this refactor.
+`/projects` is the functional route for Technical Work. The visual/copy language
+stays "Technical Work" / "Selected Systems"; only the route path is `/projects`.
+`/technical-work` is kept as a permanent redirect to `/projects` (see Legacy Route
+Handling). Do not add `/product`, `/uses`, `/now`, `/blog`, `/dashboard`, or theme
+routes as part of this refactor.
 
 ## Navigation
 
@@ -27,7 +32,7 @@ Header navigation contains only:
 - About
 - Contact
 
-Technical Work replaces generic Projects language in the public IA. Corporate Experience appears before Technical Work in navigation order and page composition.
+Technical Work is the public IA label; its functional route is `/projects`. Corporate Experience appears before Technical Work in navigation order and page composition.
 
 The v1.1.1 navigation model is accepted for the initial implementation. It defines the canonical five-route IA above and remains the baseline that Navigation Model Patch 1.2.2 then patches.
 
@@ -43,7 +48,7 @@ Home is a single-page editorial document with five anchored sections, in scroll 
 | --- | ------------------- | -------------------- | ---------------- | ------------ |
 | 01  | `#whoami`           | `/about` (extended)  | whoami           | whoami       |
 | 02  | `#experience`       | `/experience`        | experience       | experience   |
-| 03  | `#selected-systems` | `/technical-work`    | selected systems | systems      |
+| 03  | `#selected-systems` | `/projects`          | selected systems | systems      |
 | 04  | `#about`            | `/about` (canonical) | about            | about        |
 | 05  | `#contact`          | `/contact`           | contact          | contact      |
 
@@ -53,13 +58,17 @@ Scroll-spy updates the URL hash through `history.replaceState` only; the back bu
 
 Legacy public URLs from earlier implementations must not expand the accepted public IA. Keep them out of navigation, sitemap, metadata strategy, and public positioning.
 
-Initial retirement policy:
+Retirement policy:
 
-- `/projects` redirects to `/technical-work`.
-- `/projects/[slug]` redirects to `/technical-work`.
-- `/product` redirects to `/`.
-- `/create` redirects to `/`.
-- `/result/[id]` redirects to `/`.
+- `/technical-work` redirects to `/projects` (renamed canonical; the functional
+  Technical Work route is now `/projects`). This inverts the earlier policy where
+  `/projects` redirected to `/technical-work`.
+- `/product` redirects to `/` (legacy product flow retired; kept for compatibility).
+- `/create` and `/result/[id]` are removed entirely (generator flow retired). The
+  route stubs and the `(product)` route group no longer exist; robots and route
+  smoke checks no longer reference them.
+
+`/projects` and `/projects/[slug]` are now functional public routes, not redirects.
 
 Do not redirect `/admin` or API routes. They are operational boundaries and must not be broken by public-site cleanup.
 

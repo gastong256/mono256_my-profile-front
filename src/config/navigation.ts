@@ -9,10 +9,11 @@
  *    (< 960px, Home only) consume the same anchor list.
  *  - Sub-pages render only the topbar with a `← back to home` link.
  *
- * Canonical public routes remain unchanged
- * (`/`, `/experience`, `/technical-work`, `/about`, `/contact`); the
+ * Canonical public routes are
+ * (`/`, `/experience`, `/projects`, `/about`, `/contact`); the
  * five Home anchors mirror those routes so deep-linking works in
- * both directions.
+ * both directions. `/technical-work` is kept as a permanent redirect
+ * to `/projects` for backward compatibility.
  *
  * v1.1.1 — and its committed `docs/design-system/ROUTE_CONTRACT.md` —
  * still owns the canonical route set; this file only adds the anchor
@@ -22,7 +23,7 @@
 export type PublicRouteHref =
   | "/"
   | "/experience"
-  | "/technical-work"
+  | "/projects"
   | "/about"
   | "/contact";
 
@@ -74,7 +75,7 @@ export const homeSections: readonly HomeSection[] = [
     label: "selected systems",
     mobileLabel: "systems",
     id: "selected-systems",
-    route: "/technical-work",
+    route: "/projects",
   },
   {
     num: "04",
@@ -110,7 +111,7 @@ export const subpageBackHashByRoute: Record<
   `#${HomeSectionId}`
 > = {
   "/experience": "#experience",
-  "/technical-work": "#selected-systems",
+  "/projects": "#selected-systems",
   "/about": "#about",
   "/contact": "#contact",
 };

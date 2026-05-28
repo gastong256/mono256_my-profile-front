@@ -23,7 +23,7 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default function HomePage() {
-  const featuredExperience = experienceContent.records.slice(0, 2);
+  const previewExperience = experienceContent.records;
   const featuredTechnicalWork = technicalWorkContent.entries.filter(
     (entry) => entry.featured
   );
@@ -77,7 +77,7 @@ export default function HomePage() {
               lede={homeContent.experiencePreview.lede}
             />
             <div className="mt-12">
-              <ExperienceTimeline records={featuredExperience} />
+              <ExperienceTimeline records={previewExperience} compact />
             </div>
             <CommandLink
               href={homeContent.experiencePreview.moreHref}

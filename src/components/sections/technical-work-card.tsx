@@ -25,8 +25,8 @@ function statusClass(status: TechnicalWorkStatus) {
 
 export function TechnicalWorkCard({
   index,
+  slug,
   name,
-  href,
   oneLiner,
   type,
   status,
@@ -34,6 +34,8 @@ export function TechnicalWorkCard({
   if (!safeStatuses.includes(status)) {
     throw new Error(`Unsafe technical work status: ${status}`);
   }
+
+  const href = `/projects/${slug}`;
 
   const body = (
     <>

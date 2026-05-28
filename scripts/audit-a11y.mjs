@@ -12,7 +12,7 @@ const baseUrl = new URL(process.env.BASE_URL ?? DEFAULT_BASE_URL);
 const pages = [
   { path: "/", expectedHeading: "Gastón Gonzalez", requiresNavLandmark: true },
   { path: "/experience", expectedHeading: "Experience" },
-  { path: "/technical-work", expectedHeading: "Selected systems" },
+  { path: "/projects", expectedHeading: "Selected systems" },
   { path: "/about", expectedHeading: "About" },
   { path: "/contact", expectedHeading: "Contact" },
 ];

@@ -149,3 +149,4 @@ CLAUDE.local.md
 .agents/
 agents/
 .claude/
+.tmp/

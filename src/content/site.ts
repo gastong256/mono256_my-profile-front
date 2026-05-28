@@ -17,7 +17,7 @@ export const siteContent: SiteContent & {
   navigation: [
     { label: "Home", href: "/" },
     { label: "Experience", href: "/experience" },
-    { label: "Technical Work", href: "/technical-work" },
+    { label: "Technical Work", href: "/projects" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],

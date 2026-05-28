@@ -32,16 +32,16 @@ export const homeContent = {
   experiencePreview: {
     eyebrow: "~/experience.log",
     title: "Selected experience",
-    lede: "The two most recent roles. See the full list for the rest.",
+    lede: "The corporate roles that shaped the work. Full timeline on the experience page.",
     moreHref: "/experience",
     moreLabel: "view all experience",
   },
 
   technicalWorkPreview: {
-    eyebrow: "~/technical-work",
+    eyebrow: "~/projects",
     title: "Selected systems",
     lede: "A small set of systems chosen to show direction, not volume.",
-    moreHref: "/technical-work",
+    moreHref: "/projects",
     moreLabel: "view all technical work",
   },
 

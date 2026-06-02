@@ -1,3 +1,16 @@
+## [0.5.0](https://github.com/gastong256/mono256_my-profile-front/compare/v0.4.1...v0.5.0) (2026-06-02)
+
+### Features
+
+- adapt admin and contact flows with documented gaps ([fb8c353](https://github.com/gastong256/mono256_my-profile-front/commit/fb8c35350fee4b4e0c393ac646e42a177530d240))
+- add Mono256 design-system shell foundation ([594a971](https://github.com/gastong256/mono256_my-profile-front/commit/594a9710a27f391b9e1bb8972aa45c9ff47a13f6))
+- build claims-safe Mono256 public site ([afa1caf](https://github.com/gastong256/mono256_my-profile-front/commit/afa1caf422840f542b300a0c846727160fa68336))
+- **content:** refine portfolio copy and add mentoring experience ([0c6bc41](https://github.com/gastong256/mono256_my-profile-front/commit/0c6bc410c8478cc64042dc1322ff6e684b5125bf))
+- fusion whoami with about ([cefaafc](https://github.com/gastong256/mono256_my-profile-front/commit/cefaafc436c08e66deca260db24afcfc358668e6))
+- harden Mono256 metadata, assets and responsive polish ([0cf41af](https://github.com/gastong256/mono256_my-profile-front/commit/0cf41af6233a1db8f286ae34a98fd01c8258db19))
+- implement Mono256 navigation v1.2 ([d02cfe2](https://github.com/gastong256/mono256_my-profile-front/commit/d02cfe2dedd93841b0ef9f434ec6f38d9e750ad6))
+- make /projects functional with project detail pages ([3f6ba59](https://github.com/gastong256/mono256_my-profile-front/commit/3f6ba5916ba6f5976e8094d2bfa1fdfad3d697f2))
+
 ## [0.4.1](https://github.com/gastong256/mono256_my-profile-front/compare/v0.4.0...v0.4.1) (2026-03-15)
 
 ### Bug Fixes

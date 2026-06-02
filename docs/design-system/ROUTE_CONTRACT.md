@@ -74,13 +74,13 @@ Do not redirect `/admin` or API routes. They are operational boundaries and must
 
 ## Metadata
 
-Every page must have a unique title and description derived from `src/content/*` after implementation. Until then, use [CONTENT_REFERENCE.md](./CONTENT_REFERENCE.md).
+Every page must have a unique title and description derived from `src/content/*`.
 
 Home includes JSON-LD `Person` schema with:
 
 - name: `Gastón Gonzalez`
 - jobTitle: `Senior Software Engineer`
-- sameAs: GitHub and LinkedIn URLs from [CONTENT_AND_CLAIMS.md](./CONTENT_AND_CLAIMS.md)
+- sameAs: GitHub and LinkedIn URLs from `src/content/site.ts`
 
 ## Out Of Scope
 

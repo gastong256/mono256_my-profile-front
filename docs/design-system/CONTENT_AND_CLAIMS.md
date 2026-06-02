@@ -1,13 +1,12 @@
 # Content And Claims
 
 **Version:** 1.1.1  
-**Status:** Self-contained official content and claims contract
+**Status:** Self-contained official public content policy
 
 ## Ownership
 
-- Contract content reference: [CONTENT_REFERENCE.md](./CONTENT_REFERENCE.md).
-- Contract claim safety reference: [CLAIMS_AUDIT.md](./CLAIMS_AUDIT.md).
-- Repo implementation source of truth after implementation begins: `src/content/*`.
+- Repo implementation source of truth for published copy: `src/content/*`.
+- These docs define public guardrails only; inventories, drafts, validation notes, and planning material are not part of the committed design-system contract.
 
 Components do not own copy. Every meaningful string must live in typed content files.
 
@@ -32,7 +31,7 @@ Safe positioning:
 - Senior Software Engineer.
 - Backend systems, automation workflows, and DevOps-oriented production software.
 - Seven years across SaaS products and critical banking infrastructure.
-- Platform and AI-Platform direction as an evolution of backend and DevOps work.
+- Platform direction as an evolution of backend and DevOps work.
 
 Unsafe or excluded positioning:
 
@@ -72,19 +71,18 @@ Unsafe or excluded positioning:
 - Do not hardcode Turnstile keys, captcha tokens, backend secrets, or private environment values.
 - Do not remove backend captcha verification requirements from the submitted payload.
 
-## Claims Audit Rules
+## Claim Safety Rules
 
-- Publish only claims marked `VALIDATED` or `VALIDATED_WITH_CAUTION`.
-- Claims marked `NARRATIVE_RECONSTRUCTION` or `INFERRED` must stay high-level and must not become metrics.
-- Never publish `NEEDS_VALIDATION`, `INTERVIEW_ONLY`, or `EXCLUDED` claims.
-- If a new meaningful claim is added, update the claims audit in the same change.
+- Published claims must be supportable by source material before they ship.
+- Use careful, high-level framing when scope is not independently verifiable.
+- Never publish interview-only, speculative, partnership, certification, metric, production-traffic, or employment claims without validation.
+- If a new meaningful claim is added, validate it before changing `src/content/*`.
 
 ## Preview Safety
 
 - Workflow preview HTML, if present locally, is visual reference material only.
 - Do not copy professional facts, statuses, dates, links, or stacks from preview HTML.
 - Do not copy preview HTML into production source.
-- Use [CONTENT_REFERENCE.md](./CONTENT_REFERENCE.md) plus [CLAIMS_AUDIT.md](./CLAIMS_AUDIT.md) for content decisions.
 
 ## Voice
 

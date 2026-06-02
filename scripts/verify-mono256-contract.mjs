@@ -10,12 +10,8 @@ const requiredFiles = [
   "docs/design-system/TOKEN_REFERENCE.md",
   "docs/design-system/COMPONENT_RULES.md",
   "docs/design-system/CONTENT_AND_CLAIMS.md",
-  "docs/design-system/CONTENT_REFERENCE.md",
-  "docs/design-system/CLAIMS_AUDIT.md",
   "docs/design-system/ROUTE_CONTRACT.md",
-  "docs/design-system/IMPLEMENTATION_BRIEF.md",
   "docs/design-system/QA_CHECKLIST.md",
-  "docs/design-system/FUTURE_BACKLOG.md",
 ];
 
 const scanRoots = ["README.md", "docs/design-system"];
@@ -42,7 +38,6 @@ const requiredText = [
   "Do not present Santander as current employment",
   "Do not copy preview HTML",
   "v1.1.1 navigation model is accepted",
-  "Navigation Model Patch v1.2 is future backlog only",
 ];
 
 const errors = [];

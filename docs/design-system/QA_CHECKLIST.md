@@ -39,8 +39,8 @@ Run this checklist before merging any implementation of the Mono256 design syste
 ## Content And Claims
 
 - [ ] All published copy comes from `src/content/*`.
-- [ ] Content has been checked against `docs/design-system/CONTENT_REFERENCE.md`.
-- [ ] Every meaningful claim is safe under `docs/design-system/CLAIMS_AUDIT.md`.
+- [ ] New or revised professional claims have been validated before publication.
+- [ ] Content does not introduce private validation notes, drafts, or planning material.
 - [ ] Name appears as `Gastón Gonzalez`.
 - [ ] Email is `hello@gastong256.dev` and link is `mailto:hello@gastong256.dev`.
 - [ ] GitHub is `https://github.com/gastong256`.

@@ -173,9 +173,3 @@ Useful local commands:
 - `pnpm version:patch`
 - `pnpm version:minor`
 - `pnpm version:major`
-
-## Future Work
-
-The post-v1.1.1 backlog lives in
-`docs/design-system/FUTURE_BACKLOG.md`. Navigation Model Patch v1.2 is future
-backlog only and is not part of the initial v1.1.1 refactor.

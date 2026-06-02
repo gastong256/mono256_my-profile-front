@@ -140,6 +140,7 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
 .ai-local/
+docs/local/
 
 # Local AI / Codex / Claude workflow artifacts
 AGENTS.md

@@ -172,6 +172,28 @@ export const experienceContent = {
       ],
     },
   ],
+  additionalExperience: {
+    eyebrow: "~/mentoring.log",
+    title: "Additional experience",
+    records: [
+      {
+        company: "Algorithmics Corrientes",
+        role: "Python Mentor",
+        context: "Part-time · 2026",
+        body: [
+          "Mentor students in Python fundamentals, programming logic and practical problem-solving through guided, hands-on programming practice.",
+          "Support learning progression by translating programming concepts into practical exercises, debugging sessions and age-appropriate technical explanations.",
+        ],
+        stack: [
+          "Python",
+          "mentoring",
+          "programming fundamentals",
+          "debugging",
+          "learning support",
+        ],
+      },
+    ],
+  },
   meta: {
     title: "Experience — Gastón Gonzalez",
     description:

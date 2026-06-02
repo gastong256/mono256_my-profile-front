@@ -9,7 +9,8 @@ type ContactPanelProps = {
   className?: string;
 };
 
-const displayUrl = (url: string) => url.replace(/^https?:\/\//, "");
+const displayUrl = (url: string) =>
+  url.replace(/^https?:\/\//, "").replace(/^www\./, "");
 
 export function ContactPanel({
   email,

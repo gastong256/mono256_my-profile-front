@@ -6,6 +6,8 @@ type HeroCta = {
   href: string;
 };
 
+type HeroStack = readonly string[];
+
 type CommandHeroProps = {
   eyebrow: string;
   name: string;
@@ -13,6 +15,7 @@ type CommandHeroProps = {
   role: readonly string[];
   prompt?: string;
   paragraphs: readonly string[];
+  stack?: HeroStack;
   ctas: readonly HeroCta[];
 };
 
@@ -36,6 +39,7 @@ export function CommandHero({
   role,
   prompt = "$ cat ./about.md",
   paragraphs,
+  stack,
   ctas,
 }: CommandHeroProps) {
   const nameLabel =
@@ -81,6 +85,15 @@ export function CommandHero({
           </p>
         ))}
       </div>
+
+      {stack && stack.length > 0 ? (
+        <p
+          aria-label="Core technologies"
+          className="mt-5 max-w-[60ch] font-mono text-12 leading-relaxed tracking-mono text-ink-muted"
+        >
+          {stack.join(" · ")}
+        </p>
+      ) : null}
 
       <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-line-soft pt-6">
         {ctas.map((cta) => (

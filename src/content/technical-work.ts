@@ -4,6 +4,9 @@ export type TechnicalWorkStatus =
   | "stable"
   | "public-repository"
   | "exploration"
+  | "reliability-focused"
+  | "production-oriented"
+  | "domain-driven"
   | "archived";
 
 export type TechnicalWorkLinks = {

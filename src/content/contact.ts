@@ -4,7 +4,7 @@ export const contactContent = {
   page: {
     eyebrow: "~/contact",
     title: "Contact",
-    lede: "Direct links first. The form remains available for structured messages.",
+    lede: "Direct contact first. The form is available for structured requests.",
   },
   channels: {
     email: "hello@gastong256.dev",
@@ -13,9 +13,11 @@ export const contactContent = {
   },
   details: {
     location: "Argentina · Remote",
-    availability: "Open to senior & consulting roles",
+    availability:
+      "Open to Senior Backend, DevOps / Platform, Release Engineering and consulting roles",
   },
-  closingNote: "Open to senior & consulting roles. Argentina · remote.",
+  closingNote:
+    "Open to Senior Backend, DevOps / Platform, Release Engineering and consulting roles. Argentina · remote.",
   form: {
     eyebrow: "~/contact/request",
     title: "Send a message",
@@ -25,6 +27,6 @@ export const contactContent = {
   meta: {
     title: "Contact — Gastón Gonzalez",
     description:
-      "Direct contact: email, GitHub, LinkedIn. Open to senior & consulting roles.",
+      "Direct contact: email, GitHub, LinkedIn. Open to Senior Backend, DevOps / Platform, Release Engineering and consulting roles.",
   },
 } as const;

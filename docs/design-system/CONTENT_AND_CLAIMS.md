@@ -45,12 +45,14 @@ Unsafe or excluded positioning:
 
 ## Experience Rules
 
-- Experience contains corporate roles only.
+- The primary Experience timeline contains corporate roles only.
+- Additional teaching or mentoring experience may appear only as a clearly separated secondary section; it must not compete with or replace the corporate experience spine.
 - Personal projects never appear in Experience.
 - Santander Tecnología Argentina is past tense: `Feb 2023 — Mar 2026`.
 - Do not present Santander as current employment.
 - Whale & Jaguar role is `Release Manager · Backend Engineer`, not Data Scientist.
 - IPAP stack is PHP, Laravel, JavaScript, and MySQL; do not add Python there.
+- Algorithmics Corrientes may appear only as additional teaching / mentoring experience: `Python Mentor · Part-time · 2026`.
 
 ## Technical Work Rules
 

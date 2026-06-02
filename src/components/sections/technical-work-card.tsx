@@ -14,6 +14,9 @@ const safeStatuses: readonly TechnicalWorkStatus[] = [
   "stable",
   "public-repository",
   "exploration",
+  "reliability-focused",
+  "production-oriented",
+  "domain-driven",
   "archived",
 ];
 
@@ -30,12 +33,13 @@ export function TechnicalWorkCard({
   oneLiner,
   type,
   status,
+  href,
 }: TechnicalWorkCardProps) {
   if (!safeStatuses.includes(status)) {
     throw new Error(`Unsafe technical work status: ${status}`);
   }
 
-  const href = `/projects/${slug}`;
+  const entryHref = href ?? `/projects/${slug}`;
 
   const body = (
     <>
@@ -71,10 +75,10 @@ export function TechnicalWorkCard({
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/70"
   );
 
-  if (href) {
+  if (entryHref) {
     return (
       <li>
-        <Link href={href} className={className}>
+        <Link href={entryHref} className={className}>
           {body}
         </Link>
       </li>

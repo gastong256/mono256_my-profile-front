@@ -79,6 +79,16 @@ Implementation must not publish a claim tagged `NEEDS_VALIDATION`, `INTERVIEW_ON
 | Database administration and reporting | `VALIDATED`                |                              |
 | Internal workflow automation          | `NARRATIVE_RECONSTRUCTION` | Safe without metrics.        |
 
+## Additional Teaching / Mentoring
+
+| Claim                                         | Tag                      | Notes                                                                 |
+| --------------------------------------------- | ------------------------ | --------------------------------------------------------------------- |
+| Algorithmics Corrientes additional experience | `VALIDATED_WITH_CAUTION` | User-provided in June 2026. Keep separated from corporate experience. |
+| Role: Python Mentor                           | `VALIDATED_WITH_CAUTION` | Present as teaching / mentoring, not core backend employment.         |
+| Part-time · 2026                              | `VALIDATED_WITH_CAUTION` | Use year-level timing unless fuller dates are validated.              |
+| Python fundamentals and programming logic     | `VALIDATED_WITH_CAUTION` | Keep broad and teaching-focused.                                      |
+| Debugging and practical problem-solving       | `VALIDATED_WITH_CAUTION` | No metrics, student counts, curriculum ownership, or outcomes.        |
+
 ## Technical Work
 
 | Claim                                                                                                           | Tag                      | Notes                                             |

@@ -9,9 +9,7 @@ import { SectionHeader } from "@/components/sections/section-header";
 import { TechnicalWorkList } from "@/components/sections/technical-work-list";
 import { CommandLink } from "@/components/ui/command-link";
 import { contactContent } from "@/content/contact";
-import { experienceContent } from "@/content/experience";
 import { homeContent } from "@/content/home";
-import { technicalWorkContent } from "@/content/technical-work";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
@@ -21,10 +19,14 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default function HomePage() {
-  const previewExperience = experienceContent.records;
-  const featuredTechnicalWork = technicalWorkContent.entries.filter(
-    (entry) => entry.featured
+  const previewExperience = homeContent.experiencePreview.records.map(
+    (record) => ({
+      ...record,
+      body: [],
+      stack: [],
+    })
   );
+  const featuredTechnicalWork = homeContent.technicalWorkPreview.entries;
 
   const personSchema = {
     "@context": "https://schema.org",
@@ -60,6 +62,7 @@ export default function HomePage() {
               role={homeContent.hero.role}
               prompt={homeContent.hero.prompt}
               paragraphs={homeContent.hero.paragraphs}
+              stack={homeContent.hero.stack}
               ctas={homeContent.hero.ctas}
             />
           </section>

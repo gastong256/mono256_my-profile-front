@@ -3,18 +3,25 @@ export const homeContent = {
 
   hero: {
     eyebrow: "~/whoami",
-    name: "Gastón Gonzalez",
+    name: "Gastón Germán Gonzalez",
     nameItalicTail: undefined,
-    role: [
-      "Senior Software Engineer",
-      "Backend · Automation · DevOps",
-      "Argentina · Remote",
-    ],
+    role: ["Software Engineer"],
     prompt: "$ cat ./about.md",
     paragraphs: [
-      "I build backend services, automation workflows and integration layers that operate in real environments — across **SaaS products** and **critical banking infrastructure**.",
-      "Seven years of work shaped by the parts of engineering that don't make it into demos: observability, predictable delivery, and systems that someone else can operate after I'm gone.",
-      "Direction now leans toward **Platform & AI-Platform** engineering as a natural extension of backend and DevOps work, not a pivot away from it.",
+      "Backend systems, automation workflows and release governance for production environments — across SaaS platforms and critical banking infrastructure.",
+      "Focused on CI/CD, deployment traceability, observability, ITSM workflows and systems that remain operable after delivery.",
+      "Extending that foundation toward Platform and AI Platform engineering through reliable service boundaries, automation and production-grade integration.",
+    ],
+    stack: [
+      "Python",
+      "FastAPI",
+      "AWS",
+      "Docker",
+      "Terraform",
+      "Kubernetes",
+      "CI/CD & GitOps",
+      "Observability",
+      "Release Governance",
     ],
     ctas: [
       { label: "read experience", href: "#experience" },
@@ -33,15 +40,70 @@ export const homeContent = {
   experiencePreview: {
     eyebrow: "~/experience.log",
     title: "Selected experience",
-    lede: "The corporate roles that shaped the work. Full timeline on the experience page.",
+    lede: "Corporate roles behind backend automation, release governance and production systems work. Full timeline on the experience page.",
+    records: [
+      {
+        period: "Feb 2023 — Mar 2026",
+        company: "Santander Tecnología Argentina",
+        role: "Senior Software Engineer",
+        context: "DevNetOps · banking infrastructure automation",
+      },
+      {
+        period: "Mar 2021 — Jan 2023",
+        company: "Whale & Jaguar",
+        role: "Release Manager · Backend Engineer",
+        context: "CI/CD & SaaS release governance",
+      },
+      {
+        period: "Jan 2019 — Jan 2021",
+        company: "Instituto Provincial de la Administración Pública",
+        role: "Systems Analyst",
+        context: "institutional platforms · SQL/reporting automation",
+      },
+    ],
     moreHref: "/experience",
     moreLabel: "view all experience",
   },
 
   technicalWorkPreview: {
-    eyebrow: "~/projects",
+    eyebrow: "~/technical-work",
     title: "Selected systems",
-    lede: "A small set of systems chosen to show direction, not volume.",
+    lede: "A small set of systems chosen to show technical direction, not repository volume.",
+    entries: [
+      {
+        index: "01",
+        slug: "llm-integration-api",
+        href: "/technical-work",
+        name: "LLM Integration API",
+        oneLiner:
+          "Production-minded LLM proxy focused on reliability around AI integrations: Redis caching, rate limiting, circuit-breaker behavior, SSE streaming and Prometheus metrics.",
+        type: "backend · ai-platform",
+        status: "reliability-focused",
+        core: "Operational reliability around AI-enabled backend integrations.",
+      },
+      {
+        index: "02",
+        slug: "backend-golden-paths",
+        href: "/technical-work",
+        name: "Backend Golden Paths",
+        oneLiner:
+          "Reusable FastAPI and Django REST templates for starting backend services with structured logging, request tracing, migrations, auth scaffolding, Docker and CI/CD.",
+        type: "templates · backend",
+        status: "production-oriented",
+        core: "Backend standardization through repeatable service baselines.",
+      },
+      {
+        index: "03",
+        slug: "asienta-sic",
+        href: "/technical-work",
+        name: "ASIENTA / SIC System",
+        oneLiner:
+          "Educational accounting system with Django REST, React/Vite, role-based workflows, demo mode, tests and zero-cost ops automation.",
+        type: "product-system · backend",
+        status: "domain-driven",
+        core: "Domain modeling and ops automation in a demo product system.",
+      },
+    ],
     moreHref: "/projects",
     moreLabel: "view all technical work",
   },

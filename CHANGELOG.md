@@ -1,3 +1,12 @@
+## [0.6.0](https://github.com/gastong256/mono256_my-profile-front/compare/v0.5.0...v0.6.0) (2026-12-22)
+
+### Features
+
+- add desktop technology carousel and center the mobile hero ([c146262](https://github.com/gastong256/mono256_my-profile-front/commit/c146262ce9c5375d58729aa0ab00627ea4cfdf25))
+- redesign the engineering portfolio and update professional experience ([5401ef6](https://github.com/gastong256/mono256_my-profile-front/commit/5401ef61ee6d7ba86246c489024829815a6fd93f))
+- replace the hero stack diagram with a continuous delivery ribbon ([871c5a0](https://github.com/gastong256/mono256_my-profile-front/commit/871c5a076c04de92105df0cc66b53088a56a59ca))
+- showcase backend reliability and automation in five project case studies ([fb854ba](https://github.com/gastong256/mono256_my-profile-front/commit/fb854badb6bb5cb67f149f6c0c2f5686b86d34ad))
+
 ## [0.5.0](https://github.com/gastong256/mono256_my-profile-front/compare/v0.4.1...v0.5.0) (2026-06-02)
 
 ### Features

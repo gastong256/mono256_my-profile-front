@@ -17,6 +17,7 @@ const projects = [
 
 const checks = [
   { name: "home", path: "/", type: "ok", validate: checkHome },
+  { name: "hero artwork", path: "/technology-sprite.webp", type: "webp" },
   { name: "experience", path: "/experience", type: "ok" },
   {
     name: "projects",
@@ -104,6 +105,22 @@ function checkProjectLinks(links, entries) {
 
 function checkHome(html) {
   const links = linksIn(html);
+  const hero = html.match(
+    /<section\b[^>]*id="whoami"[\s\S]*?<\/section>/i
+  )?.[0];
+  const slides = hero?.match(/<figure\b[^>]*>[\s\S]*?<\/figure>/gi) ?? [];
+  const technologies = ["Python", "Java", "CI/CD", "AWS"];
+  assert(
+    slides.length === technologies.length,
+    "Expected all four carousel slides."
+  );
+  for (const [i, name] of technologies.entries()) {
+    assert(
+      slides[i].includes(`>${name}</span>`) &&
+        slides[i].includes(`data-active="${i === 0}"`),
+      `Expected ${name} in carousel position ${i + 1} with only the first slide visible.`
+    );
+  }
   const ids = Array.from(
     html.matchAll(/<section\b[^>]*\sid=["']([^"']+)["']/gi),
     (match) => match[1]
@@ -153,6 +170,15 @@ async function runCheck(check) {
   const response = await fetch(requestUrl(check.path), {
     redirect: "manual",
   });
+
+  if (check.type === "webp") {
+    assert(
+      response.ok &&
+        response.headers.get("content-type")?.startsWith("image/webp"),
+      "Expected WebP artwork."
+    );
+    return response.status;
+  }
 
   if (check.type === "ok") {
     assert(

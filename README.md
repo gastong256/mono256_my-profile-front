@@ -7,12 +7,14 @@ The public site is governed by the committed design-system contract in
 
 - `/`
 - `/experience`
-- `/technical-work`
+- `/projects` and `/projects/[slug]`
 - `/about`
 - `/contact`
 
-Legacy product/project URLs are retained only as redirects so old links do not
-break. They are not part of the public navigation, sitemap, or positioning.
+The homepage has anchors for the profile, experience, technical work, about
+and contact sections. The project catalog and its case studies share one data
+source with the homepage and sitemap. Legacy `/technical-work` links redirect
+to `/projects`.
 
 ## Project Overview
 

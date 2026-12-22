@@ -4,33 +4,34 @@ import { PageContainer, SectionShell } from "@/components/layout/mono256";
 import { SectionHeader } from "@/components/sections/section-header";
 import { TechnicalWorkList } from "@/components/sections/technical-work-list";
 import { CommandLink } from "@/components/ui/command-link";
+import { siteContent } from "@/content/site";
 import { technicalWorkContent } from "@/content/technical-work";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: technicalWorkContent.meta.title,
-  description: technicalWorkContent.meta.description,
+  ...technicalWorkContent.meta,
   path: "/projects",
 });
 
 export default function ProjectsPage() {
+  const { page, entries, labels } = technicalWorkContent;
+
   return (
     <PageContainer width="wide" className="py-12 md:py-16">
       <SectionShell spacing="none">
-        <SectionHeader
-          as="h1"
-          eyebrow={technicalWorkContent.page.eyebrow}
-          title={technicalWorkContent.page.title}
-          lede={technicalWorkContent.page.lede}
-        />
-        <div className="mt-14">
-          <TechnicalWorkList entries={technicalWorkContent.entries} />
+        <SectionHeader as="h1" display {...page} />
+        <div className="mt-10 md:mt-12">
+          <TechnicalWorkList entries={entries} as="h2" />
         </div>
-        <div className="mt-12 flex flex-col gap-4 font-mono text-12 tracking-mono text-ink-low">
-          <p>{technicalWorkContent.footerNote}</p>
-          <CommandLink href="/contact">get in touch</CommandLink>
-          <CommandLink href="/#selected-systems">
-            back to home · selected systems
+        <div className="mt-6 flex flex-wrap gap-x-8 gap-y-1">
+          <CommandLink href={siteContent.github} external className="min-h-11">
+            {labels.github}
+          </CommandLink>
+          <CommandLink href="/contact" className="min-h-11">
+            {labels.contact}
+          </CommandLink>
+          <CommandLink href="/#selected-systems" className="min-h-11">
+            {labels.home}
           </CommandLink>
         </div>
       </SectionShell>

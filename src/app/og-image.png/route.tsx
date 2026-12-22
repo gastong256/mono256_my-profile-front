@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 
+import { homeContent } from "@/content/home";
 import { siteContent } from "@/content/site";
 
 export const runtime = "edge";
@@ -62,12 +63,12 @@ export function GET() {
         </div>
         <div
           style={{
-            color: "#7E8AA0",
+            color: "#A2AEC3",
             fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
             fontSize: 13,
           }}
         >
-          argentina · remote
+          {homeContent.hero.location}
         </div>
       </div>
 
@@ -83,7 +84,7 @@ export function GET() {
             textTransform: "uppercase",
           }}
         >
-          ~/WHOAMI
+          {homeContent.hero.role}
         </div>
         <div
           style={{
@@ -104,7 +105,7 @@ export function GET() {
             marginTop: 28,
           }}
         >
-          Senior Software Engineer · Backend · Automation · DevOps
+          Backend engineering · DevOps · Automation
         </div>
         <div
           style={{
@@ -117,12 +118,9 @@ export function GET() {
           }}
         >
           <span>
-            Backend services, automation workflows and integration layers
+            I build backend services and automate production workflows
           </span>
-          <span>
-            that operate in real environments across SaaS and banking
-            infrastructure.
-          </span>
+          <span>for payments, banking and SaaS.</span>
         </div>
       </div>
 
@@ -132,14 +130,14 @@ export function GET() {
           alignItems: "center",
           justifyContent: "space-between",
           borderTop: "1px solid #182A4A",
-          color: "#7E8AA0",
+          color: "#A2AEC3",
           fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
           fontSize: 13,
           paddingTop: 24,
         }}
       >
-        <span>$ cat ./about.md</span>
-        <span>mono256 workspace system · v1.1.1</span>
+        <span>{homeContent.hero.stack.join(" · ")}</span>
+        <span>{siteContent.contactEmail}</span>
       </div>
     </div>,
     size

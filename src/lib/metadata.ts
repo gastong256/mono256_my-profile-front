@@ -8,7 +8,7 @@ const ogImage = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Mono256 Workspace System — Gastón Gonzalez, Senior Software Engineer",
+  alt: "Gastón Gonzalez, Senior Software Engineer in backend systems and automation",
 };
 
 type CreatePageMetadataInput = {
@@ -33,6 +33,9 @@ export const defaultMetadata: Metadata = {
     "Gastón Gonzalez",
     "Senior Software Engineer",
     "backend systems",
+    "Python",
+    "FastAPI",
+    "AWS",
     "automation",
     "DevOps",
     "production systems",

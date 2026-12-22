@@ -16,23 +16,8 @@ export function CommandLink({
   external = false,
   className,
 }: CommandLinkProps) {
-  const content = (
-    <>
-      <span
-        aria-hidden="true"
-        className="text-gold transition-transform duration-base ease-ease group-hover:translate-x-[3px]"
-      >
-        {external ? "↗" : "→"}
-      </span>
-      <span className="border-b border-line transition-colors duration-base ease-ease group-hover:border-gold-edge">
-        {children}
-      </span>
-    </>
-  );
-
   const linkClassName = cn(
-    "group inline-flex w-fit items-center gap-2 font-mono text-13 tracking-mono text-ink-soft transition-colors duration-base ease-ease hover:text-ink",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/70",
+    "inline-flex min-h-11 w-fit items-center text-15 font-medium text-gold underline decoration-gold-edge underline-offset-[6px] hover:decoration-gold",
     className
   );
 
@@ -44,14 +29,14 @@ export function CommandLink({
         target={external ? "_blank" : undefined}
         rel={external ? "noreferrer" : undefined}
       >
-        {content}
+        {children}
       </a>
     );
   }
 
   return (
     <Link href={href} className={linkClassName}>
-      {content}
+      {children}
     </Link>
   );
 }

@@ -31,6 +31,8 @@ export function useScrollProgress(): void {
       root.style.setProperty("--scroll-progress", String(ratio));
     };
 
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
     root.classList.add("has-custom-scroll");
     update();
 
@@ -38,6 +40,7 @@ export function useScrollProgress(): void {
     window.addEventListener("resize", update);
 
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       root.classList.remove("has-custom-scroll");

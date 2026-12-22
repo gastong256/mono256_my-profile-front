@@ -257,3 +257,94 @@ html.has-custom-scroll::-webkit-scrollbar {
     display: block;
   }
 }
+
+.profile-hero {
+  display: grid;
+  align-items: center;
+  padding-block: clamp(2.75rem, 6vw, 5.25rem);
+}
+
+.profile-name {
+  font-size: clamp(2.25rem, 10.8vw, 5.25rem);
+  letter-spacing: -0.035em;
+  word-spacing: 0.05em;
+  margin-top: 1.25rem;
+  line-height: 1.08;
+}
+
+.profile-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding-inline: clamp(0.75rem, 5vw, 1.25rem);
+  font-weight: 500;
+  border: 1px solid var(--mono-gold);
+  border-radius: var(--mono-r-1);
+  color: var(--mono-gold);
+  background-color: var(--mono-gold-wash);
+}
+
+.profile-action:hover,
+.profile-action:focus-visible {
+  background-color: var(--mono-gold);
+  color: var(--mono-bg);
+}
+
+.profile-intro {
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+
+@media (max-width: 839.98px) {
+  .profile-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 34px;
+    text-align: center;
+  }
+
+  .profile-summary > * {
+    margin-inline: auto;
+    justify-content: center;
+  }
+
+  .profile-intro {
+    max-width: 63ch;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-name {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .profile-hero {
+    padding-top: 24px;
+  }
+  .profile-action {
+    padding-inline: 10px;
+  }
+}
+
+@media (min-width: 840px) {
+  .profile-hero {
+    grid-template-columns: 1.12fr 1fr;
+    gap: 1rem;
+  }
+
+  .profile-name {
+    font-size: clamp(3rem, 6vw, 4.25rem);
+  }
+}
+
+@media (min-width: 840px) and (max-width: 1119px) {
+  .profile-hero {
+    gap: 2.25rem;
+  }
+  .profile-name {
+    font-size: 5.63vw;
+  }
+}

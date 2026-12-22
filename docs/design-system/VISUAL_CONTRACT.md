@@ -20,7 +20,7 @@ The site should feel calm, precise, senior, and technically credible. It is a da
 ## Accent
 
 - Use muted gold `#E8C97A` as the only visible accent.
-- Gold is allowed for important type, eyebrows, status tokens, focus outlines, hover borders, the framed `G` mark, and one rare emphasis word per page.
+- Gold is allowed for important type, eyebrows, status tokens, focus outlines, hover borders, the framed `G` mark, fine strokes in the technology illustrations, and one rare emphasis word per page.
 - Gold is never a surface fill, never a gradient stop, and never a decorative glow.
 - Do not add cyan, green, neon, purple, or another accent for variety.
 
@@ -61,7 +61,7 @@ Do not build:
 ## Motion
 
 - Motion confirms intent; it never performs.
-- Use only hover, focus, and explicit menu-open motion.
+- Use hover, focus and explicit menu-open motion. The desktop technology carousel is the only automatically rotating content and must include a pause control.
 - Do not animate on first paint, scroll, or route change.
 - No parallax, reveal sequences, typing effects, pulses, or card lifts.
 - Honor `prefers-reduced-motion` globally.

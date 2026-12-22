@@ -9,13 +9,15 @@ Run this checklist before merging any implementation of the Mono256 design syste
 
 - [ ] Site still matches the accepted direction: deep prussian, restrained gold, technical typography.
 - [ ] Background uses `#0C1A33`; no pure black appears in compiled CSS.
-- [ ] Gold appears only as type, focus, status, and 1px border treatment.
+- [ ] Gold appears only as type, focus, status, fine illustration strokes, and 1px border treatment.
 - [ ] No gradients, glow, neon, glassmorphism, or decorative shadow system.
 - [ ] Header is not a floating capsule.
 - [ ] Rounded corners stay within the 2px / 4px system.
 - [ ] Experience appears before Technical Work wherever both appear.
 - [ ] Desktop uses the specified sidebar plus prose rhythm where applicable.
 - [ ] Mobile collapses to a single readable column.
+- [ ] At 320px, 390px and 839px, the introduction is centered and the carousel artwork is not requested.
+- [ ] At 840px and above, all four captions fit. Check the 2.2-second loop, arrow keys, direct selection, pause and resume. With reduced motion enabled, the first slide stays still until requested.
 - [ ] The result does not read as fake OS, terminal cosplay, dashboard, hacker UI, gamer UI, or generic portfolio.
 
 ## Token And Theme Consistency

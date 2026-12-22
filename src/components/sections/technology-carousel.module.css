@@ -1,0 +1,197 @@
+.carousel {
+  display: none;
+}
+
+@media (min-width: 840px) {
+  .carousel {
+    display: grid;
+    grid-template-rows: auto 44px;
+    justify-items: center;
+    touch-action: pan-y pinch-zoom;
+    min-width: 0;
+  }
+
+  .art {
+    width: clamp(250px, 28vw, 325px);
+    aspect-ratio: 1;
+    background-image: url("/technology-sprite.webp");
+    background-repeat: no-repeat;
+    mix-blend-mode: lighten;
+  }
+}
+
+/* Each frame uses one quadrant of the shared artwork, optically centered. */
+.frame:nth-child(1) .art {
+  background-size: 205%;
+  background-position: 3.55% 11.6%;
+}
+.frame:nth-child(2) .art {
+  background-size: 193%;
+  background-position: 102.2% 4.61%;
+}
+.frame:nth-child(3) .art {
+  background-size: 213%;
+  background-position: 4.73% 97.3%;
+}
+.frame:nth-child(4) .art {
+  background-size: 208%;
+  background-position: 96.1% 101.6%;
+}
+
+.stage {
+  display: grid;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.frame {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: center;
+  background: var(--mono-bg);
+  isolation: isolate;
+}
+
+.frame[data-active="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.frame figcaption {
+  display: flex;
+  align-items: center;
+  margin-top: 3px;
+  line-height: 1.7;
+  font-size: var(--mono-fs-15);
+}
+
+.tech {
+  color: var(--mono-gold);
+  font-family: var(--mono-font-mono);
+  font-weight: 500;
+  font-size: var(--mono-fs-14);
+  line-height: 1.1;
+  border-right: 1px solid
+    color-mix(in srgb, var(--mono-text-low) 55%, var(--mono-bg));
+  padding-right: 12px;
+  margin-right: 12px;
+}
+
+.frame figcaption span:nth-child(n + 3)::before {
+  content: "·";
+  color: var(--mono-text-low);
+  margin-inline: 8px;
+}
+
+.controls {
+  display: flex;
+  position: relative;
+  color: var(--mono-text-muted);
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.controls .toggle {
+  position: absolute;
+  left: 100%;
+}
+
+.controls button:hover {
+  color: var(--mono-gold);
+}
+
+.controls button:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (pointer: fine) {
+  .controls .dot {
+    width: 25px;
+  }
+}
+
+.dot span {
+  background: var(--mono-text-low);
+  width: 10px;
+  height: 3px;
+  border-radius: 1px;
+}
+
+.dot[aria-pressed="true"] span {
+  width: 24px;
+  background: var(--mono-gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frame[data-motion="in"] {
+    z-index: 2;
+    animation: enter 380ms cubic-bezier(0.22, 0.8, 0.28, 1) both;
+  }
+  .frame[data-motion="out"] {
+    z-index: 1;
+    animation: leave 280ms ease-in both;
+  }
+  .frame[data-motion="in"] figcaption {
+    animation: fade var(--mono-d-base) ease-out 95ms both;
+  }
+  .frame[data-motion="out"] figcaption {
+    animation: fade 90ms ease-in reverse both;
+  }
+  .dot[aria-pressed="true"] .progress {
+    background: var(--mono-gold-edge);
+  }
+  .progress::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--mono-gold);
+    transform-origin: left;
+    animation: progress var(--interval) linear both;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--shift)) scale(0.954);
+  }
+  65% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes leave {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--shift))) scale(0.955);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0.12);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

@@ -229,7 +229,7 @@ export function ContactPage() {
   }
 
   return (
-    <PageContainer width="wide" className="py-12 md:py-16">
+    <PageContainer width="page" className="py-12 md:py-16">
       <SectionHeader
         as="h1"
         eyebrow={contactContent.page.eyebrow}
@@ -237,18 +237,9 @@ export function ContactPage() {
         lede={contactContent.page.lede}
       />
 
-      <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:gap-16">
+      <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
         <div className="min-w-0">
-          <ContactPanel
-            email={contactContent.channels.email}
-            github={contactContent.channels.github}
-            linkedin={contactContent.channels.linkedin}
-            location={contactContent.details.location}
-            availability={contactContent.details.availability}
-          />
-          <p className="mt-10 max-w-[60ch] text-15 leading-relaxed text-ink-soft">
-            {contactContent.closingNote}
-          </p>
+          <ContactPanel />
         </div>
 
         <div className="min-w-0">
@@ -264,7 +255,7 @@ export function ContactPage() {
               <h2 className="mt-3 text-22 font-medium tracking-snug text-ink">
                 {contactContent.form.title}
               </h2>
-              <p className="mt-2 max-w-prose text-15 leading-relaxed text-ink-soft">
+              <p className="mt-2 max-w-prose text-16 leading-relaxed text-ink-soft">
                 {contactContent.form.lede}
               </p>
             </div>
@@ -444,7 +435,7 @@ export function ContactPage() {
       </div>
 
       <CommandLink href="/#contact" className="mt-12">
-        back to home · contact
+        Back to home · Contact
       </CommandLink>
     </PageContainer>
   );

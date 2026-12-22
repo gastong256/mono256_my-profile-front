@@ -55,7 +55,8 @@ Never remove focus outlines. Do not use scale, lift, glow, or shadow changes for
 ## Content Components
 
 - SectionHeader always includes a mono eyebrow and an editorial title.
-- CommandHero uses sidebar plus prose on desktop and a single column on mobile.
+- CommandHero centers the introduction in one column below 840px. At 840px and up, the introduction sits beside the technology carousel.
+- The carousel uses one desktop-only image and cycles through Python, Java, CI/CD and AWS every 2.2 seconds. Keep the captions in the home content and provide pause, resume, previous, next and direct selection controls.
 - ExperienceRecord is a timeline/list record. It is the main proof layer.
 - TechnicalWorkCard or row is supporting evidence. It must not dominate corporate experience.
 - WindowCard is rare, at most once per page, and must not look like a desktop window.
@@ -81,6 +82,7 @@ Never remove focus outlines. Do not use scale, lift, glow, or shadow changes for
 - No parallax.
 - Menu open/close uses the slow token, 240ms.
 - Hover and focus behavior uses tokenized transitions only.
+- Pause carousel rotation offscreen and in background tabs. Start paused and skip slide transitions when reduced motion is requested.
 
 ## Implementation Notes
 

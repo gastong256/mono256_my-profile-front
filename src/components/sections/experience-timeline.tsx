@@ -11,13 +11,9 @@ export function ExperienceTimeline({
   compact = false,
 }: ExperienceTimelineProps) {
   return (
-    <ol>
+    <ol className="divide-y divide-line border-y border-line">
       {records.map((record) => (
-        <ExperienceRecord
-          key={`${record.company}-${record.period}`}
-          compact={compact}
-          {...record}
-        />
+        <ExperienceRecord key={record.company} compact={compact} {...record} />
       ))}
     </ol>
   );

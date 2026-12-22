@@ -1,133 +1,130 @@
 export type ExperienceRecordContent = {
   period: string;
-  isMostRecent?: boolean;
+  current?: boolean;
   company: string;
+  shortName?: string;
   role: string;
-  context?: string;
-  body: string[];
-  stack: string[];
-};
-
-export type AdditionalExperienceRecordContent = {
-  company: string;
-  role: string;
-  context: string;
-  body: string[];
-  stack: string[];
+  contribution: string;
+  body: readonly string[];
+  stack: readonly string[];
 };
 
 export const experienceContent = {
-  __contentVersion: "1.1.1",
+  __contentVersion: "1.3.0",
 
   page: {
     eyebrow: "~/experience.log",
     title: "Experience",
-    lede: "Seven years across SaaS products, internal platforms and critical banking infrastructure — building backend services, automation workflows, release processes and production-oriented systems where reliability, traceability and operational handoff are part of the engineering work.",
+    lede: "I’ve spent more than seven years building and supporting software for payments, banking, SaaS and public-sector training programs.",
   },
 
   records: [
     {
+      period: "Jun 2026 — Present",
+      current: true,
+      company: "MobyDigital",
+      role: "Senior Backend Engineer | ETL & Automation",
+      contribution:
+        "I build Java services that convert Payway’s mainframe files into the formats banks and payment partners need.",
+      body: [
+        "Use Java 21 and Spring Boot to validate and normalize incoming files, then merge or split records for each recipient.",
+        "Work with DevOps engineers to move legacy processing to Amazon EKS. S3, SQS and EventBridge connect the validation, transformation and delivery stages.",
+        "Route failed messages to dead-letter queues so operators can trace errors and reprocess the affected files.",
+      ],
+      stack: [
+        "Java 21",
+        "Spring Boot",
+        "Maven",
+        "AWS",
+        "Amazon EKS",
+        "S3",
+        "SQS",
+        "EventBridge",
+      ],
+    },
+    {
       period: "Feb 2023 — Mar 2026",
-      isMostRecent: true,
       company: "Santander Tecnología Argentina",
       role: "Senior Software Engineer",
-      context: "DevNetOps · banking infrastructure automation",
+      contribution:
+        "I built Python microservices that let network teams manage DNS records, assign IP addresses and back up configurations on demand.",
       body: [
-        "Developed backend services, automation workflows and integration layers for critical banking networking infrastructure under security, compliance and continuity constraints.",
-        "Built production-oriented services for networking infrastructure automation, configuration backup workflows, operational task execution and remediation flows.",
-        "Supported ITSM-aligned delivery and release governance through change coordination, incident handling, estimation standards and deployment calendar management.",
-        "Participated in production support practices including incident escalation, operational follow-up and reliability-focused handoff to support teams.",
-        "Improved production operability through structured logging, request IDs, health signals, metrics and tracing-oriented observability practices.",
-        "Supported internal platform interfaces and operational portals connecting engineering teams with backend automation capabilities.",
+        "Connected legacy systems to REST APIs and internal portals on OpenShift. Active Directory groups controlled who could run each operation.",
+        "Automated reconciliation across the CMDB, Zabbix and Nautobot to keep network inventory accuracy above 98%.",
+        "Added request IDs, structured logs and distributed tracing to follow failures across services. Used Prometheus and Grafana to investigate incidents while on call.",
+        "Coordinated production changes in ServiceNow and Jira and maintained the team’s release calendar.",
       ],
       stack: [
         "Python",
         "FastAPI",
-        "DevNetOps",
-        "ITSM workflows",
-        "CI/CD",
-        "Observability",
-        "production support",
-        "banking",
-        "internal platforms",
-        "integration",
+        "OpenShift",
+        "OpenTelemetry",
+        "Prometheus",
+        "Grafana",
+        "ServiceNow",
+        "Jira",
       ],
     },
     {
       period: "Mar 2021 — Jan 2023",
       company: "Whale & Jaguar",
       role: "Release Manager · Backend Engineer",
-      context: "SaaS release governance",
+      contribution:
+        "I built FastAPI services for sentiment analysis and led releases for a social listening platform.",
       body: [
-        "Owned release management and ITIL-aligned governance for a SaaS social listening platform, coordinating release planning, change flows, PR validation, deployments and production rollouts.",
-        "Maintained CI/CD and release-quality workflows covering automated deployments, quality gates, release validation and production visibility.",
-        "Defined support criteria around incident severity, response expectations, release readiness, monitoring and client-facing support needs.",
-        "Developed Python/FastAPI backend services, API integrations and backend workflows for product-facing interfaces.",
-        "Designed and optimized Celery-based async processing for social listening pipelines using Redis/RabbitMQ-backed queues.",
-        "Contributed to AWS migration support and deployment validation from the backend side across platform-facing infrastructure work.",
+        "Integrated natural language processing (NLP) models into Python services to analyze sentiment in social media posts. REST APIs delivered the results and campaign metrics to the web app.",
+        "Built asynchronous pipelines with Celery, Redis and RabbitMQ. Monitored workers and configured retries for failed tasks.",
+        "Maintained GitLab CI pipelines with SonarQube checks and deployed services with Argo CD. Used Sentry to catch regressions after deployment.",
+        "Validated backend deployments on Amazon ECS and EKS during the migration to AWS and used CloudWatch logs to investigate failures.",
       ],
       stack: [
         "Python",
         "FastAPI",
-        "Release Management",
-        "CI/CD",
-        "GitLab CI",
-        "AWS",
         "Celery",
-        "Redis/RabbitMQ",
-        "SaaS",
-        "release governance",
+        "Redis",
+        "RabbitMQ",
+        "AWS",
+        "GitLab CI",
+        "Argo CD",
+        "Sentry",
       ],
     },
     {
       period: "Jan 2019 — Jan 2021",
-      company: "Instituto Provincial de la Administración Pública",
+      company: "Instituto Provincial de la Administración Pública (IPAP)",
+      shortName: "IPAP",
       role: "Systems Analyst",
-      context: "institutional platforms · SQL/reporting automation",
+      contribution:
+        "I automated academic and administrative reports for staff running public-sector training programs.",
       body: [
-        "Maintained institutional web and education platforms supporting public-sector training operations.",
-        "Worked across PHP/Laravel, JavaScript and MySQL-based systems for internal users and administrative workflows.",
-        "Administered MySQL databases, optimized SQL queries and automated academic and administrative reporting processes.",
-        "Supported platform continuity, usage analysis and operational planning for institutional systems.",
+        "Maintained web applications for the Instituto Provincial de la Administración Pública using PHP, Laravel and JavaScript.",
+        "Administered MySQL databases and optimized the queries behind recurring reports so staff could retrieve records faster.",
       ],
-      stack: [
-        "PHP",
-        "Laravel",
-        "JavaScript",
-        "MySQL",
-        "SQL optimization",
-        "reporting automation",
-        "institutional platforms",
-      ],
+      stack: ["PHP", "Laravel", "JavaScript", "MySQL"],
     },
-  ] satisfies ExperienceRecordContent[],
+  ] as const satisfies readonly ExperienceRecordContent[],
 
-  additionalExperience: {
+  stackLabel: "Technologies",
+
+  mentoring: {
     eyebrow: "~/mentoring.log",
-    title: "Additional experience",
-    records: [
-      {
-        company: "Algorithmics Corrientes",
-        role: "Python Mentor",
-        context: "Part-time · 2026",
-        body: [
-          "Mentor students in Python fundamentals, programming logic and practical problem-solving through guided, hands-on programming practice.",
-          "Support learning progression by translating programming concepts into practical exercises, debugging sessions and age-appropriate technical explanations.",
-        ],
-        stack: [
-          "Python",
-          "mentoring",
-          "programming fundamentals",
-          "debugging",
-          "learning support",
-        ],
-      },
-    ] satisfies AdditionalExperienceRecordContent[],
+    title: "Mentoring",
+    company: "Algorithmics Corrientes",
+    role: "Python Mentor · Part-time · 2026",
+    body: "I help students learn Python by breaking problems into smaller steps, tracing what their code does and working through bugs together.",
+  },
+
+  links: {
+    contact: { href: "/contact", label: "Get in touch" },
+    home: {
+      href: "/#experience",
+      label: "Back to home · Experience",
+    },
   },
 
   meta: {
     title: "Experience — Gastón Gonzalez",
     description:
-      "Senior backend, release management and systems analysis roles across SaaS and banking infrastructure.",
+      "Backend engineering, automation and release management at MobyDigital for Payway, Santander Tecnología Argentina, Whale & Jaguar and IPAP.",
   },
 } as const;

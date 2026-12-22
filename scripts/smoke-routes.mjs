@@ -1,19 +1,19 @@
+import { deepStrictEqual } from "node:assert/strict";
+
 const DEFAULT_BASE_URL = "http://localhost:3000";
 const baseUrl = new URL(process.env.BASE_URL ?? DEFAULT_BASE_URL);
 
 const redirectStatuses = new Set([301, 302, 303, 307, 308]);
 
 const projects = [
-  { slug: "llm-integration-api", title: "LLM Integration API", featured: true },
-  {
-    slug: "fastapi-base-template",
-    title: "FastAPI Base Template",
-    featured: true,
-  },
   { slug: "asienta-sic", title: "ASIENTA", featured: true },
-  { slug: "django-drf-base-template", title: "Django DRF Base Template" },
+  { slug: "llm-integration-api", title: "LLM Integration API", featured: true },
+  { slug: "egresado", title: "Egresado", featured: true },
   { slug: "mono256-my-profile", title: "Mono256" },
+  { slug: "backend-golden-paths", title: "Backend Golden Paths" },
 ];
+
+const templateSlugs = ["fastapi-base-template", "django-drf-base-template"];
 
 const checks = [
   { name: "home", path: "/", type: "ok", validate: checkHome },
@@ -41,6 +41,13 @@ const checks = [
       );
     },
   })),
+  ...templateSlugs.map((slug) => ({
+    name: "template redirect",
+    path: `/projects/${slug}`,
+    type: "redirect",
+    status: 308,
+    target: "/projects/backend-golden-paths",
+  })),
   { name: "about", path: "/about", type: "ok" },
   { name: "contact", path: "/contact", type: "ok" },
   { name: "admin", path: "/admin", type: "admin" },
@@ -58,7 +65,21 @@ const checks = [
     type: "redirect",
     target: "/",
   },
-  { name: "sitemap", path: "/sitemap.xml", type: "ok" },
+  {
+    name: "sitemap",
+    path: "/sitemap.xml",
+    type: "ok",
+    validate(xml) {
+      const paths = Array.from(
+        xml.matchAll(/<loc>([^<]+)<\/loc>/g),
+        (match) => new URL(match[1]).pathname
+      );
+      deepStrictEqual(
+        paths.filter((path) => path.startsWith("/projects/")).sort(),
+        projects.map(({ slug }) => `/projects/${slug}`).sort()
+      );
+    },
+  },
   { name: "robots", path: "/robots.txt", type: "ok" },
   { name: "manifest", path: "/manifest.webmanifest", type: "ok" },
   { name: "og image", path: "/og-image.png", type: "ok" },
@@ -95,12 +116,10 @@ function linksIn(html) {
 }
 
 function checkProjectLinks(links, entries) {
-  for (const { slug } of entries) {
-    assert(
-      links.includes(`/projects/${slug}`),
-      `Missing link to /projects/${slug}.`
-    );
-  }
+  deepStrictEqual(
+    links.filter((href) => href.startsWith("/projects/")),
+    entries.map(({ slug }) => `/projects/${slug}`)
+  );
 }
 
 function checkHome(html) {
@@ -226,6 +245,12 @@ async function runCheck(check) {
   }
 
   if (check.type === "redirect") {
+    if (check.status) {
+      assert(
+        response.status === check.status,
+        `Expected ${check.status}, received ${response.status}.`
+      );
+    }
     assert(
       redirectStatuses.has(response.status),
       `Expected redirect status, received ${response.status}.`

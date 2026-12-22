@@ -13,12 +13,12 @@ export type TechnicalWorkEntry = {
 const { github } = siteContent;
 
 export const technicalWorkContent = {
-  __contentVersion: "2.0.0",
+  __contentVersion: "2.1.0",
 
   page: {
     eyebrow: "~/projects",
     title: "Selected systems",
-    lede: "Personal projects and open-source templates, with notes on the design decisions behind each one.",
+    lede: "Five personal projects and open-source tools. Each case study links the design decisions to the code behind them.",
   },
 
   labels: {
@@ -33,35 +33,81 @@ export const technicalWorkContent = {
 
   entries: [
     {
+      slug: "asienta-sic",
+      name: "ASIENTA",
+      oneLiner:
+        "A classroom accounting app that closes one period and opens the next in a single database transaction.",
+      featured: true,
+      stack: [
+        "Django REST Framework",
+        "PostgreSQL",
+        "GitHub Actions",
+        "Python",
+        "React",
+        "TypeScript",
+        "Redis",
+      ],
+      sections: [
+        {
+          title: "From journal entries to a balance sheet",
+          body: "Students record purchases and sales for a fictional company, trace each entry through the ledger and close the books. I used role-based permissions in the Django API so teachers can review the work.",
+        },
+        {
+          title: "Keeping the books consistent",
+          body: "A failed closing could leave students with a closed period and no opening balances for the next one. I grouped adjustments, closing entries, reopening entries and a snapshot of the balances in one PostgreSQL transaction. If any step fails, the database rolls back the entire operation.",
+        },
+        {
+          title: "Deciding when to redeploy",
+          body: "A database outage can leave Django running but unable to serve requests. My GitHub Actions workflow checks dependency readiness first. It only triggers a redeploy when the readiness endpoint stops responding and repeated liveness checks also fail. It then checks for recovery.",
+        },
+      ],
+      links: [
+        { label: "Accounting API", href: `${github}/mono256_sic-core` },
+        {
+          label: "Closing transaction",
+          href: `${github}/mono256_sic-core/blob/main/apps/closing/services.py#L963-L1016`,
+        },
+        {
+          label: "Recovery workflow",
+          href: `${github}/mono256_sic-ops/blob/main/.github/workflows/keep-alive.yml`,
+        },
+        { label: "Web client", href: `${github}/mono256_sic_web` },
+      ],
+    },
+    {
       slug: "llm-integration-api",
       name: "LLM Integration API",
       oneLiner:
-        "A proxy that simulates model responses to test caching, rate limits and recovery from provider failures.",
+        "A FastAPI proxy with a simulated LLM provider for testing rate limits, cache failures and circuit breaker recovery.",
       featured: true,
       stack: [
         "FastAPI",
         "Redis",
         "Prometheus",
-        "Python 3.11",
+        "Python",
         "scikit-learn",
         "Docker",
       ],
       sections: [
         {
-          title: "Making failures repeatable",
-          body: "I used a simulated model provider so I could trigger failures on demand. When errors persist, a circuit breaker temporarily stops calls to the provider. The demo lets you exercise that behavior without a paid API key.",
+          title: "Reproducing provider failures",
+          body: "I built a simulated model provider so I could trigger errors on demand. After repeated failures, a circuit breaker pauses calls to the provider. Prometheus metrics help me track latency and rejected requests during each test.",
         },
         {
-          title: "Controlling request volume",
-          body: "The proxy uses Redis to cache responses and enforce per-client rate limits. Prometheus metrics show how long requests take and how often the proxy rejects them.",
+          title: "When to keep serving requests",
+          body: "Redis handles both caching and rate limits. A failed cache lookup costs an extra call to the provider, so the proxy treats it as a cache miss. If the rate limiter cannot check a client’s quota, the API returns HTTP 503 before calling the provider.",
         },
         {
           title: "Serving a versioned classifier",
-          body: "The same API exposes a separate text classification endpoint at /v1/classify. It loads a scikit-learn model from a versioned registry, so the model can change independently of the route.",
+          body: "For sentiment analysis, I added a separate endpoint that runs a local scikit-learn model. A registry lets clients select a model version without changing the API route.",
         },
       ],
       links: [
         { label: "API repository", href: `${github}/llm-integration-api` },
+        {
+          label: "Redis failure tests",
+          href: `${github}/llm-integration-api/blob/main/tests/test_redis_degradation.py`,
+        },
         {
           label: "Demo script",
           href: `${github}/llm-integration-api/blob/main/scripts/demo.py`,
@@ -69,104 +115,43 @@ export const technicalWorkContent = {
       ],
     },
     {
-      slug: "fastapi-base-template",
-      name: "FastAPI Base Template",
+      slug: "egresado",
+      name: "Egresado",
       oneLiner:
-        "A starting point for Python APIs with request tracing, database migrations and concurrency tests against PostgreSQL.",
+        "A competitive math game where the server replays each player’s actions to verify the score before it reaches the leaderboard.",
       featured: true,
       stack: [
-        "Python 3.12",
+        "TypeScript",
         "PostgreSQL",
-        "pytest",
-        "FastAPI",
-        "Alembic",
+        "Supabase",
+        "Next.js",
+        "Playwright",
         "Docker",
         "GitHub Actions",
       ],
       sections: [
         {
-          title: "Starting a new service",
-          body: "Each new API needs a way to log requests, authenticate clients and update its database. I bundled structured logging, JWT authentication and Alembic migrations into a reusable FastAPI project.",
+          title: "Computing the official score",
+          body: "Players make decisions and solve math challenges as they progress through school. I built a deterministic game engine so the server can replay a versioned log of those decisions and calculate the official score independently of the browser.",
         },
         {
-          title: "Choosing the right database for each test",
-          body: "SQLite makes the everyday test suite quick to run, but its locking behavior differs from PostgreSQL. In CI, I run the repository and concurrency tests against PostgreSQL to catch database-specific behavior.",
+          title: "One result per attempt",
+          body: "A player can submit a result, lose the connection and try again. The server accepts a result only while the attempt is open. An identical retry returns the saved score, and a different submission cannot overwrite it.",
         },
         {
-          title: "Following a request",
-          body: "When an endpoint returns an unexpected response, a request ID ties the relevant log entries together. That gives a developer a way to trace the call even when several clients are active at once.",
-        },
-      ],
-      links: [
-        { label: "FastAPI template", href: `${github}/fastapi-base-template` },
-      ],
-    },
-    {
-      slug: "asienta-sic",
-      name: "ASIENTA",
-      oneLiner:
-        "A classroom app where students practice double-entry accounting, from journal entries to financial reports.",
-      featured: true,
-      stack: [
-        "Django REST Framework",
-        "React",
-        "PostgreSQL",
-        "Python",
-        "TypeScript",
-        "Vite",
-        "MSW",
-      ],
-      sections: [
-        {
-          title: "Following a transaction",
-          body: "In double-entry accounting, a single purchase affects more than one account. I built ASIENTA so students can record both sides of a transaction, inspect the ledger and see how the balances change at the end of the period.",
-        },
-        {
-          title: "Separating student and teacher workflows",
-          body: "Students work through an accounting cycle for a fictional company, including closing and reopening the books. Teachers need to review that work. The Django REST API uses role-based permissions to distinguish the two workflows.",
-        },
-        {
-          title: "Running a classroom demo",
-          body: "The React client can run with simulated API responses through Mock Service Worker. This makes it possible to explore the interface without setting up the Django service and PostgreSQL first.",
+          title: "Testing simultaneous submissions",
+          body: "My integration test submits the same attempt twice in parallel. It checks that both requests return the same score and that the leaderboard counts the player once. The CI workflow also runs browser tests with Playwright and a smoke test against the Docker image.",
         },
       ],
       links: [
-        { label: "Accounting API", href: `${github}/mono256_sic-core` },
-        { label: "Web client", href: `${github}/mono256_sic_web` },
-        { label: "Operations scripts", href: `${github}/mono256_sic-ops` },
-      ],
-    },
-    {
-      slug: "django-drf-base-template",
-      name: "Django DRF Base Template",
-      oneLiner:
-        "A Django REST Framework starter that carries tenant context through data access, permissions and request logs.",
-      featured: false,
-      stack: [
-        "Django",
-        "PostgreSQL",
-        "Docker",
-        "Python",
-        "Django REST Framework",
-      ],
-      sections: [
+        { label: "Game repository", href: `${github}/mono256_egresado-game` },
         {
-          title: "Keeping tenant data separate",
-          body: "An authenticated user may belong to just one of several organizations in a service. The template pairs JWT authentication with tenant-aware models and permission checks to scope access to the relevant organization.",
+          label: "Server replay",
+          href: `${github}/mono256_egresado-game/blob/main/src/server/game/validate-run.ts`,
         },
         {
-          title: "Tracing a report back to a request",
-          body: "If two organizations use the same endpoint and only one reports a failure, the tenant ID helps narrow the search. Structured logs keep that context with the request details.",
-        },
-        {
-          title: "Reusing the setup",
-          body: "I added a command-line setup step for new projects. It gives each service the same starting configuration, including database migrations, containers and a test suite.",
-        },
-      ],
-      links: [
-        {
-          label: "Django template",
-          href: `${github}/django-drf-base-template`,
+          label: "Concurrency tests",
+          href: `${github}/mono256_egresado-game/blob/main/tests/integration/competition-lifecycle.test.ts#L436-L499`,
         },
       ],
     },
@@ -174,28 +159,86 @@ export const technicalWorkContent = {
       slug: "mono256-my-profile",
       name: "Mono256",
       oneLiner:
-        "The code behind this site. A single project entry supplies the homepage, the project index and a dedicated case study.",
+        "This site’s contact API stores messages before sending email and retries failed notifications in batches.",
       featured: false,
-      stack: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
+      stack: [
+        "Fastify",
+        "PostgreSQL",
+        "GitHub Actions",
+        "TypeScript",
+        "Prisma",
+        "Docker",
+        "Next.js",
+      ],
       sections: [
         {
-          title: "Editing a project once",
-          body: "A project summary appears in several places on this site. I use a typed collection to keep the title, description, links and technology list together. A flag selects which entries also appear on the homepage.",
+          title: "Accepting a message",
+          body: "I separated the contact form from email delivery. The Fastify API stores the message in PostgreSQL, then schedules the notification. The visitor can get confirmation while email delivery is still in progress.",
         },
         {
-          title: "Keeping links stable",
-          body: "Each project has a permanent slug, independent of its display name. Next.js uses it to build the detail page, canonical URL and sitemap entry. The previous technical work URL redirects to the current index.",
+          title: "Retrying failed notifications",
+          body: "A retry job picks up pending and failed notifications in batches, starting with the oldest. It skips messages marked as spam and stops retrying once a message reaches the configured attempt limit.",
         },
         {
-          title: "Checking the public pages",
-          body: "Route checks cover the index, every project page and the legacy redirect. Accessibility checks also verify headings and navigation, so changes to shared components can be tested across pages.",
+          title: "Tracing a release back to its code",
+          body: "My GitHub Actions workflow builds separate Docker images for the API, database migrations and notification retries. Each image carries the release tag and commit SHA, so I can trace all three back to the same revision.",
         },
       ],
       links: [
+        { label: "Contact API", href: `${github}/mono256_my-profile-api` },
+        {
+          label: "Retry logic",
+          href: `${github}/mono256_my-profile-api/blob/main/src/modules/contact/contact.delivery.ts#L229-L295`,
+        },
+        {
+          label: "Release workflow",
+          href: `${github}/mono256_my-profile-api/blob/main/.github/workflows/release-images-deploy.yml`,
+        },
         {
           label: "Website repository",
           href: `${github}/mono256_my-profile-front`,
         },
+      ],
+    },
+    {
+      slug: "backend-golden-paths",
+      name: "Backend Golden Paths",
+      oneLiner:
+        "Three reusable service templates for Python and Node.js with structured logging, Docker and automated tests in GitHub Actions.",
+      featured: false,
+      stack: [
+        "FastAPI",
+        "Django REST Framework",
+        "Fastify",
+        "Python",
+        "TypeScript",
+        "PostgreSQL",
+        "BullMQ",
+        "Redis",
+        "Docker",
+        "GitHub Actions",
+      ],
+      sections: [
+        {
+          title: "FastAPI and concurrent writes",
+          body: "SQLite keeps the local test suite fast, but its locking behavior differs from PostgreSQL. I run concurrency tests against PostgreSQL in CI to check that parallel writes produce distinct IDs and that every record is saved.",
+        },
+        {
+          title: "Django and tenant isolation",
+          body: "When several organizations share a service, each request needs a tenant context. I carry that context through permissions, database queries and structured logs so developers can trace a request back to the right organization.",
+        },
+        {
+          title: "Fastify and background jobs",
+          body: "The Node.js example queues a notification job with BullMQ after creating an item. A worker processes the job separately, so the API can return the new item without waiting for the worker.",
+        },
+      ],
+      links: [
+        { label: "FastAPI template", href: `${github}/fastapi-base-template` },
+        {
+          label: "Django template",
+          href: `${github}/django-drf-base-template`,
+        },
+        { label: "Fastify template", href: `${github}/node-fastify-template` },
       ],
     },
   ] satisfies TechnicalWorkEntry[],
@@ -203,7 +246,7 @@ export const technicalWorkContent = {
   meta: {
     title: `Projects — ${siteContent.name}`,
     description:
-      "Personal projects by Gastón Gonzalez, including a FastAPI proxy with simulated inference, Python service templates and an accounting app for students.",
+      "Backend projects by Gastón Gonzalez covering database transactions, AI integration failures, concurrent submissions and release automation.",
   },
 } as const;
 

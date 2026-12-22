@@ -35,7 +35,7 @@ export const homeContent = {
   work: {
     eyebrow: "~/projects",
     title: "Technical work",
-    lede: "Three personal projects, from testing AI integrations to teaching double-entry accounting.",
+    lede: "How I handle partial failures, concurrent writes and retries in three personal projects.",
     link: "All projects",
   },
   about: {

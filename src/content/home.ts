@@ -12,7 +12,6 @@ export const homeContent = {
       { label: "View experience", href: "#experience" },
       { label: "Technical work", href: "#selected-systems" },
     ],
-    illustration: ["APIs", "Workers", "Storage"],
   },
   experience: {
     eyebrow: "~/experience.log",

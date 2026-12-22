@@ -26,7 +26,7 @@ export function Mono256AppShell({ children }: AppShellProps) {
         Skip to content
       </a>
       <Mono256Header />
-      <main id="main" className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 scroll-mt-32">
         {children}
       </main>
       <Mono256Footer />

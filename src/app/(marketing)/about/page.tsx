@@ -3,62 +3,70 @@ import type { Metadata } from "next";
 import { PageContainer, SectionShell } from "@/components/layout/mono256";
 import { SectionHeader } from "@/components/sections/section-header";
 import { CommandLink } from "@/components/ui/command-link";
-import { ProseBlock, RichText } from "@/components/ui/prose-block";
-import { WindowCard } from "@/components/ui/window-card";
 import { aboutContent } from "@/content/about";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: aboutContent.meta.title,
-  description: aboutContent.meta.description,
+  ...aboutContent.meta,
   path: "/about",
 });
 
 export default function AboutRoutePage() {
+  const { page, sections, education, links } = aboutContent;
+  const { university, diploma } = education;
   return (
-    <PageContainer width="default" className="py-12 md:py-16">
+    <PageContainer width="wide" className="py-12 md:py-16">
       <SectionShell spacing="none">
-        <SectionHeader
-          as="h1"
-          display
-          eyebrow={aboutContent.page.eyebrow}
-          title={aboutContent.page.title}
-          lede={aboutContent.page.lede}
-        />
-
-        <ProseBlock className="mt-14">
-          {aboutContent.sections.map((section) => (
-            <section key={section.title}>
-              <h2>{section.title}</h2>
-              <p>
-                <RichText text={section.body} />
+        <SectionHeader as="h1" display {...page} />
+        <div className="mt-10 divide-y divide-line border-y border-line md:mt-12">
+          {sections.map((section) => (
+            <section
+              key={section.title}
+              className="grid gap-3 py-7 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-12 md:py-9"
+            >
+              <h2 className="text-balance text-22 font-medium tracking-snug text-ink">
+                {section.title}
+              </h2>
+              <p className="max-w-prose text-16 text-ink-soft md:text-18">
+                {section.body}
               </p>
             </section>
           ))}
-        </ProseBlock>
-
-        {aboutContent.pullQuote.enabled ? (
-          <WindowCard
-            title={aboutContent.pullQuote.cite}
-            path="~/about"
-            className="mt-12"
-          >
-            <blockquote>
-              <p>{aboutContent.pullQuote.text}</p>
-              <cite className="mt-4 block font-mono text-12 not-italic tracking-mono text-ink-low">
-                — {aboutContent.pullQuote.cite}
-              </cite>
-            </blockquote>
-          </WindowCard>
-        ) : null}
-
-        <CommandLink href="/contact" className="mt-12">
-          get in touch
-        </CommandLink>
-        <CommandLink href="/#whoami" className="mt-6">
-          back to home · whoami
-        </CommandLink>
+        </div>
       </SectionShell>
+
+      <SectionShell className="grid gap-6 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-12">
+        <SectionHeader eyebrow={education.eyebrow} title={education.title} />
+        <div className="max-w-prose space-y-7">
+          <section>
+            <h3 className="text-22 font-medium tracking-snug text-ink">
+              {university.program}
+            </h3>
+            <p className="mt-1 text-16 text-ink" lang="es">
+              {university.institution}
+            </p>
+            <p className="mt-2 text-16 text-ink-soft">
+              {university.status} {university.prior}
+            </p>
+          </section>
+          <section lang="es">
+            <h3 className="text-22 font-medium tracking-snug text-ink">
+              {diploma.program}
+            </h3>
+            <p className="mt-1 text-16 text-ink">{diploma.institution}</p>
+            <p className="mt-2 font-mono text-13 tracking-mono text-ink-muted">
+              {diploma.year}
+            </p>
+          </section>
+        </div>
+      </SectionShell>
+
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line pt-6">
+        <CommandLink href={links.contact.href}>
+          {links.contact.label}
+        </CommandLink>
+        <CommandLink href={links.home.href}>{links.home.label}</CommandLink>
+      </div>
     </PageContainer>
   );
 }

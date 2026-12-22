@@ -1,194 +1,215 @@
-export type TechnicalWorkStatus =
-  | "portfolio-ready"
-  | "public-template"
-  | "stable"
-  | "public-repository"
-  | "exploration"
-  | "reliability-focused"
-  | "production-oriented"
-  | "domain-driven"
-  | "archived";
-
-export type TechnicalWorkLinks = {
-  repo?: string;
-  demo?: string;
-  docs?: string;
-};
+import { siteContent } from "@/content/site";
 
 export type TechnicalWorkEntry = {
-  index: string;
   slug: string;
   name: string;
   oneLiner: string;
-  type: string;
-  status: TechnicalWorkStatus;
-  core: string;
-  description?: string;
-  stack?: string[];
-  category?: string;
-  problem?: string;
-  solution?: string;
-  seniorSignal?: string;
-  links?: TechnicalWorkLinks;
-  doNotSay?: string[];
-  href?: string;
-  featured?: boolean;
+  featured: boolean;
+  stack: readonly string[];
+  sections: readonly { title: string; body: string }[];
+  links: readonly { label: string; href: string }[];
 };
 
+const { github } = siteContent;
+
 export const technicalWorkContent = {
-  __contentVersion: "1.2.0",
+  __contentVersion: "2.0.0",
 
   page: {
     eyebrow: "~/projects",
     title: "Selected systems",
-    lede: "A small set of systems chosen to show direction, not volume. Technical evidence — not employment history.",
+    lede: "Personal projects and open-source templates, with notes on the design decisions behind each one.",
+  },
+
+  labels: {
+    contact: "Get in touch",
+    home: "Technical work on the homepage",
+    index: "All projects",
+    next: "Next project",
+    stack: "Technologies",
+    source: "Source code",
+    github: "More on GitHub",
   },
 
   entries: [
     {
-      index: "01",
       slug: "llm-integration-api",
       name: "LLM Integration API",
       oneLiner:
-        "A production-oriented LLM proxy with Redis caching, rate limiting, SSE streaming, circuit-breaker behavior, classifier model versioning and Prometheus metrics.",
-      type: "backend · ai",
-      status: "portfolio-ready",
-      core: "LLM access treated as a production dependency, not a demo call.",
-      description:
-        "A backend service that sits between applications and LLM providers, adding the operational layer those calls usually lack: caching, rate limiting, streaming, failure isolation and observability.",
-      stack: ["Python", "FastAPI", "Redis", "SSE", "Prometheus", "Docker"],
-      category: "backend",
-      problem:
-        "Direct LLM calls from applications lack operational control — no caching, no rate limiting, no failure isolation and no visibility into cost or latency.",
-      solution:
-        "A proxy API with Redis caching, per-client rate limiting, SSE streaming, circuit-breaker behavior on provider failures, classifier model versioning and Prometheus metrics for latency and usage.",
-      seniorSignal:
-        "Designs for the failure and cost modes of an external dependency before the happy path — the difference between a demo and something operable.",
-      links: {
-        repo: "https://github.com/gastong256/llm-integration-api",
-      },
-      doNotSay: [
-        "Not claimed as running in production at scale.",
-        "No real throughput, latency or cost figures are asserted.",
-      ],
+        "A proxy that simulates model responses to test caching, rate limits and recovery from provider failures.",
       featured: true,
+      stack: [
+        "FastAPI",
+        "Redis",
+        "Prometheus",
+        "Python 3.11",
+        "scikit-learn",
+        "Docker",
+      ],
+      sections: [
+        {
+          title: "Making failures repeatable",
+          body: "I used a simulated model provider so I could trigger failures on demand. When errors persist, a circuit breaker temporarily stops calls to the provider. The demo lets you exercise that behavior without a paid API key.",
+        },
+        {
+          title: "Controlling request volume",
+          body: "The proxy uses Redis to cache responses and enforce per-client rate limits. Prometheus metrics show how long requests take and how often the proxy rejects them.",
+        },
+        {
+          title: "Serving a versioned classifier",
+          body: "The same API exposes a separate text classification endpoint at /v1/classify. It loads a scikit-learn model from a versioned registry, so the model can change independently of the route.",
+        },
+      ],
+      links: [
+        { label: "API repository", href: `${github}/llm-integration-api` },
+        {
+          label: "Demo script",
+          href: `${github}/llm-integration-api/blob/main/scripts/demo.py`,
+        },
+      ],
     },
     {
-      index: "02",
       slug: "fastapi-base-template",
       name: "FastAPI Base Template",
       oneLiner:
-        "Production-oriented FastAPI template with structured logging, request tracing, PostgreSQL/Alembic, JWT scaffolding, rate limiting, security headers, Docker and CI/CD.",
-      type: "template · backend",
-      status: "public-template",
-      core: "A repeatable backend baseline with operational defaults built in.",
-      description:
-        "A reusable FastAPI starting point that ships the operational concerns most services need on day one, so new backends start from a consistent, observable baseline.",
-      stack: [
-        "Python",
-        "FastAPI",
-        "PostgreSQL",
-        "Alembic",
-        "JWT",
-        "Docker",
-        "CI/CD",
-      ],
-      category: "template",
-      problem:
-        "New backend services repeatedly re-implement logging, tracing, migrations, auth scaffolding and CI — inconsistently and under time pressure.",
-      solution:
-        "A template with structured logging, request tracing, PostgreSQL + Alembic migrations, JWT scaffolding, rate limiting, security headers, Docker and a CI/CD pipeline as defaults.",
-      seniorSignal:
-        "Encodes a golden-path baseline so teams inherit good defaults instead of rediscovering them per service.",
-      links: {
-        repo: "https://github.com/gastong256/fastapi-base-template",
-      },
-      doNotSay: ["A starting baseline, not a framework or a finished product."],
+        "A starting point for Python APIs with request tracing, database migrations and concurrency tests against PostgreSQL.",
       featured: true,
+      stack: [
+        "Python 3.12",
+        "PostgreSQL",
+        "pytest",
+        "FastAPI",
+        "Alembic",
+        "Docker",
+        "GitHub Actions",
+      ],
+      sections: [
+        {
+          title: "Starting a new service",
+          body: "Each new API needs a way to log requests, authenticate clients and update its database. I bundled structured logging, JWT authentication and Alembic migrations into a reusable FastAPI project.",
+        },
+        {
+          title: "Choosing the right database for each test",
+          body: "SQLite makes the everyday test suite quick to run, but its locking behavior differs from PostgreSQL. In CI, I run the repository and concurrency tests against PostgreSQL to catch database-specific behavior.",
+        },
+        {
+          title: "Following a request",
+          body: "When an endpoint returns an unexpected response, a request ID ties the relevant log entries together. That gives a developer a way to trace the call even when several clients are active at once.",
+        },
+      ],
+      links: [
+        { label: "FastAPI template", href: `${github}/fastapi-base-template` },
+      ],
     },
     {
-      index: "03",
+      slug: "asienta-sic",
+      name: "ASIENTA",
+      oneLiner:
+        "A classroom app where students practice double-entry accounting, from journal entries to financial reports.",
+      featured: true,
+      stack: [
+        "Django REST Framework",
+        "React",
+        "PostgreSQL",
+        "Python",
+        "TypeScript",
+        "Vite",
+        "MSW",
+      ],
+      sections: [
+        {
+          title: "Following a transaction",
+          body: "In double-entry accounting, a single purchase affects more than one account. I built ASIENTA so students can record both sides of a transaction, inspect the ledger and see how the balances change at the end of the period.",
+        },
+        {
+          title: "Separating student and teacher workflows",
+          body: "Students work through an accounting cycle for a fictional company, including closing and reopening the books. Teachers need to review that work. The Django REST API uses role-based permissions to distinguish the two workflows.",
+        },
+        {
+          title: "Running a classroom demo",
+          body: "The React client can run with simulated API responses through Mock Service Worker. This makes it possible to explore the interface without setting up the Django service and PostgreSQL first.",
+        },
+      ],
+      links: [
+        { label: "Accounting API", href: `${github}/mono256_sic-core` },
+        { label: "Web client", href: `${github}/mono256_sic_web` },
+        { label: "Operations scripts", href: `${github}/mono256_sic-ops` },
+      ],
+    },
+    {
       slug: "django-drf-base-template",
       name: "Django DRF Base Template",
       oneLiner:
-        "A reproducible Django starter for internal services with the same operational defaults.",
-      type: "template · backend",
-      status: "public-template",
-      core: "The same operational baseline, expressed in the Django/DRF stack.",
-      description:
-        "A Django REST Framework starting point that mirrors the FastAPI template's operational defaults so internal services stay consistent regardless of the chosen stack.",
-      stack: ["Python", "Django", "DRF", "PostgreSQL", "Docker", "CI/CD"],
-      category: "template",
-      problem:
-        "Teams split across FastAPI and Django end up with divergent operational baselines and inconsistent service ergonomics.",
-      solution:
-        "A Django/DRF starter carrying the same defaults — structured config, migrations, containerization and CI — so the operational baseline is stack-agnostic.",
-      seniorSignal:
-        "Treats consistency across stacks as a platform concern, not a per-team preference.",
-      links: {
-        repo: "https://github.com/gastong256/django-drf-base-template",
-      },
-      doNotSay: ["A starting baseline, not a framework or a finished product."],
-      featured: true,
-    },
-    {
-      index: "04",
-      slug: "asienta-sic",
-      name: "ASIENTA / SIC System",
-      oneLiner:
-        "A product system explored end-to-end — domain modeling, API surface and internal tooling. Demo / exploration, not validated as production deployment.",
-      type: "product · exploration",
-      status: "exploration",
-      core: "End-to-end product thinking — domain, API and internal tooling.",
-      description:
-        "An exploration of a product system across its full surface: domain modeling, an API layer and internal tooling, used to reason about a complete system rather than an isolated feature.",
-      stack: ["Python", "FastAPI", "PostgreSQL", "React", "Docker"],
-      category: "product",
-      problem:
-        "Understanding a product domain requires reasoning across data model, API and operator tooling together, not as disconnected parts.",
-      solution:
-        "An end-to-end exploration covering domain modeling, the API surface and internal tooling, kept explicitly as a demo/exploration.",
-      seniorSignal:
-        "Reasons about a whole system — domain, interface and operations — while being honest about its maturity.",
-      doNotSay: [
-        "Exploration only — not validated as a production deployment.",
-        "No users, uptime or business metrics are claimed.",
+        "A Django REST Framework starter that carries tenant context through data access, permissions and request logs.",
+      featured: false,
+      stack: [
+        "Django",
+        "PostgreSQL",
+        "Docker",
+        "Python",
+        "Django REST Framework",
+      ],
+      sections: [
+        {
+          title: "Keeping tenant data separate",
+          body: "An authenticated user may belong to just one of several organizations in a service. The template pairs JWT authentication with tenant-aware models and permission checks to scope access to the relevant organization.",
+        },
+        {
+          title: "Tracing a report back to a request",
+          body: "If two organizations use the same endpoint and only one reports a failure, the tenant ID helps narrow the search. Structured logs keep that context with the request details.",
+        },
+        {
+          title: "Reusing the setup",
+          body: "I added a command-line setup step for new projects. It gives each service the same starting configuration, including database migrations, containers and a test suite.",
+        },
+      ],
+      links: [
+        {
+          label: "Django template",
+          href: `${github}/django-drf-base-template`,
+        },
       ],
     },
     {
-      index: "05",
       slug: "mono256-my-profile",
-      name: "mono256_my-profile",
+      name: "Mono256",
       oneLiner:
-        "A personal web system — this site — with its own design system, content model and Next.js implementation.",
-      type: "editorial · system",
-      status: "stable",
-      core: "A content-driven web system with its own design language.",
-      description:
-        "This site: a Next.js App Router application built as a small system — a tokenized design language, a typed content model and claims-safe copy — rather than a one-off page.",
+        "The code behind this site. A single project entry supplies the homepage, the project index and a dedicated case study.",
+      featured: false,
       stack: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
-      category: "system",
-      problem:
-        "A personal site is usually a throwaway page that drifts from any consistent design or content discipline.",
-      solution:
-        "A Next.js App Router build with a tokenized design system, a typed `src/content` model as the single source of truth, and a documented route/claims contract.",
-      seniorSignal:
-        "Applies systems discipline — tokens, typed content, contracts — to a small surface where most people would not bother.",
-      links: {
-        repo: "https://github.com/gastong256/mono256_my-profile-front",
-      },
-      doNotSay: ["A professional personal site, not a product or a generator."],
+      sections: [
+        {
+          title: "Editing a project once",
+          body: "A project summary appears in several places on this site. I use a typed collection to keep the title, description, links and technology list together. A flag selects which entries also appear on the homepage.",
+        },
+        {
+          title: "Keeping links stable",
+          body: "Each project has a permanent slug, independent of its display name. Next.js uses it to build the detail page, canonical URL and sitemap entry. The previous technical work URL redirects to the current index.",
+        },
+        {
+          title: "Checking the public pages",
+          body: "Route checks cover the index, every project page and the legacy redirect. Accessibility checks also verify headings and navigation, so changes to shared components can be tested across pages.",
+        },
+      ],
+      links: [
+        {
+          label: "Website repository",
+          href: `${github}/mono256_my-profile-front`,
+        },
+      ],
     },
   ] satisfies TechnicalWorkEntry[],
 
-  footerNote: "Code at github.com/gastong256.",
-
   meta: {
-    title: "Projects — Gastón Gonzalez",
+    title: `Projects — ${siteContent.name}`,
     description:
-      "Selected systems demonstrating backend, platform and automation engineering direction.",
+      "Personal projects by Gastón Gonzalez, including a FastAPI proxy with simulated inference, Python service templates and an accounting app for students.",
   },
 } as const;
+
+export const featuredTechnicalWork = technicalWorkContent.entries.filter(
+  (entry) => entry.featured
+);
 
 export function getTechnicalWorkEntryBySlug(
   slug: string

@@ -26,8 +26,8 @@ export function SectionHeader({
       </p>
       <Heading
         className={cn(
-          "mt-3 text-28 font-normal leading-tight tracking-tight text-ink md:text-36",
-          display && "font-serif text-36 md:text-48"
+          "mt-2 font-serif text-28 font-normal leading-tight tracking-tight text-ink md:text-36",
+          (display || Heading === "h1") && "text-36 md:text-48"
         )}
       >
         {titleAccent ? (
@@ -39,7 +39,7 @@ export function SectionHeader({
         )}
       </Heading>
       {lede ? (
-        <p className="mt-3 max-w-[60ch] text-15 leading-relaxed text-ink-soft">
+        <p className="mt-3 max-w-[64ch] text-16 leading-relaxed text-ink-soft">
           {lede}
         </p>
       ) : null}

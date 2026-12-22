@@ -1,27 +1,12 @@
 "use client";
 
-import Link from "next/link";
-
 import { homeSectionIds, homeSections } from "@/config/navigation";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { handleAnchorClick } from "@/lib/utils/anchor-scroll";
 import { cn } from "@/lib/utils/cn";
 
-/**
- * Mono256 v1.2.2 — `ScrollSpyIndex`.
- *
- * Sticky left editorial index for Home, desktop only. Four rows
- * (`01 whoami / 02 experience / 03 selected systems / 04 contact`).
- * Per-row 1px hairline rule (24px default → 50% hover → 100% active);
- * active row also shifts number and label to `--mono-gold`.
- *
- * Hidden below the `md` (≥ 960px) breakpoint via CSS — `MobileTopNav`
- * replaces it at smaller viewports.
- *
- * Active row carries `aria-current="location"` (single page · in-document).
- */
 export function ScrollSpyIndex() {
-  const activeId = useScrollSpy(homeSectionIds);
+  const activeId = useScrollSpy(homeSectionIds, "desktop");
 
   return (
     <aside className="idx-wrap">
@@ -31,15 +16,15 @@ export function ScrollSpyIndex() {
             const isActive = activeId === section.id;
             return (
               <li key={section.id}>
-                <Link
+                <a
                   href={`#${section.id}`}
                   data-active={isActive ? "true" : undefined}
                   aria-current={isActive ? "location" : undefined}
                   onClick={(event) => handleAnchorClick(event, section.id)}
                   className={cn(
-                    "idx-row group grid items-center gap-x-3 gap-y-1 py-1.5",
+                    "idx-row group grid items-center gap-x-3 gap-y-2 py-2",
                     "grid-cols-[22px_minmax(0,1fr)]",
-                    "font-mono text-12 tracking-mono",
+                    "font-mono text-14 tracking-mono",
                     "transition-colors duration-base ease-ease",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/70 focus-visible:ring-offset-[3px] focus-visible:ring-offset-bg"
                   )}
@@ -71,7 +56,7 @@ export function ScrollSpyIndex() {
                       isActive ? "bg-gold-edge" : "bg-line-soft"
                     )}
                   />
-                </Link>
+                </a>
               </li>
             );
           })}

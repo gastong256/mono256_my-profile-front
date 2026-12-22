@@ -8,7 +8,7 @@ export const siteContent: SiteContent & {
   name: "Gastón Gonzalez",
   title: "Gastón Gonzalez — Senior Software Engineer",
   description:
-    "Senior software engineer focused on backend systems, automation and DevOps.",
+    "Senior software engineer based in Argentina with 7+ years building backend services and automating production operations in payments, banking and SaaS.",
   domain: "gastong256.dev",
   url: "https://gastong256.dev",
   github: "https://github.com/gastong256",
@@ -17,7 +17,7 @@ export const siteContent: SiteContent & {
   navigation: [
     { label: "Home", href: "/" },
     { label: "Experience", href: "/experience" },
-    { label: "Technical Work", href: "/projects" },
+    { label: "Technical work", href: "/projects" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],

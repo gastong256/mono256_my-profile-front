@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-
 import { PageContainer } from "@/components/layout/mono256";
 import { CommandHero } from "@/components/sections/command-hero";
 import { ContactPanel } from "@/components/sections/contact-panel";
@@ -8,122 +7,91 @@ import { ScrollSpyIndex } from "@/components/sections/scroll-spy-index";
 import { SectionHeader } from "@/components/sections/section-header";
 import { TechnicalWorkList } from "@/components/sections/technical-work-list";
 import { CommandLink } from "@/components/ui/command-link";
+import { aboutContent } from "@/content/about";
 import { contactContent } from "@/content/contact";
+import { experienceContent } from "@/content/experience";
 import { homeContent } from "@/content/home";
+import { siteContent } from "@/content/site";
+import { featuredTechnicalWork } from "@/content/technical-work";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: homeContent.meta.title,
-  description: homeContent.meta.description,
+  ...homeContent.meta,
   path: "/",
 });
 
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteContent.name,
+  jobTitle: homeContent.hero.role,
+  url: siteContent.url,
+  email: `mailto:${siteContent.contactEmail}`,
+  address: { "@type": "PostalAddress", addressCountry: "AR" },
+  sameAs: [siteContent.github, siteContent.linkedin],
+  knowsAbout: homeContent.hero.stack,
+};
+
 export default function HomePage() {
-  const previewExperience = homeContent.experiencePreview.records.map(
-    (record) => ({
-      ...record,
-      body: [],
-      stack: [],
-    })
-  );
-  const featuredTechnicalWork = homeContent.technicalWorkPreview.entries;
-
-  const personSchema = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Gastón Gonzalez",
-    jobTitle: "Senior Software Engineer",
-    url: "https://gastong256.dev",
-    email: `mailto:${contactContent.channels.email}`,
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: "AR",
-    },
-    sameAs: [contactContent.channels.github, contactContent.channels.linkedin],
-  };
-
+  const { experience, work, about, contact } = homeContent;
   return (
     <PageContainer className="pb-16 md:pb-24">
       <script
         type="application/ld+json"
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personSchema).replace(/</g, "\\u003c"),
+        }}
       />
-
-      <div className="home-grid mt-10 gap-x-16 gap-y-10 md:mt-16 md:grid md:grid-cols-[20rem_minmax(0,1fr)]">
+      <section id="whoami" aria-labelledby="profile-name">
+        <CommandHero />
+      </section>
+      <div className="home-grid grid gap-x-16 border-t border-line pt-10 min-[960px]:grid-cols-[12rem_minmax(0,1fr)] md:pt-14">
         <ScrollSpyIndex />
-
-        <article className="flex min-w-0 flex-col gap-24 md:gap-24">
-          <section id="whoami" className="scroll-mt-28 md:scroll-mt-24">
-            <CommandHero
-              eyebrow={homeContent.hero.eyebrow}
-              name={homeContent.hero.name}
-              nameItalicTail={homeContent.hero.nameItalicTail}
-              role={homeContent.hero.role}
-              prompt={homeContent.hero.prompt}
-              paragraphs={homeContent.hero.paragraphs}
-              stack={homeContent.hero.stack}
-              ctas={homeContent.hero.ctas}
-            />
-          </section>
-
-          <section id="experience" className="scroll-mt-28 md:scroll-mt-24">
+        <div className="flex min-w-0 flex-col gap-16 md:gap-24">
+          <section id="experience">
             <SectionHeader
-              eyebrow={homeContent.experiencePreview.eyebrow}
-              title={homeContent.experiencePreview.title}
-              lede={homeContent.experiencePreview.lede}
+              eyebrow={experience.eyebrow}
+              title={experience.title}
+              lede={experience.lede}
             />
-            <div className="mt-12">
-              <ExperienceTimeline records={previewExperience} compact />
+            <div className="mt-7">
+              <ExperienceTimeline records={experienceContent.records} compact />
             </div>
-            <CommandLink
-              href={homeContent.experiencePreview.moreHref}
-              className="mt-8"
-            >
-              {homeContent.experiencePreview.moreLabel}
+            <CommandLink className="mt-6" href="/experience">
+              {experience.link}
             </CommandLink>
           </section>
-
-          <section
-            id="selected-systems"
-            className="scroll-mt-28 md:scroll-mt-24"
-          >
+          <section id="selected-systems">
             <SectionHeader
-              eyebrow={homeContent.technicalWorkPreview.eyebrow}
-              title={homeContent.technicalWorkPreview.title}
-              lede={homeContent.technicalWorkPreview.lede}
+              eyebrow={work.eyebrow}
+              title={work.title}
+              lede={work.lede}
             />
-            <div className="mt-12">
+            <div className="mt-7">
               <TechnicalWorkList entries={featuredTechnicalWork} />
             </div>
-            <CommandLink
-              href={homeContent.technicalWorkPreview.moreHref}
-              className="mt-8"
-            >
-              {homeContent.technicalWorkPreview.moreLabel}
+            <CommandLink href="/projects" className="mt-6">
+              {work.link}
             </CommandLink>
           </section>
-
-          <section id="contact" className="scroll-mt-28 md:scroll-mt-24">
+          <section id="about">
             <SectionHeader
-              eyebrow={contactContent.page.eyebrow}
-              title={contactContent.page.title}
-              lede={contactContent.page.lede}
+              eyebrow={about.eyebrow}
+              title={about.title}
+              lede={aboutContent.preview}
             />
-            <div className="mt-10">
-              <ContactPanel
-                email={contactContent.channels.email}
-                github={contactContent.channels.github}
-                linkedin={contactContent.channels.linkedin}
-                location={contactContent.details.location}
-                availability={contactContent.details.availability}
-              />
-            </div>
-            <CommandLink href="/contact" className="mt-8">
-              open the full contact page
+            <CommandLink className="mt-5" href="/about">
+              {about.link}
             </CommandLink>
           </section>
-        </article>
+          <section id="contact" className="border-t border-line pt-9">
+            <SectionHeader {...contactContent.page} />
+            <ContactPanel className="mt-7" />
+            <CommandLink href="/contact" className="mt-5">
+              {contact.link}
+            </CommandLink>
+          </section>
+        </div>
       </div>
     </PageContainer>
   );

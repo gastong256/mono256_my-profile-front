@@ -9,7 +9,7 @@ type LogoMarkProps = {
 /**
  * Mono256 LogoMark.
  *
- * A 24px framed `G` in restrained gold. Used by the header and the
+ * A 32px framed `G` in restrained gold. Used by the header and the
  * About sidebar as the brand anchor. Always rendered against a
  * prussian surface — never against a flood of gold.
  */
@@ -19,8 +19,8 @@ export function LogoMark({ className, label = "gastong256" }: LogoMarkProps) {
       role="img"
       aria-label={label}
       className={cn(
-        "inline-flex h-6 w-6 items-center justify-center border border-gold-edge text-gold",
-        "font-serif text-13 font-medium leading-none tracking-tight",
+        "inline-flex h-8 w-8 items-center justify-center border border-gold-edge text-gold",
+        "font-serif text-18 font-medium leading-none tracking-tight",
         className
       )}
     >
